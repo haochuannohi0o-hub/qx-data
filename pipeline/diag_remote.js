@@ -114,3 +114,5 @@ main().catch((e) => {
   console.error('[diag] 失败：' + e.message);
   process.exit(0);
 });
+
+// 触发同步流水线（探测备选数据源）
