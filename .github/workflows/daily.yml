@@ -80,7 +80,14 @@ jobs:
           git config user.email "qx-bot@users.noreply.github.com"
           git add -A
           git commit -q -m "daily $(date -u +%FT%TZ)"
-          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          ok=0
+          for i in 1 2 3; do
+            if git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>"$RUNNER_TEMP/push.err"; then
+              ok=1; break
+            fi
+            echo "gh-pages 推送失败（第 $i 次），稍后重试"; cat "$RUNNER_TEMP/push.err"; sleep 8
+          done
+          [ "$ok" = 1 ] || { echo "gh-pages 推送连续失败"; exit 1; }
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
