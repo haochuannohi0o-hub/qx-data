@@ -1,0 +1,100 @@
+name: 球析每日全量
+
+# 每天北京时间 12:00 跑一次全量：抓赛果、回测、战绩统计、情报伤停，再发布。
+# 高频赛程/比分仍由 sync.yml 每 10 分钟更新，两者共用同一并发组，不会互相踩数据。
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily.yml'
+      - 'pipeline/daily.sh'
+      - 'pipeline/lottery_refresh.sh'
+
+concurrency:
+  group: qx-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 恢复状态缓存
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            pipeline/out
+            data
+          key: qx-state-${{ github.run_id }}
+          restore-keys: qx-state-
+
+      # 上一次异常退出可能留下锁目录，缓存恢复后会挡住整个 daily
+      - name: 清理残留锁
+        run: rm -rf pipeline/out/.run.lock
+
+      - name: 每日全量（只算不部署）
+        run: SKIP_DEPLOY=1 bash pipeline/daily.sh
+        env:
+          TZ: Asia/Shanghai
+        # 单步失败（某个数据源挂了）不该阻断发布，旧数据继续用
+        continue-on-error: true
+
+      - name: 组装站点
+        run: |
+          mkdir -p _site/data
+          cp data/*.json _site/data/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: 同步 gh-pages 分支（jsDelivr 源）
+        run: |
+          mkdir -p "$RUNNER_TEMP/jd/data"
+          cp data/*.json "$RUNNER_TEMP/jd/data/"
+          cd "$RUNNER_TEMP/jd"
+          git init -q -b gh-pages
+          git config user.name "qx-bot"
+          git config user.email "qx-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "daily $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 清除 jsDelivr 缓存
+        run: |
+          for f in fixtures live track prematch dball slotto metrics results injuries injury-adjust; do
+            curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
+          done
+
+      - name: 保存状态缓存
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            pipeline/out
+            data
+          key: qx-state-${{ github.run_id }}

@@ -35,7 +35,7 @@ fi
 need_run() {
   local stamp="$1"
   [ -f "$stamp" ] || return 0
-  local age=$(( NOW - $(stat -f %m "$stamp" 2>/dev/null || echo 0) ))
+  local age=$(( NOW - $(stat -f %m "$stamp" 2>/dev/null || stat -c %Y "$stamp" 2>/dev/null || echo 0) ))
   [ "$age" -gt "$MIN_GAP" ]
 }
 
@@ -57,5 +57,7 @@ run_one() {
   fi
 }
 
-run_one "双色球" "$MINIAPP/scripts/fetch-dball.js" "$STAMP_DIR/.dball_stamp"
-run_one "大乐透" "$MINIAPP/scripts/fetch-slotto.js" "$STAMP_DIR/.slotto_stamp"
+# 抓取脚本已收进本仓库 pipeline/lottery，单一来源，不再依赖小程序目录
+LOTTO_DIR="$ROOT/pipeline/lottery"
+run_one "双色球" "$LOTTO_DIR/fetch-dball.js" "$STAMP_DIR/.dball_stamp"
+run_one "大乐透" "$LOTTO_DIR/fetch-slotto.js" "$STAMP_DIR/.slotto_stamp"
