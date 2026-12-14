@@ -29,9 +29,6 @@ jobs:
   daily:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -59,20 +56,9 @@ jobs:
         # 单步失败（某个数据源挂了）不该阻断发布，旧数据继续用
         continue-on-error: true
 
-      - name: 组装站点
-        run: |
-          mkdir -p _site/data
-          cp data/*.json _site/data/
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
+      # daily 不直接发布 Pages：高频流水线每 10 分钟会重新组装并部署，
+      # 两者同时部署同一站点会互相冲突（deploy-pages 报错）。
+      # 这里只把数据推到 jsDelivr 源，Pages 由 sync.yml 接管。
       - name: 同步 gh-pages 分支（jsDelivr 源）
         run: |
           mkdir -p "$RUNNER_TEMP/jd/data"
