@@ -61,6 +61,25 @@ jobs:
           node pipeline/fixtures.js
           node pipeline/live.js
 
+      # 抓不到数据时 fixtures.js 会静默保留旧快照，光看步骤是绿的。
+      # 这里把云端真实响应写进 data/diag.json 一并发布，便于远程定位是 IP 限制还是接口变更。
+      - name: 抓取诊断
+        if: always()
+        run: |
+          node -e '
+            const https = require("https");
+            const fs = require("fs");
+            const url = "https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=hhad,had,crs,hafu,ttg&channel=c";
+            const opt = { headers: { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", Referer: "https://m.sporttery.cn/" } };
+            const done = (o) => { o.at = new Date().toISOString(); fs.writeFileSync("data/diag.json", JSON.stringify(o)); console.log("[diag]", JSON.stringify(o).slice(0, 300)); };
+            https.get(url, opt, (res) => {
+              let b = "";
+              res.setEncoding("utf8");
+              res.on("data", (d) => { b += d; });
+              res.on("end", () => done({ status: res.statusCode, bytes: b.length, head: b.slice(0, 200) }));
+            }).on("error", (e) => done({ error: e.message })).setTimeout(20000, function () { this.destroy(new Error("timeout")); });
+          '
+
       - name: 彩票开奖
         if: github.event.schedule == '45 13,14 * * *' || github.event_name == 'workflow_dispatch'
         run: |
