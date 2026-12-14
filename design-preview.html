@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>绿茵智算 · 界面风格方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='white' font-family='sans-serif'%3E⚽%3C/text%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: #f4f4f5;
+    color: #16181d;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1280px; margin: 0 auto; padding: 40px 24px 72px; }
+  .page-head { text-align: center; margin-bottom: 34px; }
+  .kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #9b9ea6; margin: 0 0 10px; }
+  .page-head h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 10px; font-weight: 700; }
+  .page-head p { margin: 0; color: #7c7f87; font-size: 13.5px; line-height: 1.7; }
+
+  .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .option {
+    background: #fff; border: 1px solid #e8e9ec; border-radius: 16px; padding: 18px 18px 20px;
+    transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .option:hover { box-shadow: 0 12px 32px rgba(16, 20, 30, .08); }
+  .option.picked { border-color: #16181d; box-shadow: 0 0 0 2px #16181d inset; }
+  .option-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .option-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .option-tag { font-size: 10.5px; color: #8c8f97; border: 1px solid #e2e3e7; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .option-desc { font-size: 12px; color: #82858d; line-height: 1.7; margin: 0 0 16px; min-height: 40px; }
+
+  .stage { background: #e9eaee; border-radius: 14px; padding: 18px 12px; display: flex; justify-content: center; }
+  .phone {
+    width: 300px; height: 620px; border-radius: 30px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; background: #fff;
+  }
+  .phone .statusbar { height: 22px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 9px; letter-spacing: .04em; }
+  .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .scrollarea { flex: 1; min-height: 0; overflow: hidden; }
+  .pickbtn {
+    margin-top: 14px; width: 100%; border-radius: 10px; border: 1px solid #dcdde1; background: #fff;
+    color: #16181d; font-size: 13px; font-weight: 600; padding: 11px; cursor: pointer; font-family: inherit;
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .pickbtn:hover { border-color: #16181d; }
+  .option.picked .pickbtn { background: #16181d; border-color: #16181d; color: #fff; }
+
+  .foot { max-width: 720px; margin: 36px auto 0; text-align: center; color: #8a8d95; font-size: 12.5px; line-height: 1.9; }
+  .foot b { color: #31343b; font-weight: 600; }
+
+  /* ================= 方案 A · 清爽留白 ================= */
+  .a { --ink: #101114; --sub: #8b8e96; --line: #ededf0; --accent: #101114; --good: #146c4c; --chip: #f5f5f6; background: #fff; color: var(--ink); }
+  .a .statusbar { color: #101114; }
+  .a .apphead { padding: 10px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
+  .a .apphead b { font-size: 16px; letter-spacing: .02em; }
+  .a .apphead span { font-size: 10px; color: var(--sub); }
+  .a .meta { padding: 0 16px 12px; font-size: 10.5px; color: var(--sub); display: flex; gap: 10px; }
+  .a .seg { display: flex; gap: 6px; padding: 0 16px 14px; }
+  .a .seg span { font-size: 11px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); }
+  .a .seg span.on { background: #101114; border-color: #101114; color: #fff; }
+  .a .card { margin: 0 16px 10px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; }
+  .a .row1 { display: flex; justify-content: space-between; font-size: 10px; color: var(--sub); margin-bottom: 7px; }
+  .a .teams { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+  .a .teams i { font-style: normal; color: #c3c5cb; font-weight: 400; margin: 0 5px; }
+  .a .pickline { display: flex; align-items: baseline; gap: 8px; margin-top: 9px; }
+  .a .pick { font-size: 13px; font-weight: 700; }
+  .a .pick em { font-style: normal; font-size: 9.5px; border: 1px solid var(--line); color: var(--sub); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px; }
+  .a .nums { margin-top: 6px; font-size: 11px; color: var(--sub); display: flex; gap: 14px; }
+  .a .nums b { color: var(--ink); font-weight: 600; }
+  .a .meter { height: 2px; background: #f0f0f2; margin-top: 10px; }
+  .a .meter i { display: block; height: 100%; background: var(--accent); }
+  .a .bubble { margin: 4px 16px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 10.5px; line-height: 1.75; color: #4a4d55; }
+  .a .bubble b { color: var(--ink); }
+  .a .tabbar { display: flex; border-top: 1px solid var(--line); padding: 7px 4px 10px; }
+  .a .tabbar div { flex: 1; text-align: center; font-size: 9px; color: #a9acb3; }
+  .a .tabbar div b { display: block; font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+  .a .tabbar div.on { color: var(--ink); }
+  .a .tabbar div.on b { font-weight: 700; }
+
+  /* ================= 方案 B · 柔和卡片 ================= */
+  .b { --ink: #1b1f27; --sub: #8a909b; --line: #ebedf1; --accent: #0f766e; --bg: #f6f7f9; background: var(--bg); color: var(--ink); }
+  .b .statusbar { color: #1b1f27; }
+  .b .apphead { padding: 10px 16px 10px; display: flex; align-items: center; justify-content: space-between; }
+  .b .apphead b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .b .apphead span { font-size: 10px; color: var(--sub); background: #fff; border-radius: 999px; padding: 3px 9px; }
+  .b .meta { padding: 0 16px 12px; font-size: 10.5px; color: var(--sub); }
+  .b .seg { display: flex; gap: 6px; padding: 0 16px 14px; }
+  .b .seg span { font-size: 11px; padding: 6px 13px; border-radius: 999px; background: #fff; color: var(--sub); box-shadow: 0 1px 2px rgba(16,20,30,.04); }
+  .b .seg span.on { background: var(--accent); color: #fff; box-shadow: none; }
+  .b .card { margin: 0 12px 10px; background: #fff; border-radius: 14px; padding: 13px 14px; box-shadow: 0 1px 2px rgba(16,20,30,.04), 0 6px 18px rgba(16,20,30,.045); }
+  .b .row1 { display: flex; justify-content: space-between; font-size: 10px; color: var(--sub); margin-bottom: 8px; }
+  .b .row1 .lg { background: #eef6f5; color: var(--accent); border-radius: 5px; padding: 1px 6px; font-size: 9.5px; }
+  .b .teams { font-size: 14px; font-weight: 700; }
+  .b .teams i { font-style: normal; color: #d0d4db; font-weight: 400; margin: 0 5px; }
+  .b .pickline { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .b .pick { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .b .pick em { font-style: normal; font-size: 9.5px; background: #eef6f5; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+  .b .conf { font-size: 10px; color: var(--sub); }
+  .b .nums { margin-top: 7px; display: flex; gap: 8px; }
+  .b .nums span { flex: 1; background: #f7f8fa; border-radius: 8px; padding: 6px 7px; font-size: 9.5px; color: var(--sub); }
+  .b .nums b { display: block; font-size: 12px; color: var(--ink); font-weight: 700; margin-top: 1px; }
+  .b .bubble { margin: 4px 12px 10px; padding: 11px 13px; background: #fff; border-radius: 14px; font-size: 10.5px; line-height: 1.75; color: #4a4f59; box-shadow: 0 1px 2px rgba(16,20,30,.04), 0 6px 18px rgba(16,20,30,.045); }
+  .b .bubble b { color: var(--accent); }
+  .b .tabbar { display: flex; background: #fff; margin: 0; padding: 8px 6px 12px; border-top: 1px solid var(--line); }
+  .b .tabbar div { flex: 1; text-align: center; font-size: 9px; color: #a2a8b3; }
+  .b .tabbar div b { display: block; font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+  .b .tabbar div.on { color: var(--accent); font-weight: 700; }
+  .b .tabbar div.on b { font-weight: 700; }
+
+  /* ================= 方案 C · 杂志数字 ================= */
+  .c { --ink: #0d0d0d; --sub: #9a9a9a; --line: #e6e6e6; background: #fff; color: var(--ink); }
+  .c .statusbar { color: #0d0d0d; }
+  .c .apphead { padding: 8px 18px 4px; }
+  .c .apphead .zh { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--sub); }
+  .c .apphead b { display: block; font-size: 20px; letter-spacing: -.03em; margin-top: 3px; }
+  .c .apphead .sub { font-size: 10px; color: var(--sub); margin-top: 2px; }
+  .c .seg { display: flex; gap: 18px; padding: 12px 18px 10px; border-bottom: 1px solid var(--ink); }
+  .c .seg span { font-size: 10.5px; letter-spacing: .06em; color: #b0b0b0; padding-bottom: 4px; }
+  .c .seg span.on { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--ink); margin-bottom: -1px; }
+  .c .card { padding: 11px 18px; border-bottom: 1px solid var(--line); }
+  .c .row1 { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .12em; color: var(--sub); text-transform: uppercase; }
+  .c .teams { font-size: 14px; font-weight: 700; letter-spacing: -.02em; margin-top: 5px; }
+  .c .teams i { font-style: normal; color: #c9c9c9; font-weight: 300; margin: 0 4px; }
+  .c .bigrow { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 6px; }
+  .c .big { font-size: 26px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .c .big small { font-size: 10px; font-weight: 500; letter-spacing: 0; color: var(--sub); margin-left: 5px; }
+  .c .plabel { font-size: 9px; letter-spacing: .14em; color: var(--sub); text-transform: uppercase; }
+  .c .pval { font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .c .bubble { margin: 10px 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 10.5px; line-height: 1.8; color: #4d4d4d; }
+  .c .bubble b { color: var(--ink); }
+  .c .tabbar { display: flex; border-top: 1px solid var(--ink); padding: 9px 6px 12px; }
+  .c .tabbar div { flex: 1; text-align: center; font-size: 8.5px; letter-spacing: .12em; color: #b3b3b3; text-transform: uppercase; }
+  .c .tabbar div.on { color: var(--ink); font-weight: 700; }
+
+  @media (max-width: 1080px) {
+    .options { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .option-desc { min-height: 0; }
+  }
+  @media (max-width: 420px) {
+    .page { padding: 26px 14px 56px; }
+    .stage { padding: 14px 8px; }
+    .phone { width: 100%; max-width: 300px; height: 600px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Design Options</p>
+    <h1>选一套你喜欢的界面风格</h1>
+    <p>三套都是白色简约方向，区别在边框、层次、字号与强调色。选定后我会把主站与后台按同一套语言改造，功能不变。</p>
+  </header>
+
+  <div class="options">
+    <!-- A -->
+    <article class="option" data-style="A">
+      <div class="option-head"><span class="option-name">A · 清爽留白</span><span class="option-tag">最简 / 线框</span></div>
+      <p class="option-desc">纯白底、极细分割线、无阴影。信息靠留白和字重分层，最干净，也最接近纸面阅读。</p>
+      <div class="stage">
+        <div class="phone a">
+          <div class="statusbar"><span>9:41</span><span>5G ▮▮</span></div>
+          <div class="screen">
+            <div class="apphead"><b>绿茵智算</b><span>41 场 · 已更新</span></div>
+            <div class="meta"><span>今天 11-21</span><span>数据快照 18:26</span></div>
+            <div class="seg"><span class="on">赛事</span><span>比分</span><span>半场</span><span>AI</span></div>
+            <div class="scrollarea">
+              <div class="card">
+                <div class="row1"><span>英超 · 20:30</span><span>今天 · 11-21</span></div>
+                <div class="teams">曼城 <i>VS</i> 富勒姆</div>
+                <div class="pickline"><span class="pick">主胜 <em>高</em></span><span class="nums" style="margin:0">倾向 <b>73%</b></span></div>
+                <div class="nums"><span>比分 <b>2-0</b> 10.3%</span><span>半场 <b>胜/胜</b></span></div>
+                <div class="meter"><i style="width:73%"></i></div>
+              </div>
+              <div class="card">
+                <div class="row1"><span>意甲 · 01:00</span><span>明天 · 11-22</span></div>
+                <div class="teams">帕尔马 <i>VS</i> 罗马</div>
+                <div class="pickline"><span class="pick">客胜 <em>高</em></span><span class="nums" style="margin:0">倾向 <b>78%</b></span></div>
+                <div class="nums"><span>比分 <b>0-2</b> 11.1%</span><span>半场 <b>负/负</b></span></div>
+                <div class="meter"><i style="width:78%"></i></div>
+              </div>
+              <div class="bubble"><b>今天共 18 场</b>，AI 推演已生成。回复「第 2 场」可看完整分析。</div>
+            </div>
+            <div class="tabbar"><div class="on"><b>●</b>赛事</div><div><b>○</b>比分</div><div><b>○</b>半场</div><div><b>○</b>AI</div><div><b>○</b>自定义</div></div>
+          </div>
+        </div>
+      </div>
+      <button class="pickbtn" type="button">选择 A</button>
+    </article>
+
+    <!-- B -->
+    <article class="option" data-style="B">
+      <div class="option-head"><span class="option-name">B · 柔和卡片</span><span class="option-tag">圆角 / 轻投影</span></div>
+      <p class="option-desc">浅灰底配白色圆角卡片，一点点投影和墨绿强调色。更柔和、更有 App 感，信息块之间界限清楚。</p>
+      <div class="stage">
+        <div class="phone b">
+          <div class="statusbar"><span>9:41</span><span>5G ▮▮</span></div>
+          <div class="screen">
+            <div class="apphead"><b>绿茵智算</b><span>41 场</span></div>
+            <div class="meta">今天 · 11 月 21 日 · 数据快照 18:26</div>
+            <div class="seg"><span class="on">赛事</span><span>比分</span><span>半场</span><span>AI</span></div>
+            <div class="scrollarea">
+              <div class="card">
+                <div class="row1"><span class="lg">英超</span><span>20:30 开赛</span></div>
+                <div class="teams">曼城 <i>VS</i> 富勒姆</div>
+                <div class="pickline"><span class="pick">主胜 <em>高</em></span><span class="conf">倾向 73%</span></div>
+                <div class="nums"><span>最可能比分<b>2-0 · 10.3%</b></span><span>半场走势<b>胜/胜</b></span></div>
+              </div>
+              <div class="card">
+                <div class="row1"><span class="lg">意甲</span><span>01:00 开赛</span></div>
+                <div class="teams">帕尔马 <i>VS</i> 罗马</div>
+                <div class="pickline"><span class="pick">客胜 <em>高</em></span><span class="conf">倾向 78%</span></div>
+                <div class="nums"><span>最可能比分<b>0-2 · 11.1%</b></span><span>半场走势<b>负/负</b></span></div>
+              </div>
+              <div class="bubble"><b>今天共 18 场</b><br>1. 曼城 vs 富勒姆 → 主胜｜比分 2-0<br>2. 帕尔马 vs 罗马 → 客胜｜比分 0-2</div>
+            </div>
+            <div class="tabbar"><div class="on"><b>●</b>赛事</div><div><b>○</b>比分</div><div><b>○</b>半场</div><div><b>○</b>AI</div><div><b>○</b>自定义</div></div>
+          </div>
+        </div>
+      </div>
+      <button class="pickbtn" type="button">选择 B</button>
+    </article>
+
+    <!-- C -->
+    <article class="option" data-style="C">
+      <div class="option-head"><span class="option-name">C · 杂志数字</span><span class="option-tag">大字号 / 黑白</span></div>
+      <p class="option-desc">去掉颜色，靠超大数字、字距和横线做排版。最适合看比分和概率，气质偏克制、偏专业。</p>
+      <div class="stage">
+        <div class="phone c">
+          <div class="statusbar"><span>9:41</span><span>5G ▮▮</span></div>
+          <div class="screen">
+            <div class="apphead"><span class="zh">Green Pitch</span><b>绿茵智算</b><span class="sub">41 MATCHES · 11.21</span></div>
+            <div class="seg"><span class="on">赛事</span><span>比分</span><span>半场</span><span>AI</span></div>
+            <div class="scrollarea">
+              <div class="card">
+                <div class="row1"><span>英超 / 20:30</span><span>Manchester City</span></div>
+                <div class="teams">曼城 <i>—</i> 富勒姆</div>
+                <div class="bigrow">
+                  <div><div class="plabel">AI Pick</div><div class="pval">主胜 · 高</div></div>
+                  <div style="text-align:right"><div class="big">2-0<small>10.3%</small></div></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row1"><span>意甲 / 01:00</span><span>Parma</span></div>
+                <div class="teams">帕尔马 <i>—</i> 罗马</div>
+                <div class="bigrow">
+                  <div><div class="plabel">AI Pick</div><div class="pval">客胜 · 高</div></div>
+                  <div style="text-align:right"><div class="big">0-2<small>11.1%</small></div></div>
+                </div>
+              </div>
+              <div class="bubble"><b>18 MATCHES TODAY.</b><br>逐场推演已生成，回复序号查看完整分析。</div>
+            </div>
+            <div class="tabbar"><div class="on">Matches</div><div>Scores</div><div>Half</div><div>AI</div><div>Custom</div></div>
+          </div>
+        </div>
+      </div>
+      <button class="pickbtn" type="button">选择 C</button>
+    </article>
+  </div>
+
+  <p class="foot">
+    选定后告诉我编号即可，例如「选 B」。<br />
+    我会同步改造 <b>主站 + 后台</b>，保留现有全部功能，并重新部署。<br />
+    也可以说「A 的字号 + B 的卡片」这种组合。
+  </p>
+</div>
+<script>
+  document.querySelectorAll('.option').forEach(card => {
+    card.querySelector('.pickbtn').addEventListener('click', () => {
+      document.querySelectorAll('.option').forEach(x => x.classList.remove('picked'));
+      card.classList.add('picked');
+      const name = card.querySelector('.option-name').textContent;
+      card.querySelector('.pickbtn').textContent = '已选择 · ' + name.split(' · ')[0];
+      document.querySelectorAll('.option').forEach(other => {
+        if (other !== card) other.querySelector('.pickbtn').textContent = '选择 ' + other.dataset.style;
+      });
+    });
+  });
+</script>
+</body>
+</html>

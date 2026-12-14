@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>预测经营看板 · Get Rich上岸！</title>
+<meta name="description" content="问答历史、赛前预测与真实赛果对比、实盘准确率及模型版本指标" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23126b45'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='white' font-family='sans-serif' font-weight='700'%3EG%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+<header class="admin-header">
+  <a class="admin-brand" href="index.html" aria-label="返回预测首页"><span class="brand-mark">G</span><span><b>Get Rich上岸！</b><small>预测经营看板</small></span></a>
+  <div class="header-account"><span id="header-user">未登录</span><button id="header-logout" class="button subtle hidden" type="button">退出</button></div>
+</header>
+
+<main class="admin-main">
+  <section id="login-view" class="login-card">
+    <p class="eyebrow">PRIVATE WORKSPACE</p>
+    <h1>看见每一次预测，<br />也看见它是否命中。</h1>
+    <p>登录后查看你的问答历史、赛前预测与真实赛果对比。管理员可查看全站汇总，普通用户只能查看自己的记录。</p>
+    <form id="admin-login-form" class="admin-login-form">
+      <label for="admin-email">邮箱地址</label>
+      <div class="login-line"><input id="admin-email" type="email" autocomplete="email" required placeholder="name@example.com" /><button class="button primary" type="submit">发送登录链接</button></div>
+    </form>
+    <p id="login-message" class="form-message" aria-live="polite"></p>
+    <a href="index.html" class="text-link">先返回预测首页</a>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="page-heading">
+      <div><p class="eyebrow">OVERVIEW</p><h1>预测经营看板</h1><p id="scope-note">统计从本版本上线后开始，旧版历史不会补记。</p></div>
+      <div class="heading-actions"><span id="scope-badge" class="scope-badge">我的记录</span><button id="refresh-data" class="button subtle" type="button">刷新</button><button id="export-data" class="button subtle" type="button">导出 JSON</button></div>
+    </div>
+
+    <nav class="dashboard-nav" aria-label="后台栏目">
+      <button class="active" data-tab="overview" type="button">经营概览</button>
+      <button data-tab="predictions" type="button">预测与赛果</button>
+      <button data-tab="questions" type="button">问答历史</button>
+      <button data-tab="models" type="button">模型版本</button>
+    </nav>
+    <p id="data-error" class="error-banner hidden"></p>
+
+    <section id="tab-overview" class="tab-panel">
+      <div id="kpi-grid" class="kpi-grid"></div>
+      <div class="overview-grid">
+        <section class="panel span-2"><div class="section-head"><div><p class="eyebrow">LIVE ACCURACY</p><h2>实盘指标准确率</h2></div><span class="section-note">仅已核销快照</span></div><div id="live-metrics" class="metric-grid"></div></section>
+        <section class="panel"><div class="section-head"><div><p class="eyebrow">SETTLEMENT</p><h2>赛果核销</h2></div></div><div id="settlement-stats"></div></section>
+        <section class="panel span-2"><div class="section-head"><div><p class="eyebrow">ACTIVITY</p><h2>近 14 天活跃</h2></div><span class="section-note">提问 / 预测</span></div><div id="activity-chart" class="activity-chart"></div></section>
+      </div>
+    </section>
+
+    <section id="tab-predictions" class="tab-panel hidden">
+      <div class="panel">
+        <div class="section-head"><div><p class="eyebrow">PREDICTION VS RESULT</p><h2>赛前预测与真实赛果</h2></div><span id="prediction-count" class="section-note"></span></div>
+        <div class="filters">
+          <label>开始日期<input id="filter-from" type="date" /></label><label>结束日期<input id="filter-to" type="date" /></label>
+          <label>联赛<select id="filter-league"><option value="">全部联赛</option></select></label>
+          <label>模型版本<select id="filter-release"><option value="">全部版本</option></select></label>
+          <label>核销状态<select id="filter-status"><option value="">全部状态</option><option value="settled">已核销</option><option value="pending">待核销</option><option value="uncovered">未覆盖</option><option value="ambiguous">匹配歧义</option></select></label>
+          <button id="reset-filters" class="button subtle" type="button">重置筛选</button>
+        </div>
+        <div class="table-wrap"><table class="prediction-table"><thead><tr><th>比赛 / 预测时间</th><th>赛前 AI 首选</th><th>实际赛果</th><th>命中项</th><th>状态 / 版本</th></tr></thead><tbody id="prediction-rows"></tbody></table></div>
+        <div id="prediction-empty" class="empty-state hidden">暂无符合条件的预测快照</div>
+      </div>
+    </section>
+
+    <section id="tab-questions" class="tab-panel hidden">
+      <div class="panel"><div class="section-head"><div><p class="eyebrow">QUESTION LOG</p><h2>问答历史</h2></div><span id="question-count" class="section-note"></span></div><div id="question-list" class="question-list"></div><div id="question-empty" class="empty-state hidden">暂无问答记录</div></div>
+    </section>
+
+    <section id="tab-models" class="tab-panel hidden">
+      <div id="model-versions"></div>
+    </section>
+
+    <div class="danger-zone"><button id="clear-mine" class="button danger" type="button">清空我的历史</button><span>只删除当前账号的数据，不影响其他用户。</span></div>
+  </section>
+</main>
+<footer class="admin-footer">预测结果仅供娱乐与数据研究参考，不构成任何建议。</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/store.js"></script>
+<script src="js/config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/history.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

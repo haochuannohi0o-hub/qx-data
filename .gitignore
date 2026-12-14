@@ -1,0 +1,16 @@
+# 管道临时缓存与日志：只保留云端续跑必需的状态文件
+node_modules/
+*.log
+.DS_Store
+
+# 本机 Trae 部署凭证，绝不入库（云端走 GitHub Pages，用不到它）
+pipeline/.deploy.env
+
+pipeline/out/*
+!pipeline/out/fixtures_archive.json
+!pipeline/out/live_results.json
+!pipeline/out/asia_results.json
+!pipeline/out/live_board.json
+!pipeline/out/live_board_live.json
+!pipeline/out/xg_fixtures.json
+!pipeline/out/ucl_current.json

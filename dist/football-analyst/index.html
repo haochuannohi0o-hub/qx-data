@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>绿茵智算 · 足球赛果趣味推演</title>
+<meta name="description" content="球队数据与 AI 趣味推演：胜平负倾向、比分、半场走势与赛后复盘" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123f31'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38'%3E⚽%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">⚽</div>
+    <div>
+      <h1>绿茵智算</h1>
+      <p>球队数据 · AI 趣味推演</p>
+    </div>
+  </div>
+  <nav class="nav" id="tab-nav">
+    <button class="nav-btn active" data-view="spf">胜平负倾向</button>
+    <button class="nav-btn" data-view="score">比分推演</button>
+    <button class="nav-btn" data-view="halffull">半场走势</button>
+    <button class="nav-btn" data-view="chat">AI 助手</button>
+    <button class="nav-btn" data-view="predictor">自定义预测</button>
+  </nav>
+</header>
+
+<div class="status-bar" id="status-bar">
+  <span id="status-text">正在加载赛事数据…</span>
+  <button class="btn ghost sm" id="refresh-btn">⟳ 刷新</button>
+</div>
+
+<div class="model-bar">
+  <div class="model-status" id="model-status">正在加载模型指標…</div>
+  <div class="account-actions">
+    <a class="btn ghost sm" href="admin.html">预测后台</a>
+    <button class="btn ghost sm" id="account-btn" type="button">登录同步</button>
+  </div>
+</div>
+
+<main>
+  <div id="filters"></div>
+  <div id="app"></div>
+</main>
+
+<!-- AI 预测详情弹层 -->
+<div class="modal-mask hidden" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="modal-title">AI 预测</span>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="modal-mask hidden" id="account-modal">
+  <div class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <div class="modal-head"><span id="account-title">账号与跨设备同步</span><button class="modal-close" id="account-close" type="button" aria-label="关闭">✕</button></div>
+    <div class="account-body">
+      <p class="muted">使用邮箱登录链接，保存你主动查看的预测与问答。未登录不会上传记录。</p>
+      <form id="login-form" class="login-form">
+        <input id="login-email" type="email" required autocomplete="email" placeholder="你的邮箱" />
+        <button class="btn primary" type="submit">发送登录链接</button>
+      </form>
+      <div id="account-user" class="account-user hidden"></div>
+      <p id="account-message" class="account-message" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<footer class="disclaimer">
+  <p>📌 赛事信息与球队数据来自公开渠道；胜平负倾向、比分与半场走势由统计模型推演。<strong>内容仅供娱乐与数据研究参考</strong>，不构成任何形式的建议。</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/sporttery.js"></script>
+<script src="js/store.js"></script>
+<script src="js/config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/history.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+name: 球析数据同步
+
+# 数据管道搬到 GitHub 托管运行：电脑关机、锁屏都不影响。
+# 北京时间 = UTC + 8
+on:
+  schedule:
+    # 赛程 / 在盘比分 / 文字直播：每 10 分钟
+    - cron: '*/10 * * * *'
+    # 开奖时段抓彩票：北京 21:45、22:45（大乐透 一/三/六 21:25，双色球 二/四/日 21:15）
+    - cron: '45 13,14 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: qx-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 赛前归档、既有赛果等续跑状态放在 Actions 缓存里，
+      # 不提交进 git，避免每 10 分钟一次提交把仓库历史撑爆
+      - name: 恢复管道状态
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data
+            pipeline/out
+          key: qx-state-${{ github.run_id }}
+          restore-keys: |
+            qx-state-
+
+      - name: 赛程、推演与在盘数据
+        run: |
+          node pipeline/fixtures.js
+          node pipeline/live.js
+
+      - name: 彩票开奖
+        if: github.event.schedule == '45 13,14 * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          node pipeline/lottery/fetch-dball.js
+          node pipeline/lottery/fetch-slotto.js
+
+      - name: 检查产物合法性
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const n of ["fixtures", "live", "track", "dball", "slotto"]) {
+              const p = `data/${n}.json`;
+              if (!fs.existsSync(p)) { console.log(`[skip] ${n}.json 不存在`); continue; }
+              JSON.parse(fs.readFileSync(p, "utf8"));
+              console.log(`${n}.json ${(fs.statSync(p).size / 1024).toFixed(0)}KB ok`);
+            }
+            const fx = JSON.parse(fs.readFileSync("data/fixtures.json", "utf8"));
+            console.log("赛程场次:", (fx.matches || []).length);
+            if (!(fx.matches || []).length) process.exit(1);
+          '
+
+      - name: 发布到 GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./data
+          publish_branch: gh-pages
+          destination_dir: data
+          force_orphan: true
+
+      - name: 保存管道状态
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            pipeline/out
+          key: qx-state-${{ github.run_id }}

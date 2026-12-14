@@ -1,0 +1,11 @@
+{
+  "releaseId": "time-split-v2-34bc55765ffe",
+  "updated": "2026-11-21T10:26:49.890Z",
+  "source": "uncalibrated-baseline",
+  "sampleSize": 1364,
+  "global": {
+    "shrink": 0
+  },
+  "buckets": [],
+  "status": "candidate-rejected"
+}
