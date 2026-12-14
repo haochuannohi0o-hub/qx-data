@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -94,6 +94,33 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # jsDelivr 从分支取文件，且分支缓存约 12 小时：
+      # 每次发布后强制覆盖 gh-pages 并主动清缓存，国内节点才能拿到最新数据
+      - name: 同步 gh-pages 分支（jsDelivr 源）
+        run: |
+          mkdir -p "$RUNNER_TEMP/jd/data"
+          cp data/*.json "$RUNNER_TEMP/jd/data/"
+          cd "$RUNNER_TEMP/jd"
+          git init -q -b gh-pages
+          git config user.name "qx-bot"
+          git config user.email "qx-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 清除 jsDelivr 缓存
+        run: |
+          for f in fixtures live track prematch; do
+            curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
+          done
+          if [ "${{ github.event.schedule }}" = "45 13,14 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            for f in dball slotto; do
+              curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
+            done
+          fi
 
       - name: 保存管道状态
         if: always()
