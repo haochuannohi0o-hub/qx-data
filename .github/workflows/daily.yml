@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '0 4 * * *'
   workflow_dispatch:
+  # 外部定时器（cron-job.org）用这个事件触发每日全量
+  repository_dispatch:
+    types: [daily]
   push:
     branches: [main]
     paths:

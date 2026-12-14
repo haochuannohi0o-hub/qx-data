@@ -9,6 +9,9 @@ on:
     # 开奖时段抓彩票：北京 21:45、22:45（大乐透 一/三/六 21:25，双色球 二/四/日 21:15）
     - cron: '45 13,14 * * *'
   workflow_dispatch:
+  # 外部定时器（cron-job.org）用这个事件触发，绕开 GitHub 自带的不可靠 cron
+  repository_dispatch:
+    types: [sync]
   # 代码一变就立即跑一次，便于部署后自测；数据本身不回写仓库，不会形成循环
   push:
     branches: [main]
