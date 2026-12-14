@@ -23,12 +23,17 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -74,14 +79,21 @@ jobs:
             if (!(fx.matches || []).length) process.exit(1);
           '
 
-      - name: 发布到 GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      # GitHub Pages 源已设为 GitHub Actions：把 data 放进 _site/data 后整体发布，
+      # 小程序访问路径保持 /data/xxx.json 不变
+      - name: 组装站点
+        run: |
+          mkdir -p _site/data
+          cp data/*.json _site/data/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./data
-          publish_branch: gh-pages
-          destination_dir: data
-          force_orphan: true
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: 保存管道状态
         if: always()
