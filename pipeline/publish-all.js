@@ -3,7 +3,9 @@
 // 统一发布脚本：pipeline 产出 data/*.json 后，同时推两个数据源：
 //   1. GitHub gh-pages 分支 — 兜底（jsDelivr / github.io）
 //   2. 火山引擎 TOS — 小程序主用（public/data/*.json，分钟级无缓存）
-// 设计目标：零 npm 依赖（纯 Node 20 原生 API），GitHub Actions runner 直接跑。
+// 设计：Node 原生（gh-pages 推）+ tosutil spawn（TOS 上传）
+//   tosutil 签名经过官方验证，避免自己手写 TOS V4 踩坑。
+//   首次运行会自动从火山引擎 CDN 下载 tosutil (linux amd64) 到 ~/.cache/tosutil/。
 //
 // 环境变量：
 //   TASK        = sync | lottery | daily
@@ -12,13 +14,16 @@
 //   GITHUB_TOKEN = fine-grained token 或 GITHUB_TOKEN
 //   TOS_BUCKET  = qx-pipeline-state
 //   TOS_REGION  = cn-beijing
-//   TOS_PREFIX  = public/data  （TOS 对象 key 前缀，默认 public/data）
+//   TOS_PREFIX  = public/data
 //   VOLC_ACCESS_KEY_ID
 //   VOLC_SECRET_ACCESS_KEY
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { spawn, spawnSync } = require('child_process');
+const https = require('https');
+const os = require('os');
 
 // ================ CLI ================
 const args = process.argv.slice(2);
@@ -39,104 +44,101 @@ const log = (...a) => console.log(`[pub:${TASK}]`, ...a);
 const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json')).sort();
 log(`待发布 ${files.length} 个 json 文件 (${DATA_DIR})`);
 
-// ================ 签名：火山引擎 TOS V4 ================
-// TOS V4 兼容 AWS SigV4，但有几处差异：
-//   service = 'tos', 算法前缀 'TOS4-HMAC-SHA256', header 前缀 'x-tos-'
-//   必须带 x-tos-content-sha256（body 的 hex sha256，包括空串的 e3b0c...）
-// 文档：https://www.volcengine.com/docs/6349/100200
+// ================ tosutil 下载 + 定位 ================
+// tosutil v4.x Linux amd64 下载链接（火山引擎官方）
+// 参考：https://www.volcengine.com/docs/6349/74820
+const TOSUTIL_DIR = path.join(os.homedir(), '.cache', 'tosutil');
+const TOSUTIL_BIN = path.join(TOSUTIL_DIR, 'tosutil');
 
-function hmac(key, msg) { return crypto.createHmac('sha256', key).update(msg).digest(); }
-function sha256hex(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
-
-function tosSignHeaders(method, path, headers, bodyBuf) {
-  const now = new Date();
-  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, ''); // 20261215T123456Z
-  const dateStamp = amzDate.slice(0, 8);                             // 20261215
-  const bodyHash = bodyBuf ? sha256hex(bodyBuf) : sha256hex(Buffer.alloc(0));
-
-  // Canonical Headers（小写排序）
-  const allHeaders = { ...headers };
-  allHeaders['host'] = `${TOS_BUCKET}.tos-${TOS_REGION}.volces.com`;
-  allHeaders['x-tos-date'] = amzDate;
-  allHeaders['x-tos-content-sha256'] = bodyHash;
-  const canonHeaderNames = Object.keys(allHeaders).map((k) => k.toLowerCase()).sort();
-  const canonHeaders = canonHeaderNames
-    .map((k) => `${k}:${String(allHeaders[k]).trim()}`)
-    .join('\n') + '\n';
-  const signedHeader = canonHeaderNames.join(';');
-
-  const canonicalRequest = [
-    method,
-    path,                  // e.g. /public/data/fixtures.json  (无 query)
-    '',                    // canonical query string，PUT 不传 query
-    canonHeaders,
-    signedHeader,
-    bodyHash,
-  ].join('\n');
-
-  const credentialScope = `${dateStamp}/${TOS_REGION}/tos/request`;
-  const stringToSign = [
-    'TOS4-HMAC-SHA256',
-    amzDate,
-    credentialScope,
-    sha256hex(canonicalRequest),
-  ].join('\n');
-
-  const kDate = hmac(Buffer.from('TOS4' + VOLC_SK, 'utf8'), dateStamp);
-  const kRegion = hmac(kDate, TOS_REGION);
-  const kService = hmac(kRegion, 'tos');
-  const kSigning = hmac(kService, 'request');
-  const signature = hmac(kSigning, stringToSign).toString('hex');
-
-  const auth =
-    `TOS4-HMAC-SHA256 Credential=${VOLC_AK}/${credentialScope}, ` +
-    `SignedHeaders=${signedHeader}, Signature=${signature}`;
-
-  const out = {
-    Host: allHeaders['host'],
-    'X-Tos-Date': amzDate,
-    'X-Tos-Content-Sha256': bodyHash,
-    Authorization: auth,
-    'Content-Type': allHeaders['content-type'] || 'application/json',
-  };
-  if (allHeaders['content-length']) out['Content-Length'] = allHeaders['content-length'];
-  return { headers: out, path };
-}
-
-// ================ HTTP PUT（原生 https） ================
-function httpsPut(url, headers, bodyBuf) {
-  return new Promise((resolve, reject) => {
-    const u = new URL(url);
-    const reqHeaders = { ...headers, 'Content-Length': bodyBuf.length };
-    const req = require('https').request(
-      { hostname: u.hostname, path: u.pathname + u.search, method: 'PUT', headers: reqHeaders, timeout: 30000 },
-      (res) => {
-        const chunks = [];
-        res.on('data', (c) => chunks.push(c));
-        res.on('end', () => {
-          const body = Buffer.concat(chunks).toString();
-          if (res.statusCode >= 200 && res.statusCode < 300) resolve({ status: res.statusCode });
-          else reject(new Error(`PUT ${u.pathname} -> ${res.statusCode}: ${body.slice(0, 400)}`));
-        });
-      }
-    );
-    req.on('error', reject);
-    req.setTimeout(30000, () => { req.destroy(); reject(new Error('timeout')); });
-    req.write(bodyBuf);
-    req.end();
+function ensureTosutil() {
+  if (fs.existsSync(TOSUTIL_BIN)) {
+    log(`tosutil 已存在 ${TOSUTIL_BIN}`);
+    return;
+  }
+  if (fs.existsSync('/tmp/tosutil')) {
+    fs.cpSync('/tmp/tosutil', TOSUTIL_BIN);
+    fs.chmodSync(TOSUTIL_BIN, 0o755);
+    log(`从 /tmp/tosutil 复制到 ${TOSUTIL_BIN}`);
+    return;
+  }
+  log(`下载 tosutil 到 ${TOSUTIL_DIR}...`);
+  fs.mkdirSync(TOSUTIL_DIR, { recursive: true });
+  // Linux amd64，v4.1.4（与本地同版本）
+  const url = 'https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil';
+  downloadFile(url, TOSUTIL_BIN).then(() => {
+    fs.chmodSync(TOSUTIL_BIN, 0o755);
+    log(`tosutil 下载完成`);
+  }).catch((e) => {
+    console.error(`下载 tosutil 失败: ${e.message}`);
+    process.exit(3);
   });
 }
 
-// ================ TOS 上传 ================
-async function uploadToTOS(filename) {
-  const bodyBuf = fs.readFileSync(path.join(DATA_DIR, filename));
-  const objectKey = `${TOS_PREFIX}/${filename}`;
-  const { headers } = tosSignHeaders('PUT', `/${objectKey}`, {}, bodyBuf);
-  const url = `https://${TOS_BUCKET}.tos-${TOS_REGION}.volces.com/${objectKey}`;
-  return httpsPut(url, headers, bodyBuf);
+function downloadFile(url, dest) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const file = fs.createWriteStream(dest);
+    const req = https.get({ hostname: u.hostname, path: u.pathname, timeout: 120000 }, (res) => {
+      if (res.statusCode !== 200) { reject(new Error(`HTTP ${res.statusCode}`)); return; }
+      res.pipe(file);
+      file.on('finish', () => file.close(resolve));
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('timeout')); });
+  });
 }
 
-// ================ GitHub gh-pages 推送（REST API） ================
+// ================ TOS 上传（通过 tosutil spawn） ================
+function spawnTosutil(argv) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(TOSUTIL_BIN, argv, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    p.stdout.on('data', (d) => out += d);
+    p.stderr.on('data', (d) => err += d);
+    p.on('close', (code) => {
+      if (code === 0) resolve(out);
+      else reject(new Error(`tosutil exit ${code}: ${(out + err).slice(-400)}`));
+    });
+    p.on('error', reject);
+  });
+}
+
+// 写一个临时 config 文件（一次性，用完即删）
+function writeTempConfig() {
+  const cfgPath = path.join(os.tmpdir(), `.tos-publish-${crypto.randomBytes(6).toString('hex')}.conf`);
+  fs.writeFileSync(cfgPath, `endpoint=tos-${TOS_REGION}.volces.com\nregion=${TOS_REGION}\nak=${VOLC_AK}\nsk=${VOLC_SK}\n`);
+  return cfgPath;
+}
+
+async function uploadToTOS() {
+  ensureTosutil();
+  const cfgPath = writeTempConfig();
+  let ok = 0, fail = 0;
+  const fails = [];
+  const t0 = Date.now();
+
+  try {
+    for (const f of files) {
+      const localFile = path.join(DATA_DIR, f);
+      const tosKey = `tos://${TOS_BUCKET}/${TOS_PREFIX}/${f}`;
+      try {
+        await spawnTosutil(['cp', localFile, tosKey, `-conf=${cfgPath}`]);
+        ok += 1;
+        log(`  tos ok  ${f}`);
+      } catch (e) {
+        fail += 1;
+        fails.push(f + ':' + e.message.split('\n')[0]);
+        log(`  tos fail ${f}: ${e.message.split('\n')[0]}`);
+      }
+    }
+  } finally {
+    try { fs.unlinkSync(cfgPath); } catch {}
+  }
+
+  return { ok, fail, sec: Math.round((Date.now() - t0) / 1000), fails };
+}
+
+// ================ GitHub gh-pages 推送（REST API，纯 Node） ================
 function gh(method, apiPath, body) {
   return new Promise((resolve, reject) => {
     const data = body ? JSON.stringify(body) : null;
@@ -147,7 +149,7 @@ function gh(method, apiPath, body) {
       'X-GitHub-Api-Version': '2022-11-28',
     };
     if (data) { headers['Content-Type'] = 'application/json'; headers['Content-Length'] = Buffer.byteLength(data); }
-    const req = require('https').request(
+    const req = https.request(
       { hostname: 'api.github.com', path: apiPath, method, headers, timeout: 30000 },
       (res) => {
         const chunks = [];
@@ -197,28 +199,9 @@ async function main() {
 
   if (VOLC_AK && VOLC_SK) {
     log(`TOS 直传开始 (${TOS_BUCKET}/${TOS_REGION}/${TOS_PREFIX}/)`);
-    const t0 = Date.now();
-    let ok = 0, fail = 0;
-    const fails = [];
-    // 4 路并发，actions runner 网络不错
-    const q = files.slice();
-    const worker = async () => {
-      while (q.length) {
-        const f = q.shift();
-        try {
-          await uploadToTOS(f);
-          ok += 1;
-          log(`  tos ok  ${f}`);
-        } catch (e) {
-          fail += 1;
-          fails.push(f + ':' + e.message);
-          log(`  tos fail ${f}: ${e.message}`);
-        }
-      }
-    };
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    summary.tos = { ok, fail, sec: Math.round((Date.now() - t0) / 1000), fails };
-    log(`TOS 完成: ${ok}ok ${fail}fail (${summary.tos.sec}s)`);
+    summary.tos = await uploadToTOS();
+    log(`TOS 完成: ${summary.tos.ok}ok ${summary.tos.fail}fail (${summary.tos.sec}s)`);
+    if (summary.tos.fail > 0) summary.tos.fails.slice(0, 3).forEach((f) => log(`  fail: ${f}`));
   } else {
     log('WARN VOLC_ACCESS_KEY_ID/VOLC_SECRET_ACCESS_KEY 未设置，跳过 TOS');
     summary.tos = 'skipped (no creds)';
@@ -243,13 +226,11 @@ async function main() {
   console.log(JSON.stringify(summary, null, 2));
   const tosOk = typeof summary.tos === 'object' && summary.tos.fail === 0;
   const ghOk = typeof summary.github === 'object' && summary.github.commit;
-  const allTriedFailed = (summary.tos && summary.tos.fails) || (typeof summary.github === 'object' && summary.github.error);
-  // 至少一条路成功就算整体 ok，允许单路失败（TOS 可能短时不可用、gh-pages 可能被限流）
   if (!tosOk && !ghOk) {
     console.warn('WARN: 所有发布目标都没成功（可能是凭证没配），但不退出');
   }
   if (typeof summary.tos === 'object' && summary.tos.fail > 0) {
-    console.warn(`WARN: TOS 有 ${summary.tos.fail} 个文件上传失败，具体见 fails 列表`);
+    console.warn(`WARN: TOS 有 ${summary.tos.fail} 个文件上传失败`);
   }
 }
 
