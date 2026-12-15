@@ -1,42 +1,35 @@
-name: 球析数据同步
+name: 球析数据管道（sync + lottery）
 
-# 数据管道搬到 GitHub 托管运行：电脑关机、锁屏都不影响。
-# 北京时间 = UTC + 8
+# GitHub 对公开仓库的 Actions 免费；cron 按 UTC 调度：北京 = UTC + 8。
+#   sync:     每 10 分钟抓赛程 + 实时比分     ← */10 * * * * (UTC 即北京)
+#   lottery:  开奖时段抓彩票                   ← 45 13,14 * * *  (UTC) = 北京 21:45 / 22:45
+#   daily:    每日全量赛果/校准/账本/重训       ← 单独文件 daily.yml 0 4 * * * (UTC) = 北京 12:00
+# 发布路径：统一走 pipeline/publish-all.js → TOS 直传 + gh-pages 兜底
+#   - 小程序主用 TOS:  https://qx-pipeline-state.tos-cn-beijing.volces.com/public/data/
+#   - jsDelivr / github.io 作为备用，gh-pages 照常更新
 on:
   schedule:
-    # 赛程 / 在盘比分 / 文字直播：每 10 分钟
     - cron: '*/10 * * * *'
-    # 开奖时段抓彩票：北京 21:45、22:45（大乐透 一/三/六 21:25，双色球 二/四/日 21:15）
     - cron: '45 13,14 * * *'
   workflow_dispatch:
-  # 外部定时器（cron-job.org）用这个事件触发，绕开 GitHub 自带的不可靠 cron
-  repository_dispatch:
-    types: [sync]
-  # 代码一变就立即跑一次，便于部署后自测；数据本身不回写仓库，不会形成循环
   push:
     branches: [main]
     paths:
       - 'pipeline/**'
-      - 'js/**'
-      - 'data/*.json'
       - '.github/workflows/sync.yml'
 
 concurrency:
   group: qx-sync
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write   # publish-all.js 推 gh-pages 分支用
+    env:
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
 
@@ -44,8 +37,23 @@ jobs:
         with:
           node-version: '20'
 
-      # 赛前归档、既有赛果等续跑状态放在 Actions 缓存里，
-      # 不提交进 git，避免每 10 分钟一次提交把仓库历史撑爆
+      - id: meta
+        name: 判断任务类型
+        run: |
+          # workflow_dispatch 默认跑 sync + lottery；schedule 按 cron 分
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "task=lottery" >> $GITHUB_OUTPUT
+            echo "run_lottery=true" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "45 13,14 * * *" ]; then
+            echo "task=lottery" >> $GITHUB_OUTPUT
+            echo "run_lottery=true" >> $GITHUB_OUTPUT
+          else
+            echo "task=sync" >> $GITHUB_OUTPUT
+            echo "run_lottery=false" >> $GITHUB_OUTPUT
+          fi
+
+      # 管道持续状态（赛前归档、实时比分快照、模型训练中间产物）
+      # 存在 Actions 缓存里，不提交进 git 避免历史膨胀
       - name: 恢复管道状态
         uses: actions/cache/restore@v4
         with:
@@ -56,19 +64,13 @@ jobs:
           restore-keys: |
             qx-state-
 
-      - name: 赛程、推演与在盘数据
+      - name: 赛程 & 实时比分
         run: |
           node pipeline/fixtures.js
           node pipeline/live.js
 
-      # 抓不到数据时 fixtures.js 会静默保留旧快照，光看步骤是绿的。
-      # 这里把云端真实响应写进 data/diag.json 一并发布，便于远程定位拦截方式。
-      - name: 抓取诊断
-        if: always()
-        run: node pipeline/diag_remote.js
-
-      - name: 彩票开奖
-        if: github.event.schedule == '45 13,14 * * *' || github.event_name == 'workflow_dispatch'
+      - name: 彩票开奖（仅 lottery 分支）
+        if: steps.meta.outputs.run_lottery == 'true'
         run: |
           node pipeline/lottery/fetch-dball.js
           node pipeline/lottery/fetch-slotto.js
@@ -77,66 +79,31 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            for (const n of ["fixtures", "live", "track", "dball", "slotto"]) {
+            const must = ["fixtures","live"];
+            if ("${{ steps.meta.outputs.run_lottery }}" === "true") must.push("dball","slotto");
+            let fail = 0;
+            for (const n of must) {
               const p = `data/${n}.json`;
-              if (!fs.existsSync(p)) { console.log(`[skip] ${n}.json 不存在`); continue; }
-              JSON.parse(fs.readFileSync(p, "utf8"));
-              console.log(`${n}.json ${(fs.statSync(p).size / 1024).toFixed(0)}KB ok`);
+              if (!fs.existsSync(p)) { console.error("MISS " + p); fail++; continue; }
+              const j = JSON.parse(fs.readFileSync(p, "utf8"));
+              console.log(n + ".json " + (fs.statSync(p).size/1024).toFixed(0) + "KB  generatedAt=" + (j.generatedAt||"-"));
             }
-            const fx = JSON.parse(fs.readFileSync("data/fixtures.json", "utf8"));
-            console.log("赛程场次:", (fx.matches || []).length);
-            if (!(fx.matches || []).length) process.exit(1);
+            if (fail) process.exit(1);
           '
 
-      # GitHub Pages 源已设为 GitHub Actions：把 data 放进 _site/data 后整体发布，
-      # 小程序访问路径保持 /data/xxx.json 不变
-      - name: 组装站点
-        run: |
-          mkdir -p _site/data
-          cp data/*.json _site/data/
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-      # jsDelivr 从分支取文件，且分支缓存约 12 小时：
-      # 每次发布后强制覆盖 gh-pages 并主动清缓存，国内节点才能拿到最新数据
-      - name: 同步 gh-pages 分支（jsDelivr 源）
-        run: |
-          mkdir -p "$RUNNER_TEMP/jd/data"
-          cp data/*.json "$RUNNER_TEMP/jd/data/"
-          cd "$RUNNER_TEMP/jd"
-          git init -q -b gh-pages
-          git config user.name "qx-bot"
-          git config user.email "qx-bot@users.noreply.github.com"
-          git add -A
-          git commit -q -m "data $(date -u +%FT%TZ)"
-          ok=0
-          for i in 1 2 3; do
-            if git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>"$RUNNER_TEMP/push.err"; then
-              ok=1; break
-            fi
-            echo "gh-pages 推送失败（第 $i 次），稍后重试"; cat "$RUNNER_TEMP/push.err"; sleep 8
-          done
-          [ "$ok" = 1 ] || { echo "gh-pages 推送连续失败"; exit 1; }
+      # 双路发布：TOS 直传（小程序主用）+ gh-pages（jsDelivr/github.io 兜底）
+      # publish-all.js 零 npm 依赖，纯 Node 原生 V4 签名上传
+      - name: 发布到 TOS + gh-pages
+        run: node pipeline/publish-all.js --task=${{ steps.meta.outputs.task }}
         env:
+          TASK: ${{ steps.meta.outputs.task }}
+          GITHUB_REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 清除 jsDelivr 缓存
-        run: |
-          for f in fixtures live track prematch; do
-            curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
-          done
-          if [ "${{ github.event.schedule }}" = "45 13,14 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            for f in dball slotto; do
-              curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
-            done
-          fi
+          VOLC_ACCESS_KEY_ID: ${{ secrets.VOLC_ACCESS_KEY_ID }}
+          VOLC_SECRET_ACCESS_KEY: ${{ secrets.VOLC_SECRET_ACCESS_KEY }}
+          TOS_BUCKET: qx-pipeline-state
+          TOS_REGION: cn-beijing
+          TOS_PREFIX: public/data
 
       - name: 保存管道状态
         if: always()

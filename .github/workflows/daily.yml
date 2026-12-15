@@ -1,34 +1,30 @@
 name: 球析每日全量
 
-# 每天北京时间 12:00 跑一次全量：抓赛果、回测、战绩统计、情报伤停，再发布。
-# 高频赛程/比分仍由 sync.yml 每 10 分钟更新，两者共用同一并发组，不会互相踩数据。
+# 北京时间 12:00 跑全量：赛果刷新、时间外校准重训、情报伤停更新、账本统计。
+# 高频 sync.yml 负责每 10 分钟的赛程/比分，两者共用 state cache 互不踩数据。
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '0 4 * * *'   # UTC = 北京 12:00
   workflow_dispatch:
-  # 外部定时器（cron-job.org）用这个事件触发每日全量
-  repository_dispatch:
-    types: [daily]
   push:
     branches: [main]
     paths:
       - '.github/workflows/daily.yml'
       - 'pipeline/daily.sh'
-      - 'pipeline/lottery_refresh.sh'
+      - 'pipeline/calibrate.js'
 
 concurrency:
   group: qx-data
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 jobs:
   daily:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
 
@@ -45,46 +41,28 @@ jobs:
           key: qx-state-${{ github.run_id }}
           restore-keys: qx-state-
 
-      # 上一次异常退出可能留下锁目录，缓存恢复后会挡住整个 daily
+      # 上次异常退出可能留下 .run.lock，挡住整个 daily
       - name: 清理残留锁
         run: rm -rf pipeline/out/.run.lock
 
       - name: 每日全量（只算不部署）
-        run: SKIP_DEPLOY=1 bash pipeline/daily.sh
-        env:
-          TZ: Asia/Shanghai
-        # 单步失败（某个数据源挂了）不该阻断发布，旧数据继续用
+        # SKIP_DEPLOY=1 跳过静态站点部署（那套旧的 deploy_site.sh 依赖本地插件）
+        # FORCE_RUN=1 清 .run.lock 避免死锁残留
+        # continue-on-error: 某一步数据挂了不该阻断整次每日训练发布
+        run: SKIP_DEPLOY=1 FORCE_RUN=1 bash pipeline/daily.sh
         continue-on-error: true
 
-      # daily 不直接发布 Pages：高频流水线每 10 分钟会重新组装并部署，
-      # 两者同时部署同一站点会互相冲突（deploy-pages 报错）。
-      # 这里只把数据推到 jsDelivr 源，Pages 由 sync.yml 接管。
-      - name: 同步 gh-pages 分支（jsDelivr 源）
-        run: |
-          mkdir -p "$RUNNER_TEMP/jd/data"
-          cp data/*.json "$RUNNER_TEMP/jd/data/"
-          cd "$RUNNER_TEMP/jd"
-          git init -q -b gh-pages
-          git config user.name "qx-bot"
-          git config user.email "qx-bot@users.noreply.github.com"
-          git add -A
-          git commit -q -m "daily $(date -u +%FT%TZ)"
-          ok=0
-          for i in 1 2 3; do
-            if git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>"$RUNNER_TEMP/push.err"; then
-              ok=1; break
-            fi
-            echo "gh-pages 推送失败（第 $i 次），稍后重试"; cat "$RUNNER_TEMP/push.err"; sleep 8
-          done
-          [ "$ok" = 1 ] || { echo "gh-pages 推送连续失败"; exit 1; }
+      - name: 发布到 TOS + gh-pages
+        run: node pipeline/publish-all.js --task=daily
         env:
+          TASK: daily
+          GITHUB_REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 清除 jsDelivr 缓存
-        run: |
-          for f in fixtures live track prematch dball slotto metrics results injuries injury-adjust; do
-            curl -s -o /dev/null --max-time 15 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@gh-pages/data/${f}.json" || true
-          done
+          VOLC_ACCESS_KEY_ID: ${{ secrets.VOLC_ACCESS_KEY_ID }}
+          VOLC_SECRET_ACCESS_KEY: ${{ secrets.VOLC_SECRET_ACCESS_KEY }}
+          TOS_BUCKET: qx-pipeline-state
+          TOS_REGION: cn-beijing
+          TOS_PREFIX: public/data
 
       - name: 保存状态缓存
         uses: actions/cache/save@v4

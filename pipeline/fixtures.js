@@ -373,11 +373,10 @@ async function main() {
     if (!j || !j.success || !j.value) throw new Error((j && j.errorMessage) || '接口返回异常');
     payload = j.value;
   } catch (e) {
-    if (fs.existsSync(OUT)) {
-      console.warn('[fixtures] 拉取失败（' + e.message + '），保留上一版快照');
-      return;
-    }
-    throw e;
+    const hasSnapshot = fs.existsSync(OUT);
+    console.error('[fixtures] 拉取失败（' + e.message + '）' + (hasSnapshot ? '，保留上一版快照并以非零退出码上报' : '，无可用快照'));
+    process.exitCode = 1;
+    return;
   }
 
   let marketRejected = 0;

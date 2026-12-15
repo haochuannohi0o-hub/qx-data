@@ -10,8 +10,13 @@ LOG="$ROOT/pipeline/out/daily.log"
 STAMP="$ROOT/pipeline/out/.last_success"
 LOCK="$ROOT/pipeline/out/.run.lock"
 # 同一时间只允许一个实例（定时任务 / 系统计划可能撞车）
+# FORCE_RUN=1 时强制清掉残留锁（云端实例被杀会留下死锁）
+if [ "${FORCE_RUN:-0}" = "1" ]; then
+  rmdir "$LOCK" 2>/dev/null || true
+fi
 if ! mkdir "$LOCK" 2>/dev/null; then
-  age=$(( $(date +%s) - $(stat -f %m "$LOCK" 2>/dev/null || date +%s) ))
+  _mtime=$(stat -c %Y "$LOCK" 2>/dev/null || stat -f %m "$LOCK" 2>/dev/null || date +%s)
+  age=$(( $(date +%s) - _mtime ))
   if [ "$age" -gt 1200 ]; then
     rmdir "$LOCK" 2>/dev/null || true
   fi
@@ -32,7 +37,7 @@ if [ -f "$STAMP" ] && [ "${FORCE_RUN:-0}" != "1" ]; then
 fi
 exec > >(tee -a "$LOG") 2>&1
 echo "==================== daily run $(date '+%Y-%m-%d %H:%M:%S %Z') ===================="
-TD="$(ls -d /Users/haochuan/.trae-cn/plugins/trae-remote-official/deployment/*/skills/deployment/scripts/trae-deploy 2>/dev/null | tail -1)"
+TD="$(ls -d /Users/haochuan/.trae-cn/plugins/trae-remote-official/deployment/*/skills/deployment/scripts/trae-deploy 2>/dev/null | tail -1)" || true
 SITE_ID="37ktgpccit07811trsh"
 TAGS="123,156,167"
 fail() { echo "[daily] FAIL: $1"; exit 1; }

@@ -10,8 +10,26 @@ const core = require('./lotto-core');
 const modelLib = require('./lotto-model');
 
 const API = 'https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice';
-// 小程序内嵌数据（构建期用）。云端运行没有小程序目录时自动跳过
-const OUT = path.join(__dirname, '..', '..', '..', 'football-miniapp', 'src', 'packageDball', 'data', 'dball.ts');
+// 小程序内嵌数据（构建期用）。云端运行没有小程序目录时自动跳过。
+// 不能写死相对路径：本脚本可能经软链（workspace/football-analyst -> 真实仓库）调用，
+// __dirname 会被解析成真实路径，导致定位不到小程序目录而静默跳过（内置数据长期不更新）。
+function findMiniappDir() {
+  const cands = [];
+  if (process.env.MINIAPP_DIR) cands.push(process.env.MINIAPP_DIR);
+  cands.push(process.cwd());
+  let d = __dirname;
+  for (let i = 0; i < 8; i += 1) {
+    cands.push(path.join(d, 'football-miniapp'));
+    const parent = path.dirname(d);
+    if (parent === d) break;
+    d = parent;
+  }
+  return cands.find((p) => p && fs.existsSync(path.join(p, 'src', 'packageDball'))) || null;
+}
+const MINIAPP_DIR = findMiniappDir();
+const OUT = MINIAPP_DIR
+  ? path.join(MINIAPP_DIR, 'src', 'packageDball', 'data', 'dball.ts')
+  : path.join(__dirname, '.dball.ts.skip');
 const YEARS = 5;
 const HEADERS = {
   'User-Agent':
