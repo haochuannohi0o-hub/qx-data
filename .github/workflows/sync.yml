@@ -23,8 +23,10 @@ jobs:
       contents: write
     env:
       TZ: Asia/Shanghai
+      TOSUTIL_DIR: /home/runner/.cache/tosutil
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -51,8 +53,31 @@ jobs:
           key: qx-state-${{ github.run_id }}
           restore-keys: qx-state-
 
-      # fixtures/live 在美国 runner 上偶发被 sporttery.cn 拦截
-      # continue-on-error: 保留旧快照照常发布
+      # tosutil 上传 TOS 必需。国内 CDN 美国 runner 可能慢，带 2 个备用 mirror
+      - name: 安装 tosutil (v4.1.4)
+        run: |
+          mkdir -p /home/runner/.cache/tosutil
+          BIN=/home/runner/.cache/tosutil/tosutil
+          if [ -x "$BIN" ]; then echo "tosutil cached"; "$BIN" --version 2>&1 | head -2; exit 0; fi
+          DONE=0
+          for URL in \
+            "https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil" \
+            "https://public-distributions.tos-cn-beijing.volces.com/tosutil/4.1.4/linux/amd64/tosutil" \
+            "https://tosutil-dl.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil"; do
+            echo "trying: $URL"
+            if curl -sSL --max-time 90 -o "$BIN" "$URL" 2>&1 && [ -s "$BIN" ]; then
+              chmod +x "$BIN"
+              if "$BIN" --help >/dev/null 2>&1; then
+                echo "OK downloaded from $URL"; DONE=1; break
+              fi
+              rm -f "$BIN"
+            fi
+          done
+          if [ $DONE -ne 1 ]; then
+            echo "FAILED all mirrors — TOS 直传将跳过，gh-pages 兜底"
+            exit 0  # 不阻断后续 steps
+          fi
+
       - name: fixtures & live
         continue-on-error: true
         run: |
@@ -68,6 +93,8 @@ jobs:
           node pipeline/lottery/fetch-dball.js
           node pipeline/lottery/fetch-slotto.js
 
+      # publish-all.js 检测到 /home/runner/.cache/tosutil/tosutil 已存在就直接用
+      # 没找到时会尝试从 CDN 拉（但通常已被上面 step 装好了）
       - name: 发布到 TOS + gh-pages
         run: node pipeline/publish-all.js --task=${{ steps.meta.outputs.task }}
         env:

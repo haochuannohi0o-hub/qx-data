@@ -44,34 +44,71 @@ const log = (...a) => console.log(`[pub:${TASK}]`, ...a);
 const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json')).sort();
 log(`待发布 ${files.length} 个 json 文件 (${DATA_DIR})`);
 
-// ================ tosutil 下载 + 定位 ================
-// tosutil v4.x Linux amd64 下载链接（火山引擎官方）
-// 参考：https://www.volcengine.com/docs/6349/74820
-const TOSUTIL_DIR = path.join(os.homedir(), '.cache', 'tosutil');
-const TOSUTIL_BIN = path.join(TOSUTIL_DIR, 'tosutil');
+// ================ tosutil 定位（优先复用已安装） ================
+// 1. 优先用环境变量 TOSUTIL_BIN（workflow 里可以显式指定）
+// 2. 再找 Actions runner 缓存路径 /home/runner/.cache/tosutil/tosutil
+// 3. 再找 macOS 本地 /tmp/tosutil
+// 4. 最后才从 CDN 下载（美国 runner 可能超时，所以 workflow 里已显式安装）
+const CANDIDATE_PATHS = [
+  process.env.TOSUTIL_BIN,
+  '/home/runner/.cache/tosutil/tosutil',    // GitHub Actions ubuntu-latest
+  path.join(os.homedir(), '.cache', 'tosutil', 'tosutil'),  // Linux/macOS 通用
+  '/tmp/tosutil',                              // macOS 本地调试
+].filter(Boolean);
 
-function ensureTosutil() {
-  if (fs.existsSync(TOSUTIL_BIN)) {
-    log(`tosutil 已存在 ${TOSUTIL_BIN}`);
-    return;
+function findTosutil() {
+  for (const p of CANDIDATE_PATHS) {
+    if (fs.existsSync(p) && fs.accessSync(p, fs.constants.X_OK) === undefined) {
+      log(`tosutil 已存在 ${p}`);
+      return p;
+    }
+    if (fs.existsSync(p)) {
+      try { fs.chmodSync(p, 0o755); log(`tosutil 补可执行 ${p}`); return p; } catch {}
+    }
   }
-  if (fs.existsSync('/tmp/tosutil')) {
-    fs.cpSync('/tmp/tosutil', TOSUTIL_BIN);
-    fs.chmodSync(TOSUTIL_BIN, 0o755);
-    log(`从 /tmp/tosutil 复制到 ${TOSUTIL_BIN}`);
-    return;
-  }
-  log(`下载 tosutil 到 ${TOSUTIL_DIR}...`);
-  fs.mkdirSync(TOSUTIL_DIR, { recursive: true });
-  // Linux amd64，v4.1.4（与本地同版本）
-  const url = 'https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil';
-  downloadFile(url, TOSUTIL_BIN).then(() => {
-    fs.chmodSync(TOSUTIL_BIN, 0o755);
-    log(`tosutil 下载完成`);
-  }).catch((e) => {
-    console.error(`下载 tosutil 失败: ${e.message}`);
-    process.exit(3);
+  return null;
+}
+
+function downloadFile(url, dest) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const file = fs.createWriteStream(dest);
+    const req = https.get({ hostname: u.hostname, path: u.pathname, timeout: 120000 }, (res) => {
+      if (res.statusCode !== 200) { reject(new Error(`HTTP ${res.statusCode}`)); return; }
+      res.pipe(file);
+      file.on('finish', () => file.close(resolve));
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('timeout')); });
   });
+}
+
+let TOSUTIL_BIN = null;
+async function ensureTosutil() {
+  const found = findTosutil();
+  if (found) { TOSUTIL_BIN = found; return; }
+  // 所有路径都没找到 → 尝试下载（3 个 mirror 备用）
+  const urls = [
+    'https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil',
+    'https://public-distributions.tos-cn-beijing.volces.com/tosutil/4.1.4/linux/amd64/tosutil',
+    'https://tosutil-dl.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil',
+  ];
+  fs.mkdirSync(path.join(os.homedir(), '.cache', 'tosutil'), { recursive: true });
+  const dest = path.join(os.homedir(), '.cache', 'tosutil', 'tosutil');
+  for (const u of urls) {
+    try {
+      log(`尝试下载 tosutil: ${u}`);
+      await downloadFile(u, dest);
+      fs.chmodSync(dest, 0o755);
+      TOSUTIL_BIN = dest;
+      log(`tosutil 下载完成`);
+      return;
+    } catch (e) {
+      log(`下载失败 ${u}: ${e.message}`);
+      try { fs.unlinkSync(dest); } catch {}
+    }
+  }
+  throw new Error('所有 tosutil mirror 都下载失败');
 }
 
 function downloadFile(url, dest) {
