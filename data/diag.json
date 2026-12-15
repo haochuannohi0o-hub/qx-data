@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-14T10:35:20.772Z",
+  "trials": {
+    "minimal": {
+      "status": 567,
+      "bytes": 7072,
+      "ms": 1382,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti",
+      "setCookie": null
+    },
+    "fullHeaders": {
+      "status": 567,
+      "bytes": 7071,
+      "ms": 1947,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti",
+      "setCookie": null
+    },
+    "home": {
+      "status": 567,
+      "bytes": 7071,
+      "cookieCount": 0
+    },
+    "withCookie": {
+      "status": 567,
+      "bytes": 7072,
+      "ms": 1901,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti",
+      "setCookie": null
+    },
+    "macUA": {
+      "status": 567,
+      "bytes": 7071,
+      "ms": 1072,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti",
+      "setCookie": null
+    }
+  },
+  "sources": {
+    "jczqList": {
+      "status": 301,
+      "bytes": 3,
+      "ms": 812,
+      "head": " "
+    },
+    "oddsHome": {
+      "ms": 485,
+      "head": ""
+    },
+    "trade": {
+      "status": 200,
+      "bytes": 107535,
+      "ms": 1751,
+      "head": "<!doctype html> <html> <head> <meta charset=\"gb2312\"> <title>��������������ʤƽ���"
+    },
+    "sportteryWeb": {
+      "status": 567,
+      "bytes": 7071,
+      "ms": 2456,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-"
+    }
+  }
+}
