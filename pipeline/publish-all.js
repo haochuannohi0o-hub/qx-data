@@ -148,7 +148,7 @@ function writeTempConfig() {
 }
 
 async function uploadToTOS() {
-  ensureTosutil();
+  await ensureTosutil();
   const cfgPath = writeTempConfig();
   let ok = 0, fail = 0;
   const fails = [];
