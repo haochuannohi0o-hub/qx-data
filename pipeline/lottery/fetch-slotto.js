@@ -77,6 +77,8 @@ async function fetchDraws() {
   let pages = 1;
   const rows = [];
   while (page <= pages && page <= 40) {
+    // 连续快速翻页会被云端 IP 的风控限流（403）：第 2 页起留出间隔
+    if (page > 1) await new Promise((r) => setTimeout(r, 900));
     const value = await fetchPage(page);
     pages = value.pages || 1;
     for (const r of value.list || []) {
