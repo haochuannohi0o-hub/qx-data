@@ -52,8 +52,10 @@ log(`待发布 ${files.length} 个 json 文件 (${DATA_DIR})`);
 const CANDIDATE_PATHS = [
   process.env.TOSUTIL_BIN,
   '/home/runner/.cache/tosutil/tosutil',    // GitHub Actions ubuntu-latest
-  path.join(os.homedir(), '.cache', 'tosutil', 'tosutil'),  // Linux/macOS 通用
-  '/tmp/tosutil',                              // macOS 本地调试
+  '/home/runner/work/_temp/.bin/tosutil',   // Actions checkout 根
+  path.join(os.homedir(), '.cache', 'tosutil', 'tosutil'),
+  path.join(__dirname, '..', '.bin', 'tosutil'),  // 仓库 .bin/
+  '/tmp/tosutil',
 ].filter(Boolean);
 
 function findTosutil() {

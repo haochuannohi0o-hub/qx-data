@@ -52,20 +52,13 @@ jobs:
           key: qx-state-${{ github.run_id }}
           restore-keys: qx-state-
 
-      - name: 安装 tosutil (v4.1.4)
+      # tosutil 已 commit 到仓库 .bin/tosutil（Linux ELF），美国 runner 不能从火山 CDN 下载
+      # 直接复用 checkout 里的二进制，无需额外下载
+      - name: 验证 tosutil
         run: |
-          mkdir -p $HOME/.cache/tosutil
-          BIN=$HOME/.cache/tosutil/tosutil
-          if [ -x "$BIN" ]; then echo "cached"; exit 0; fi
-          DONE=0
-          for URL in \
-            "https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil" \
-            "https://public-distributions.tos-cn-beijing.volces.com/tosutil/4.1.4/linux/amd64/tosutil"; do
-            echo "try: $URL"
-            curl -sSL --max-time 90 -o "$BIN" "$URL" && [ -s "$BIN" ] && chmod +x "$BIN" && "$BIN" --help >/dev/null 2>&1 && { echo "ok"; DONE=1; break; }
-            rm -f "$BIN"
-          done
-          [ $DONE -ne 1 ] && { echo "tosutil download FAIL all mirrors"; exit 0; }
+          chmod +x .bin/tosutil
+          ./.bin/tosutil help >/dev/null 2>&1 || { echo "❌ tosutil 不可执行"; file .bin/tosutil; exit 1; }
+          echo "✅ tosutil 就绪: $(.bin/tosutil --version 2>&1 | head -1)"
 
       - name: fixtures & live
         continue-on-error: true
@@ -102,11 +95,11 @@ jobs:
           echo "ak=${VOLC_ACCESS_KEY_ID}" >> $CONF
           echo "sk=${VOLC_SECRET_ACCESS_KEY}" >> $CONF
           echo "=== 测试一个文件 ==="
-          $HOME/.cache/tosutil/tosutil cp data/fixtures.json tos://qx-pipeline-state/public/data/fixtures.json -conf=$CONF 2>&1 | tail -5
+          ./.bin/tosutil cp data/fixtures.json tos://qx-pipeline-state/public/data/fixtures.json -conf=$CONF 2>&1 | tail -5
           echo "=== 批量上传全部 $(ls data/*.json | wc -l) 个文件 ==="
           cd data
           for f in *.json; do
-            $HOME/.cache/tosutil/tosutil cp "$f" "tos://qx-pipeline-state/public/data/$f" -conf=$CONF 2>&1 | grep -E "Upload|Error|Fail" | sed "s|^|  $f: |"
+            ../.bin/tosutil cp "$f" "tos://qx-pipeline-state/public/data/$f" -conf=$CONF 2>&1 | grep -E "Upload|Error|Fail" | sed "s|^|  $f: |"
           done
           rm -f $CONF
           echo "=== TOS 直传完成 ==="
