@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-15T04:03:51.326Z",
+  "updated": "2026-12-14T04:00:49.328Z",
   "source": "football-data.co.uk (rank/form/h2h) + venues/open-meteo (venue/weather)",
   "coverage": {
-    "mapped": 0,
+    "mapped": 3,
     "total": 6,
-    "rate": 0
+    "rate": 0.5
   },
   "matches": {
-    "2043487": {
+    "2043443": {
       "venue": null,
       "tripKm": null,
       "weather": null,
@@ -23,80 +23,49 @@
       "lineup": null,
       "injuries": null
     },
-    "2043488": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043489": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043491": {
-      "venue": "塞尔赫斯特公园（伦敦）",
-      "tripKm": 400,
+    "2043444": {
+      "venue": "安联球场（都灵）",
+      "tripKm": 138,
       "weather": {
-        "date": "2026-12-17",
+        "date": "2026-12-15",
         "tMax": 9.4,
-        "tMin": 6.6,
-        "precip": 2.9,
-        "wind": 17.6,
-        "code": 53,
-        "desc": "毛雨",
+        "tMin": 0,
+        "precip": 0,
+        "wind": 6.1,
+        "code": 1,
+        "desc": "晴间多云",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
       },
       "rank": {
-        "home": null,
-        "away": null
+        "home": 6,
+        "away": 22
       },
       "form": {
-        "home": null,
-        "away": null
+        "home": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ]
       },
-      "h2h": null,
+      "h2h": [],
       "lineup": null,
       "injuries": null
     },
-    "2043492": {
-      "venue": "安菲尔德（利物浦）",
-      "tripKm": 309,
-      "weather": {
-        "date": "2026-12-17",
-        "tMax": 8.7,
-        "tMin": 4.6,
-        "precip": 0,
-        "wind": 24.5,
-        "code": 3,
-        "desc": "阴",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
-      },
+    "2043445": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
       "rank": {
         "home": null,
         "away": null
@@ -109,17 +78,98 @@
       "lineup": null,
       "injuries": null
     },
-    "2043493": {
-      "venue": "马拉多纳球场（那不勒斯）",
-      "tripKm": 406,
+    "2043446": {
+      "venue": "MKM 球场（赫尔）",
+      "tripKm": 239,
       "weather": {
-        "date": "2026-12-17",
-        "tMax": 15,
-        "tMin": 11.6,
+        "date": "2026-12-15",
+        "tMax": 12.9,
+        "tMin": 11.2,
+        "precip": 1.2,
+        "wind": 19.4,
+        "code": 51,
+        "desc": "小毛雨",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 20,
+        "away": 15
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "D"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043447": {
+      "venue": "RCDE 球场（巴塞罗那）",
+      "tripKm": 901,
+      "weather": {
+        "date": "2026-12-15",
+        "tMax": 15.2,
+        "tMin": 5.8,
         "precip": 0,
-        "wind": 9.1,
-        "code": 3,
-        "desc": "阴",
+        "wind": 6.5,
+        "code": 0,
+        "desc": "晴",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 14,
+        "away": 10
+      },
+      "form": {
+        "home": [
+          "W",
+          "D",
+          "W",
+          "D",
+          "D"
+        ],
+        "away": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "L"
+        ]
+      },
+      "h2h": [
+        "11-30 Celta 0-1 Espanol",
+        "02-14 Espanol 2-2 Celta"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043448": {
+      "venue": "光明球场（里斯本）",
+      "tripKm": null,
+      "weather": {
+        "date": "2026-12-15",
+        "tMax": 14.8,
+        "tMin": 7.5,
+        "precip": 0,
+        "wind": 7,
+        "code": 1,
+        "desc": "晴间多云",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
@@ -137,5 +187,72 @@
       "injuries": null
     }
   },
-  "teams": {}
+  "teams": {
+    "尤文图斯": {
+      "rank": 6,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "venue": "安联球场（都灵）"
+    },
+    "蒙扎": {
+      "rank": 22,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
+      "venue": "安联球场（都灵）"
+    },
+    "赫尔城": {
+      "rank": 20,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "venue": "MKM 球场（赫尔）"
+    },
+    "托特纳姆热刺": {
+      "rank": 15,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "D"
+      ],
+      "venue": "MKM 球场（赫尔）"
+    },
+    "西班牙人": {
+      "rank": 14,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D",
+        "D"
+      ],
+      "venue": "RCDE 球场（巴塞罗那）"
+    },
+    "维戈塞尔塔": {
+      "rank": 10,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "L"
+      ],
+      "venue": "RCDE 球场（巴塞罗那）"
+    }
+  }
 }

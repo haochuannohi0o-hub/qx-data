@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T04:03:41.676Z",
+  "generatedAt": "2026-12-15T06:55:35.969Z",
   "methodology": "固定 B365 收盘赔率；按比赛日 60% 训练 / 20% 验证 / 20% 锁箱测试；不在测试集选参。",
   "current": {
-    "releaseId": "time-split-v2-49361fe3292c",
-    "generatedAt": "2026-12-15T04:03:29.583Z",
+    "releaseId": "time-split-v2-8f13a595e0a6",
+    "generatedAt": "2026-12-15T06:55:33.585Z",
     "evaluation": "chronological-60-20-20-holdout",
     "oddsSource": "B365CH/B365CD/B365CA only",
     "modelConfig": {
@@ -58,8 +58,8 @@
             }
           }
         ],
-        "releaseId": "time-split-v2-49361fe3292c",
-        "updated": "2026-12-15T04:03:29.583Z"
+        "releaseId": "time-split-v2-8f13a595e0a6",
+        "updated": "2026-12-15T06:55:33.585Z"
       },
       "rho": -0.15,
       "secondHalfShare": 0.55,
@@ -67,7 +67,7 @@
       "goalsScale": 1.1,
       "totalWeight": 0.6,
       "marketTotalWeight": 1,
-      "weatherFactor": 0.91,
+      "weatherFactor": 1,
       "weatherThreshold": 20,
       "perLeagueDrawRatio": {
         "E0": 0.75,
@@ -78,13 +78,13 @@
         "BRA": 0.9216181891397951,
         "SWE": 0.9421006041052304,
         "NOR": 1.021057944956177,
-        "SP1": 0.9769443210108367,
-        "E0": 0.8960767517250567,
-        "I1": 0.9362788116610518,
+        "SP1": 0.9709636688702996,
+        "E0": 0.8831104258075728,
+        "I1": 0.9321264700880512,
         "N1": 1.0279104444108478,
         "T1": 0.9751373141145181,
         "F2": 0.930774387297076,
-        "F1": 0.9728708698046423
+        "F1": 0.9498244005768582
       }
     },
     "split": {
@@ -1594,16 +1594,16 @@
       },
       "metrics": {
         "accuracy1x2": 0.5422582826233941,
-        "scoreTop1Coverage": 0.10141987829614604,
+        "scoreTop1Coverage": 0.10277214334009466,
         "scoreTop3Coverage": 0.3096686950642326,
         "halfFullTop1Hit": 0.34275618374558303,
-        "ttgTop1Hit": 0.43204868154158216,
-        "ttgLogLoss": 1.1687927113902252,
-        "totalMae": 1.4132772723939186,
+        "ttgTop1Hit": 0.43340094658553074,
+        "ttgLogLoss": 1.170490864204338,
+        "totalMae": 1.4148570532611604,
         "logLoss": 0.9678736797099934,
         "brier": 0.5745249422278262,
-        "scoreLogLoss": 3.117004782118405,
-        "halfFullLogLoss": 1.8268715143668217
+        "scoreLogLoss": 3.118986080585516,
+        "halfFullLogLoss": 1.8281350303510495
       },
       "reliability": {
         "mae": 0.46506064538781794,
@@ -1634,20 +1634,20 @@
           "league": "SP1",
           "n": 121,
           "accuracy1x2": 0.5371900826446281,
-          "scoreTop1Coverage": 0.1322314049586777,
-          "scoreTop3Coverage": 0.4214876033057851,
-          "scoreLogLoss": 2.9619857388023845,
-          "predAvgTotal": 3.213554461839184,
+          "scoreTop1Coverage": 0.14049586776859505,
+          "scoreTop3Coverage": 0.4049586776859504,
+          "scoreLogLoss": 2.96354368638986,
+          "predAvgTotal": 3.223546421781986,
           "actualAvgTotal": 3.074380165289256
         },
         {
           "league": "I1",
           "n": 120,
           "accuracy1x2": 0.575,
-          "scoreTop1Coverage": 0.09166666666666666,
+          "scoreTop1Coverage": 0.1,
           "scoreTop3Coverage": 0.30833333333333335,
-          "scoreLogLoss": 3.051919890934888,
-          "predAvgTotal": 2.9885151900359124,
+          "scoreLogLoss": 3.0563240505488167,
+          "predAvgTotal": 3.004013399603849,
           "actualAvgTotal": 3.15
         },
         {
@@ -1655,9 +1655,9 @@
           "n": 120,
           "accuracy1x2": 0.4666666666666667,
           "scoreTop1Coverage": 0.125,
-          "scoreTop3Coverage": 0.2916666666666667,
-          "scoreLogLoss": 2.981249416228915,
-          "predAvgTotal": 2.792403786511566,
+          "scoreTop3Coverage": 0.2833333333333333,
+          "scoreLogLoss": 2.991264041696681,
+          "predAvgTotal": 2.8550711795655714,
           "actualAvgTotal": 2.783333333333333
         },
         {
@@ -1686,8 +1686,8 @@
           "accuracy1x2": 0.5353535353535354,
           "scoreTop1Coverage": 0.09090909090909091,
           "scoreTop3Coverage": 0.29292929292929293,
-          "scoreLogLoss": 3.50276938856798,
-          "predAvgTotal": 3.725645524825409,
+          "scoreLogLoss": 3.5160138543903003,
+          "predAvgTotal": 3.8201799679932553,
           "actualAvgTotal": 3.414141414141414
         },
         {
@@ -1695,9 +1695,9 @@
           "n": 99,
           "accuracy1x2": 0.5353535353535354,
           "scoreTop1Coverage": 0.1111111111111111,
-          "scoreTop3Coverage": 0.37373737373737376,
-          "scoreLogLoss": 2.902664710950019,
-          "predAvgTotal": 3.1168080016384367,
+          "scoreTop3Coverage": 0.3939393939393939,
+          "scoreLogLoss": 2.9026286788465043,
+          "predAvgTotal": 3.1034660341481235,
           "actualAvgTotal": 2.8686868686868685
         },
         {
@@ -1715,9 +1715,9 @@
           "n": 90,
           "accuracy1x2": 0.5,
           "scoreTop1Coverage": 0.08888888888888889,
-          "scoreTop3Coverage": 0.32222222222222224,
-          "scoreLogLoss": 2.9877569871547944,
-          "predAvgTotal": 2.740046902917775,
+          "scoreTop3Coverage": 0.3333333333333333,
+          "scoreLogLoss": 2.984467427452637,
+          "predAvgTotal": 2.745693428096192,
           "actualAvgTotal": 2.8222222222222224
         },
         {
@@ -1756,12 +1756,16 @@
       {
         "candidate": "drawRatio=0.95",
         "reason": "验证集未找到更优的平局闸门，保留 0.95"
+      },
+      {
+        "candidate": "weatherFactor=1",
+        "reason": "验证集未找到优于基准的大风系数，保留 1.00"
       }
     ]
   },
   "previous": {
     "releaseId": "time-split-v2-d082531fbfdb",
-    "generatedAt": "2026-12-14T12:29:10.111Z",
+    "generatedAt": "2026-12-14T04:00:38.773Z",
     "evaluation": "chronological-60-20-20-holdout",
     "oddsSource": "B365CH/B365CD/B365CA only",
     "modelConfig": {
@@ -1816,7 +1820,7 @@
           }
         ],
         "releaseId": "time-split-v2-d082531fbfdb",
-        "updated": "2026-12-14T12:29:10.111Z"
+        "updated": "2026-12-14T04:00:38.773Z"
       },
       "rho": -0.13,
       "secondHalfShare": 0.55,
@@ -4979,16 +4983,16 @@
       },
       "metrics": {
         "accuracy1x2": 0.5487544483985766,
-        "scoreTop1Coverage": 0.10320284697508897,
-        "scoreTop3Coverage": 0.3088967971530249,
+        "scoreTop1Coverage": 0.10462633451957296,
+        "scoreTop3Coverage": 0.3096085409252669,
         "halfFullTop1Hit": 0.3432258064516129,
-        "ttgTop1Hit": 0.4306049822064057,
-        "ttgLogLoss": 1.173268396466942,
-        "totalMae": 1.412644843909666,
+        "ttgTop1Hit": 0.43202846975088965,
+        "ttgLogLoss": 1.1750466421448313,
+        "totalMae": 1.4146996243724907,
         "logLoss": 0.9650582313513626,
         "brier": 0.5723294462452255,
-        "scoreLogLoss": 3.116629344868939,
-        "halfFullLogLoss": 1.8297135697221003
+        "scoreLogLoss": 3.1186798493257,
+        "halfFullLogLoss": 1.8309978346160105
       },
       "buckets": [
         {
@@ -5103,20 +5107,20 @@
           "league": "SP1",
           "n": 111,
           "accuracy1x2": 0.5495495495495496,
-          "scoreTop1Coverage": 0.12612612612612611,
-          "scoreTop3Coverage": 0.4144144144144144,
-          "scoreLogLoss": 2.975437658516621,
-          "predAvgTotal": 3.199509089133384,
+          "scoreTop1Coverage": 0.13513513513513514,
+          "scoreTop3Coverage": 0.3963963963963964,
+          "scoreLogLoss": 2.9778571539807532,
+          "predAvgTotal": 3.208624234952244,
           "actualAvgTotal": 3.0720720720720722
         },
         {
           "league": "I1",
           "n": 110,
           "accuracy1x2": 0.5909090909090909,
-          "scoreTop1Coverage": 0.09090909090909091,
-          "scoreTop3Coverage": 0.3,
-          "scoreLogLoss": 3.066285344147183,
-          "predAvgTotal": 2.9953716270104973,
+          "scoreTop1Coverage": 0.1,
+          "scoreTop3Coverage": 0.3090909090909091,
+          "scoreLogLoss": 3.0677786628671853,
+          "predAvgTotal": 3.0091273231353295,
           "actualAvgTotal": 3.190909090909091
         },
         {
@@ -5124,9 +5128,9 @@
           "n": 110,
           "accuracy1x2": 0.4636363636363636,
           "scoreTop1Coverage": 0.13636363636363635,
-          "scoreTop3Coverage": 0.3090909090909091,
-          "scoreLogLoss": 2.9421244685484256,
-          "predAvgTotal": 2.805435425558155,
+          "scoreTop3Coverage": 0.3,
+          "scoreLogLoss": 2.954616058996114,
+          "predAvgTotal": 2.86435465767266,
           "actualAvgTotal": 2.727272727272727
         },
         {
@@ -5145,8 +5149,8 @@
           "accuracy1x2": 0.5444444444444444,
           "scoreTop1Coverage": 0.08888888888888889,
           "scoreTop3Coverage": 0.3,
-          "scoreLogLoss": 3.510447896601572,
-          "predAvgTotal": 3.7351698557522437,
+          "scoreLogLoss": 3.527073170697965,
+          "predAvgTotal": 3.8243253046978047,
           "actualAvgTotal": 3.3222222222222224
         },
         {
@@ -5154,9 +5158,9 @@
           "n": 90,
           "accuracy1x2": 0.5666666666666667,
           "scoreTop1Coverage": 0.1111111111111111,
-          "scoreTop3Coverage": 0.36666666666666664,
-          "scoreLogLoss": 2.9101214597862826,
-          "predAvgTotal": 3.1358011715774086,
+          "scoreTop3Coverage": 0.3888888888888889,
+          "scoreLogLoss": 2.908719687134038,
+          "predAvgTotal": 3.1224606168120133,
           "actualAvgTotal": 2.911111111111111
         },
         {
@@ -5174,9 +5178,9 @@
           "n": 81,
           "accuracy1x2": 0.5308641975308642,
           "scoreTop1Coverage": 0.09876543209876543,
-          "scoreTop3Coverage": 0.30864197530864196,
-          "scoreLogLoss": 2.971027528225394,
-          "predAvgTotal": 2.7413448188269367,
+          "scoreTop3Coverage": 0.32098765432098764,
+          "scoreLogLoss": 2.9673724618896635,
+          "predAvgTotal": 2.7476187356918444,
           "actualAvgTotal": 2.7901234567901234
         },
         {
@@ -7729,16 +7733,16 @@
       },
       "metrics": {
         "accuracy1x2": 0.5494661921708185,
-        "scoreTop1Coverage": 0.10889679715302492,
+        "scoreTop1Coverage": 0.10747330960854093,
         "scoreTop3Coverage": 0.30604982206405695,
         "halfFullTop1Hit": 0.3432258064516129,
-        "ttgTop1Hit": 0.4298932384341637,
-        "ttgLogLoss": 1.1733153070253128,
-        "totalMae": 1.410704675803633,
+        "ttgTop1Hit": 0.43202846975088965,
+        "ttgLogLoss": 1.1744638854514018,
+        "totalMae": 1.4138583585377755,
         "logLoss": 0.9652602235373338,
         "brier": 0.5723952025178287,
-        "scoreLogLoss": 3.1144137469274717,
-        "halfFullLogLoss": 1.8307036425325705
+        "scoreLogLoss": 3.116000537718592,
+        "halfFullLogLoss": 1.8316099015067733
       },
       "buckets": [
         {
@@ -7854,9 +7858,9 @@
           "n": 111,
           "accuracy1x2": 0.5495495495495496,
           "scoreTop1Coverage": 0.14414414414414414,
-          "scoreTop3Coverage": 0.4144144144144144,
-          "scoreLogLoss": 2.974185163285761,
-          "predAvgTotal": 2.984445394921439,
+          "scoreTop3Coverage": 0.42342342342342343,
+          "scoreLogLoss": 2.973972382613745,
+          "predAvgTotal": 3.0073475101324605,
           "actualAvgTotal": 3.0720720720720722
         },
         {
@@ -7865,8 +7869,8 @@
           "accuracy1x2": 0.5909090909090909,
           "scoreTop1Coverage": 0.09090909090909091,
           "scoreTop3Coverage": 0.3090909090909091,
-          "scoreLogLoss": 3.0658177470182637,
-          "predAvgTotal": 2.9771518124720475,
+          "scoreLogLoss": 3.066354752544947,
+          "predAvgTotal": 3.0041470532793535,
           "actualAvgTotal": 3.190909090909091
         },
         {
@@ -7874,9 +7878,9 @@
           "n": 110,
           "accuracy1x2": 0.4727272727272727,
           "scoreTop1Coverage": 0.13636363636363635,
-          "scoreTop3Coverage": 0.2909090909090909,
-          "scoreLogLoss": 2.9452724814349875,
-          "predAvgTotal": 2.9214502110732403,
+          "scoreTop3Coverage": 0.2818181818181818,
+          "scoreLogLoss": 2.9540698718691223,
+          "predAvgTotal": 2.9622571417657784,
           "actualAvgTotal": 2.727272727272727
         },
         {
@@ -7893,20 +7897,20 @@
           "league": "D1",
           "n": 90,
           "accuracy1x2": 0.5444444444444444,
-          "scoreTop1Coverage": 0.1111111111111111,
+          "scoreTop1Coverage": 0.1,
           "scoreTop3Coverage": 0.3,
-          "scoreLogLoss": 3.518084440573179,
-          "predAvgTotal": 3.80017336744306,
+          "scoreLogLoss": 3.533771056319601,
+          "predAvgTotal": 3.8815990028265412,
           "actualAvgTotal": 3.3222222222222224
         },
         {
           "league": "F1",
           "n": 90,
           "accuracy1x2": 0.5666666666666667,
-          "scoreTop1Coverage": 0.13333333333333333,
+          "scoreTop1Coverage": 0.12222222222222222,
           "scoreTop3Coverage": 0.35555555555555557,
-          "scoreLogLoss": 2.896416514061696,
-          "predAvgTotal": 2.849915274750347,
+          "scoreLogLoss": 2.8943551889867125,
+          "predAvgTotal": 2.8813041641707224,
           "actualAvgTotal": 2.911111111111111
         },
         {
@@ -9065,11 +9069,11 @@
     },
     "deltas": {
       "accuracy1x2": -0.000711743772241924,
-      "scoreTop1Coverage": -0.005693950177935947,
-      "scoreTop3Coverage": 0.0028469750889679735,
+      "scoreTop1Coverage": -0.0028469750889679735,
+      "scoreTop3Coverage": 0.003558718861209953,
       "halfFullTop1Hit": 0,
-      "ttgTop1Hit": 0.0007117437722419795,
-      "totalMae": 0.0019401681060329246,
+      "ttgTop1Hit": 0,
+      "totalMae": 0.0008412658347152213,
       "logLoss": -0.00020199218597116708,
       "brier": -0.00006575627260319017
     },
@@ -10693,7 +10697,7 @@
             }
           ],
           "releaseId": "time-split-v2-d082531fbfdb",
-          "updated": "2026-12-14T12:29:10.111Z"
+          "updated": "2026-12-14T04:00:38.773Z"
         },
         "rho": -0.13,
         "secondHalfShare": 0.55,
@@ -10736,7 +10740,7 @@
     },
     {
       "date": "2026-12-15",
-      "releaseId": "time-split-v2-49361fe3292c",
+      "releaseId": "time-split-v2-8f13a595e0a6",
       "modelConfig": {
         "calibration": {
           "source": "football-data.co.uk · B365 closing",
@@ -10788,8 +10792,8 @@
               }
             }
           ],
-          "releaseId": "time-split-v2-49361fe3292c",
-          "updated": "2026-12-15T04:03:29.583Z"
+          "releaseId": "time-split-v2-8f13a595e0a6",
+          "updated": "2026-12-15T06:55:33.585Z"
         },
         "rho": -0.15,
         "secondHalfShare": 0.55,
@@ -10797,7 +10801,7 @@
         "goalsScale": 1.1,
         "totalWeight": 0.6,
         "marketTotalWeight": 1,
-        "weatherFactor": 0.91,
+        "weatherFactor": 1,
         "weatherThreshold": 20,
         "perLeagueDrawRatio": {
           "E0": 0.75,
@@ -10808,24 +10812,24 @@
           "BRA": 0.9216181891397951,
           "SWE": 0.9421006041052304,
           "NOR": 1.021057944956177,
-          "SP1": 0.9769443210108367,
-          "E0": 0.8960767517250567,
-          "I1": 0.9362788116610518,
+          "SP1": 0.9709636688702996,
+          "E0": 0.8831104258075728,
+          "I1": 0.9321264700880512,
           "N1": 1.0279104444108478,
           "T1": 0.9751373141145181,
           "F2": 0.930774387297076,
-          "F1": 0.9728708698046423
+          "F1": 0.9498244005768582
         }
       },
       "testN": 1479,
       "metrics": {
         "accuracy1x2": 0.5422582826233941,
-        "scoreTop1Coverage": 0.10141987829614604,
+        "scoreTop1Coverage": 0.10277214334009466,
         "scoreTop3Coverage": 0.3096686950642326,
         "halfFullTop1Hit": 0.34275618374558303,
-        "ttgTop1Hit": 0.43204868154158216,
-        "ttgLogLoss": 1.1687927113902252,
-        "totalMae": 1.4132772723939186,
+        "ttgTop1Hit": 0.43340094658553074,
+        "ttgLogLoss": 1.170490864204338,
+        "totalMae": 1.4148570532611604,
         "logLoss": 0.9678736797099934,
         "brier": 0.5745249422278262
       }
