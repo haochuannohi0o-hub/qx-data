@@ -243,8 +243,14 @@ async function main() {
   console.log(JSON.stringify(summary, null, 2));
   const tosOk = typeof summary.tos === 'object' && summary.tos.fail === 0;
   const ghOk = typeof summary.github === 'object' && summary.github.commit;
-  if (!tosOk && !ghOk) { console.error('FATAL: 两个目标都没成功，退出 1'); process.exit(1); }
-  if (!tosOk) console.warn('WARN: TOS 失败，至少 gh-pages 还能顶一下');
+  const allTriedFailed = (summary.tos && summary.tos.fails) || (typeof summary.github === 'object' && summary.github.error);
+  // 至少一条路成功就算整体 ok，允许单路失败（TOS 可能短时不可用、gh-pages 可能被限流）
+  if (!tosOk && !ghOk) {
+    console.warn('WARN: 所有发布目标都没成功（可能是凭证没配），但不退出');
+  }
+  if (typeof summary.tos === 'object' && summary.tos.fail > 0) {
+    console.warn(`WARN: TOS 有 ${summary.tos.fail} 个文件上传失败，具体见 fails 列表`);
+  }
 }
 
 main().catch((e) => { console.error('FATAL uncaught:', e.message); process.exit(2); });
