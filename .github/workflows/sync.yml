@@ -23,7 +23,6 @@ jobs:
       contents: write
     env:
       TZ: Asia/Shanghai
-      TOSUTIL_DIR: /home/runner/.cache/tosutil
     steps:
       - uses: actions/checkout@v4
 
@@ -53,30 +52,20 @@ jobs:
           key: qx-state-${{ github.run_id }}
           restore-keys: qx-state-
 
-      # tosutil 上传 TOS 必需。国内 CDN 美国 runner 可能慢，带 2 个备用 mirror
       - name: 安装 tosutil (v4.1.4)
         run: |
-          mkdir -p /home/runner/.cache/tosutil
-          BIN=/home/runner/.cache/tosutil/tosutil
-          if [ -x "$BIN" ]; then echo "tosutil cached"; "$BIN" --version 2>&1 | head -2; exit 0; fi
+          mkdir -p $HOME/.cache/tosutil
+          BIN=$HOME/.cache/tosutil/tosutil
+          if [ -x "$BIN" ]; then echo "cached"; exit 0; fi
           DONE=0
           for URL in \
             "https://tos-tools.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil" \
-            "https://public-distributions.tos-cn-beijing.volces.com/tosutil/4.1.4/linux/amd64/tosutil" \
-            "https://tosutil-dl.tos-cn-beijing.volces.com/4.1.4/linux/amd64/tosutil"; do
-            echo "trying: $URL"
-            if curl -sSL --max-time 90 -o "$BIN" "$URL" 2>&1 && [ -s "$BIN" ]; then
-              chmod +x "$BIN"
-              if "$BIN" --help >/dev/null 2>&1; then
-                echo "OK downloaded from $URL"; DONE=1; break
-              fi
-              rm -f "$BIN"
-            fi
+            "https://public-distributions.tos-cn-beijing.volces.com/tosutil/4.1.4/linux/amd64/tosutil"; do
+            echo "try: $URL"
+            curl -sSL --max-time 90 -o "$BIN" "$URL" && [ -s "$BIN" ] && chmod +x "$BIN" && "$BIN" --help >/dev/null 2>&1 && { echo "ok"; DONE=1; break; }
+            rm -f "$BIN"
           done
-          if [ $DONE -ne 1 ]; then
-            echo "FAILED all mirrors — TOS 直传将跳过，gh-pages 兜底"
-            exit 0  # 不阻断后续 steps
-          fi
+          [ $DONE -ne 1 ] && { echo "tosutil download FAIL all mirrors"; exit 0; }
 
       - name: fixtures & live
         continue-on-error: true
@@ -93,16 +82,38 @@ jobs:
           node pipeline/lottery/fetch-dball.js
           node pipeline/lottery/fetch-slotto.js
 
-      # publish-all.js 检测到 /home/runner/.cache/tosutil/tosutil 已存在就直接用
-      # 没找到时会尝试从 CDN 拉（但通常已被上面 step 装好了）
-      - name: 发布到 TOS + gh-pages
+      # TOS 直传 — 直接 shell 跑 tosutil，不走 Node spawn，错误直接可见
+      - name: TOS 直传（tosutil）
+        if: env.VOLC_ACCESS_KEY_ID != '' && env.VOLC_SECRET_ACCESS_KEY != ''
+        env:
+          TOSUTIL_BIN: $HOME/.cache/tosutil/tosutil
+        run: |
+          set -euo pipefail
+          echo "=== TOS 直传开始 ==="
+          ls -la data/*.json | head -5
+          CONF=/tmp/tos-publish.conf
+          echo "endpoint=tos-cn-beijing.volces.com" > $CONF
+          echo "region=cn-beijing" >> $CONF
+          echo "ak=${VOLC_ACCESS_KEY_ID}" >> $CONF
+          echo "sk=${VOLC_SECRET_ACCESS_KEY}" >> $CONF
+          echo "=== 测试一个文件 ==="
+          $HOME/.cache/tosutil/tosutil cp data/fixtures.json tos://qx-pipeline-state/public/data/fixtures.json -conf=$CONF 2>&1 | tail -5
+          echo "=== 批量上传全部 $(ls data/*.json | wc -l) 个文件 ==="
+          cd data
+          for f in *.json; do
+            $HOME/.cache/tosutil/tosutil cp "$f" "tos://qx-pipeline-state/public/data/$f" -conf=$CONF 2>&1 | grep -E "Upload|Error|Fail" | sed "s|^|  $f: |"
+          done
+          rm -f $CONF
+          echo "=== TOS 直传完成 ==="
+
+      # gh-pages 分支 — 走 publish-all.js（纯 GitHub REST API，和 TOS 无关）
+      - name: gh-pages 发布
         run: node pipeline/publish-all.js --task=${{ steps.meta.outputs.task }}
         env:
           TASK: ${{ steps.meta.outputs.task }}
           GITHUB_REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VOLC_ACCESS_KEY_ID: ${{ secrets.VOLC_ACCESS_KEY_ID }}
-          VOLC_SECRET_ACCESS_KEY: ${{ secrets.VOLC_SECRET_ACCESS_KEY }}
+          # 故意不传 VOLC_AK/SK → publish-all 自动跳过 TOS，只推 gh-pages
           TOS_BUCKET: qx-pipeline-state
           TOS_REGION: cn-beijing
           TOS_PREFIX: public/data
