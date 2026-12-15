@@ -7,6 +7,9 @@ name: 球析数据管道（sync + lottery）
 # 发布路径：统一走 pipeline/publish-all.js → TOS 直传 + gh-pages 兜底
 #   - 小程序主用 TOS:  https://qx-pipeline-state.tos-cn-beijing.volces.com/public/data/
 #   - jsDelivr / github.io 作为备用，gh-pages 照常更新
+#
+# 容错策略：单步抓取失败（sporttery.cn 偶发拦截）不应阻断发布——
+#   保留旧快照照常推送，用户看到的是"没更新"而不是白屏。
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -40,7 +43,6 @@ jobs:
       - id: meta
         name: 判断任务类型
         run: |
-          # workflow_dispatch 默认跑 sync + lottery；schedule 按 cron 分
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "task=lottery" >> $GITHUB_OUTPUT
             echo "run_lottery=true" >> $GITHUB_OUTPUT
@@ -52,8 +54,6 @@ jobs:
             echo "run_lottery=false" >> $GITHUB_OUTPUT
           fi
 
-      # 管道持续状态（赛前归档、实时比分快照、模型训练中间产物）
-      # 存在 Actions 缓存里，不提交进 git 避免历史膨胀
       - name: 恢复管道状态
         uses: actions/cache/restore@v4
         with:
@@ -64,18 +64,25 @@ jobs:
           restore-keys: |
             qx-state-
 
+      # fixtures/live 在美国 runner 上偶发被 sporttery.cn 拦截（403/超时）。
+      # 脚本里 exitCode=1 已经把失败上报了，但旧快照不能丢。
+      # continue-on-error=true 意味着即使这步红，后面的发布照常跑旧数据。
       - name: 赛程 & 实时比分
+        continue-on-error: true
         run: |
           node pipeline/fixtures.js
+          echo "fixtures exit=$?"
           node pipeline/live.js
+          echo "live exit=$?"
 
       - name: 彩票开奖（仅 lottery 分支）
         if: steps.meta.outputs.run_lottery == 'true'
+        continue-on-error: true
         run: |
           node pipeline/lottery/fetch-dball.js
           node pipeline/lottery/fetch-slotto.js
 
-      - name: 检查产物合法性
+      - name: 产物状态（不阻断）
         run: |
           node -e '
             const fs = require("fs");
@@ -84,15 +91,15 @@ jobs:
             let fail = 0;
             for (const n of must) {
               const p = `data/${n}.json`;
-              if (!fs.existsSync(p)) { console.error("MISS " + p); fail++; continue; }
-              const j = JSON.parse(fs.readFileSync(p, "utf8"));
-              console.log(n + ".json " + (fs.statSync(p).size/1024).toFixed(0) + "KB  generatedAt=" + (j.generatedAt||"-"));
+              if (!fs.existsSync(p)) { console.warn("MISS " + p); fail++; continue; }
+              let j = {}; try { j = JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) { console.warn("BAD JSON " + p + ": " + e.message); fail++; continue; }
+              const age = j.generatedAt ? ((Date.now() - new Date(j.generatedAt).getTime())/60000).toFixed(0) + "min" : "no-generatedAt";
+              console.log(n + ".json " + (fs.statSync(p).size/1024).toFixed(0) + "KB  " + age + "  generatedAt=" + (j.generatedAt||"-"));
             }
-            if (fail) process.exit(1);
+            if (fail) { console.warn("WARN: " + fail + " 个产物有问题，发布将带上旧数据"); process.exit(0); }
           '
 
       # 双路发布：TOS 直传（小程序主用）+ gh-pages（jsDelivr/github.io 兜底）
-      # publish-all.js 零 npm 依赖，纯 Node 原生 V4 签名上传
       - name: 发布到 TOS + gh-pages
         run: node pipeline/publish-all.js --task=${{ steps.meta.outputs.task }}
         env:
