@@ -44,7 +44,7 @@ const round = (n, d = 1) => Number(Number(n || 0).toFixed(d));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const num = (s) => Number(String(s || '').replace(/[,\s]/g, '')) || 0;
 
-async function fetchPage(pageNo) {
+async function fetchPage(pageNo, attempt = 1) {
   const qs = new URLSearchParams({
     gameNo: '85',
     provinceId: '0',
@@ -55,7 +55,14 @@ async function fetchPage(pageNo) {
     _t: String(Date.now())
   });
   const res = await fetch(`${API}?${qs.toString()}`, { headers: HEADERS });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    // 403/429 多见于云端 IP 的瞬时风控，退避重试 3 次
+    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 4) {
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      return fetchPage(pageNo, attempt + 1);
+    }
+    throw new Error(`HTTP ${res.status}`);
+  }
   const json = await res.json();
   if (!json.success || !json.value) throw new Error(json.errorMessage || '接口返回异常');
   return json.value;
@@ -523,8 +530,9 @@ export const SLOTTO_GENERATED_AT = '${data.generatedAt}';
 
 if (require.main === module) {
   main().catch((e) => {
+    // 失败必须可见：非零退出码让调用方（云端 handler / 定时任务）判定为失败，而不是静默保留旧数据
     console.error('[fetch-slotto] 抓取失败，保留现有数据文件：', e.message);
-    process.exitCode = 0;
+    process.exitCode = 1;
   });
 }
 
