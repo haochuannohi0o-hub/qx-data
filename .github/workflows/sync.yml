@@ -1,15 +1,9 @@
 name: sync
 
+# 定时抓取已迁到火山 veFaaS（美国 runner 抓 sporttery 返回 HTTP 567 被拒）。
+# 本工作流仅保留手动触发，用于排查/补发；不要加回 schedule，否则会覆盖云端新数据。
 on:
-  schedule:
-    - cron: '*/10 * * * *'
-    - cron: '45 13,14 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'pipeline/**'
-      - '.github/workflows/sync.yml'
 
 concurrency:
   group: qx-sync

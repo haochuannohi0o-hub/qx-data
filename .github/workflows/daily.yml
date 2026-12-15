@@ -3,15 +3,7 @@ name: 球析每日全量
 # 北京时间 12:00 跑全量：赛果刷新、时间外校准重训、情报伤停更新、账本统计。
 # 高频 sync.yml 负责每 10 分钟的赛程/比分，两者共用 state cache 互不踩数据。
 on:
-  schedule:
-    - cron: '0 4 * * *'   # UTC = 北京 12:00
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/daily.yml'
-      - 'pipeline/daily.sh'
-      - 'pipeline/calibrate.js'
 
 concurrency:
   group: qx-data
