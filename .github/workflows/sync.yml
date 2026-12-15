@@ -84,7 +84,7 @@ jobs:
 
       # TOS 直传 — 直接 shell 跑 tosutil，不走 Node spawn，错误直接可见
       - name: TOS 直传（tosutil）
-        if: secrets.VOLC_ACCESS_KEY_ID != '' && secrets.VOLC_SECRET_ACCESS_KEY != ''
+        if: ${{ secrets.VOLC_ACCESS_KEY_ID != '' && secrets.VOLC_SECRET_ACCESS_KEY != '' }}
         env:
           VOLC_ACCESS_KEY_ID: ${{ secrets.VOLC_ACCESS_KEY_ID }}
           VOLC_SECRET_ACCESS_KEY: ${{ secrets.VOLC_SECRET_ACCESS_KEY }}
