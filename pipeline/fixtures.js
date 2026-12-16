@@ -46,7 +46,7 @@ function sameTeam(a, b) {
   return false;
 }
 
-function get(url) {
+function getViaHttps(url) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, {
       headers: {
@@ -63,6 +63,37 @@ function get(url) {
     req.on('error', reject);
     req.setTimeout(20000, () => req.destroy(new Error('请求超时')));
   });
+}
+
+// sporttery 对云端 IP 有风控：https.get 更容易被 403，undici(fetch) 通常可通。
+// 策略：fetch + 完整浏览器头 + 退避重试；全部失败再退回 https.get。
+async function get(url) {
+  const headers = {
+    'User-Agent': UA,
+    'Referer': 'https://m.sporttery.cn/',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'zh-CN,zh;q=0.9',
+  };
+  let last = null;
+  for (let i = 1; i <= 3; i += 1) {
+    try {
+      const r = await fetch(url, { headers });
+      const body = await r.text();
+      const res = { status: r.status, body };
+      if (res.status === 200) return res;
+      last = res;
+      if (![403, 429, 456].includes(res.status) && res.status < 500) return res;
+    } catch (e) {
+      last = { status: 0, body: String(e.message || e) };
+    }
+    if (i < 3) await new Promise((r) => setTimeout(r, 1500 * i));
+  }
+  console.error(`[fixtures] fetch 重试仍失败（${last && last.status}），改用 https.get 兜底`);
+  try {
+    return await getViaHttps(url);
+  } catch (e) {
+    return last || { status: 0, body: String(e.message || e) };
+  }
 }
 
 function getGbk(url, referer) {
