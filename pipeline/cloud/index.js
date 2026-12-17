@@ -230,38 +230,37 @@ exports.handler = async (event, context) => {
       summary.steps.dball = await runStep('dball', 'node pipeline/lottery/fetch-dball.js', WORK_DIR);
       summary.steps.slotto = await runStep('slotto', 'node pipeline/lottery/fetch-slotto.js', WORK_DIR);
     } else if (task === 'probe') {
-      // 临时诊断：从云端实测各数据源可达性（找大乐透可用的备用源）
-      const API = 'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?poolCode=hhad,had,crs,hafu,ttg&channel=c';
+      // 临时诊断：从云端实测大乐透接口各请求变体
+      const LAPI = 'https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry';
       const MUA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
       const DUA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
       const probe = async (name, url, headers) => {
         try {
           const r = await fetch(url, { headers });
           const t = await r.text();
-          return { name, status: r.status, len: t.length, head: t.slice(0, 60).replace(/\s+/g, ' ') };
+          return { name, status: r.status, len: t.length, head: t.slice(0, 50).replace(/\s+/g, ' ') };
         } catch (e) { return { name, error: String(e.message || e).slice(0, 80) }; }
       };
       summary.probe = [];
-      // 1) 现状复刻
-      summary.probe.push(await probe('asis', API, { 'User-Agent': DUA, Referer: 'https://m.sporttery.cn/' }));
-      // 2) 移动端 UA + 完整浏览器头
-      summary.probe.push(await probe('mobile-full', API, {
-        'User-Agent': MUA, Referer: 'https://m.sporttery.cn/', Origin: 'https://m.sporttery.cn',
-        'Accept': 'application/json, text/plain, */*', 'Accept-Language': 'zh-CN,zh;q=0.9',
-      }));
-      // 3) 先访首页取 cookie，再带 cookie 调接口
+      const qs = (ps, pn) => `?gameNo=85&provinceId=0&pageSize=${ps}&isVerify=1&pageNo=${pn}&_t=${Date.now()}`;
+      const H = { 'User-Agent': DUA, Referer: 'https://www.sporttery.cn/', Accept: 'application/json, text/plain, */*' };
+      summary.probe.push(await probe('asis-ps100-p1', LAPI + qs(100, 1), H));
+      await new Promise((r) => setTimeout(r, 1200));
+      summary.probe.push(await probe('ps30-p1', LAPI + qs(30, 1), H));
+      await new Promise((r) => setTimeout(r, 1200));
+      summary.probe.push(await probe('ps100-p1-again', LAPI + qs(100, 1), H));
+      await new Promise((r) => setTimeout(r, 1200));
+      summary.probe.push(await probe('ps100-p2', LAPI + qs(100, 2), H));
+      await new Promise((r) => setTimeout(r, 1200));
+      summary.probe.push(await probe('mobile', LAPI + qs(100, 1), { ...H, 'User-Agent': MUA, Origin: 'https://m.sporttery.cn', Referer: 'https://m.sporttery.cn/' }));
+      // 带 cookie
       try {
         const home = await fetch('https://www.sporttery.cn/', { headers: { 'User-Agent': MUA, 'Accept-Language': 'zh-CN,zh;q=0.9' } });
         const sc = home.headers.getSetCookie ? home.headers.getSetCookie() : [];
         const cookie = sc.map((c) => c.split(';')[0]).join('; ');
-        summary.probe.push(await probe('with-cookie', API, {
-          'User-Agent': MUA, Referer: 'https://m.sporttery.cn/', Cookie: cookie,
-          'Accept': 'application/json, text/plain, */*', 'Accept-Language': 'zh-CN,zh;q=0.9',
-        }));
+        summary.probe.push(await probe('with-cookie', LAPI + qs(100, 1), { ...H, 'User-Agent': MUA, Cookie: cookie }));
         summary.probe.push({ name: 'cookie-count', status: home.status, len: sc.length });
       } catch (e) { summary.probe.push({ name: 'home', error: String(e.message || e).slice(0, 80) }); }
-      // 4) 备用源：500 竞彩
-      summary.probe.push(await probe('500-jczq', 'https://trade.500.com/jczq/', { 'User-Agent': DUA }));
       log('PROBE', JSON.stringify(summary.probe));
     } else if (task === 'daily') {
       // 云端不跑 daily.sh 里的静态站点部署（依赖本地插件），发布统一走 gh-pages
