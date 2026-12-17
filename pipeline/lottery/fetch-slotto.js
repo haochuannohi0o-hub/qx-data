@@ -68,7 +68,61 @@ async function fetchPage(pageNo, attempt = 1) {
   return json.value;
 }
 
-async function fetchDraws() {
+// 备用源：500.com 大乐透历史页（体彩官网对云端 IP 整段 WAF 403 时兜底）
+// 列结构：序号 | 期号 | 前区5球 | 后区2球 | 销售额 | 一等奖注数 | 一等奖奖金 | 二等奖注数 | 二等奖奖金 | 奖池 | 开奖日期
+async function fetchDraws500() {
+  const cutoff = new Date();
+  cutoff.setFullYear(cutoff.getFullYear() - YEARS);
+  const cutoffStr = cutoff.toISOString().slice(0, 10);
+  const yy = String(new Date().getFullYear()).slice(2);
+  const start = `${Number(yy) - YEARS}001`;
+  const end = `${yy}999`;
+  const url = `https://datachart.500.com/dlt/history/newinc/history.php?start=${start}&end=${end}`;
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': HEADERS['User-Agent'],
+      Referer: 'https://datachart.500.com/dlt/',
+      Accept: 'text/html,application/xhtml+xml'
+    }
+  });
+  if (!res.ok) throw new Error(`500.com HTTP ${res.status}`);
+  const html = await res.text();
+  const rows = [];
+  const trRe = /<tr class="t_tr1">([\s\S]*?)<\/tr>/g;
+  let m;
+  while ((m = trRe.exec(html)) !== null) {
+    const cells = [];
+    const tdRe = /<td[^>]*>([\s\S]*?)<\/td>/g;
+    let c;
+    while ((c = tdRe.exec(m[1])) !== null) {
+      cells.push(c[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim());
+    }
+    if (cells.length < 16 || !/^\d{5}$/.test(cells[1])) continue;
+    const date = cells[15].slice(0, 10);
+    if (!date || date < cutoffStr) continue;
+    const nums = cells.slice(2, 9).map((x) => Number(x));
+    if (nums.length !== 7 || nums.some((n) => !Number.isFinite(n))) continue;
+    const front = nums.slice(0, 5).sort((a, b) => a - b);
+    const back = nums.slice(5, 7).sort((a, b) => a - b);
+    if (front.some((n) => n < 1 || n > 35) || back.some((n) => n < 1 || n > 12)) continue;
+    rows.push({
+      i: cells[1],
+      d: date,
+      f: front,
+      b: back,
+      s: num(cells[9]),
+      p: num(cells[14]),
+      w: num(cells[10]),
+      wm: num(cells[11]),
+      w2: num(cells[12]),
+      wm2: num(cells[13]),
+      rg: ''
+    });
+  }
+  return rows.sort((a, b) => a.i.localeCompare(b.i));
+}
+
+async function fetchDrawsSporttery() {
   const cutoff = new Date();
   cutoff.setFullYear(cutoff.getFullYear() - YEARS);
   const cutoffStr = cutoff.toISOString().slice(0, 10);
@@ -114,6 +168,17 @@ async function fetchDraws() {
     page += 1;
   }
   return rows.sort((a, b) => a.i.localeCompare(b.i));
+}
+
+async function fetchDraws() {
+  try {
+    const rows = await fetchDrawsSporttery();
+    if (rows.length >= 100) return rows;
+    throw new Error(`体彩接口数据不足（${rows.length} 期）`);
+  } catch (e) {
+    console.error(`[fetch-slotto] 体彩官网接口失败（${e.message}），改用 500.com 历史数据兜底`);
+    return fetchDraws500();
+  }
 }
 
 // 号码统计：频次取窗口内，遗漏取全量（截至最新一期）
