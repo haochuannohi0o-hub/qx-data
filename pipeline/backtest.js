@@ -36,6 +36,13 @@ const REL_BINS = [
   { lo: 0.5, hi: 0.6, label: '50-60%' }, { lo: 0.6, hi: 0.7, label: '60-70%' },
   { lo: 0.7, hi: 0.8, label: '70-80%' }, { lo: 0.8, hi: 1.01, label: '>80%' },
 ];
+// 置信度分层（按模型首选方向的概率）：用于验证「高置信场次命中率更高」并选主推门槛
+const CONF_STRATA = [
+  { lo: 0, hi: 0.45, label: '<45%' }, { lo: 0.45, hi: 0.50, label: '45-50%' },
+  { lo: 0.50, hi: 0.55, label: '50-55%' }, { lo: 0.55, hi: 0.60, label: '55-60%' },
+  { lo: 0.60, hi: 0.65, label: '60-65%' }, { lo: 0.65, hi: 1.01, label: '≥65%' },
+];
+const CONF_THRESHOLDS = [0.50, 0.55, 0.60, 0.65, 0.70];
 const SEED = [
   { league: 'F1', date: '03/01/2026', home: 'Lille', away: 'Rennes', odds: { h: 1.9, d: 3.7, a: 4.0 }, actual: { h: 0, a: 2 }, half: { h: 0, a: 0 } },
   { league: 'E0', date: '01/11/2025', home: 'Burnley', away: 'Arsenal', odds: { h: 10.0, d: 6.0, a: 1.27 }, actual: { h: 0, a: 2 }, half: { h: 0, a: 2 } },
@@ -252,6 +259,8 @@ function runBacktest(records, cal, modelParams = {}) {
   const leagueStats = {}; // 按联赛聚合：1x2、Top1、Top3、scoreLL、predTotal、actualTotal
   const buckets = BUCKETS.map(b => ({ ...b, n: 0, predSum: 0, actualWins: 0 }));
   const relBins = REL_BINS.map(b => ({ ...b, n: 0, predSum: 0, actualWins: 0 }));
+  const confStrata = CONF_STRATA.map(b => ({ ...b, n: 0, hit: 0, ttgN: 0, ttgHit: 0 }));
+  const confThr = CONF_THRESHOLDS.map(t => ({ threshold: t, n: 0, hit: 0, ttgN: 0, ttgHit: 0 }));
   const details = [], recordIds = [];
   const rolling = new Map(); // 球队 → 最近 10 场总进球（只用当日之前的比赛，避免泄漏）
   const avgOf = arr => (arr && arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
@@ -307,12 +316,13 @@ function runBacktest(records, cal, modelParams = {}) {
     }
     // 总进球：分 0-1 / 2-3 / 4-6 / 7+ 四档评估
     const tProbs = ttgProbs(r.ttg);
+    let ttgWin = null;
     if (tProbs) {
       const actualTotal = rec.actual.h + rec.actual.a;
       const bkt = ttgBucket(actualTotal);
       ttgTotal++;
       ttgLogLoss += -Math.log(Math.max(1e-15, tProbs[bkt]));
-      if (tProbs.indexOf(Math.max(...tProbs)) === bkt) ttgHit++;
+      if (tProbs.indexOf(Math.max(...tProbs)) === bkt) { ttgHit++; ttgWin = 1; } else ttgWin = 0;
       totalMaeSum += Math.abs((r.totalExpected || 0) - actualTotal);
     }
     const mkt = MODEL.impliedFromOdds(rec.odds.h, rec.odds.d, rec.odds.a);
@@ -324,6 +334,16 @@ function runBacktest(records, cal, modelParams = {}) {
     const pickWin = predR === actualR ? 1 : 0;
     const rb = relBins.find(x => pickProb >= x.lo && pickProb < x.hi) || relBins[relBins.length - 1];
     rb.n++; rb.predSum += pickProb; rb.actualWins += pickWin; absErrSum += Math.abs(pickProb - pickWin);
+    // 置信度分层累计：每档的胜平负命中 / 进球 Top1 命中
+    const cs = confStrata.find(x => pickProb >= x.lo && pickProb < x.hi) || confStrata[confStrata.length - 1];
+    cs.n++; cs.hit += pickWin;
+    if (ttgWin != null) { cs.ttgN++; cs.ttgHit += ttgWin; }
+    confThr.forEach(t => {
+      if (pickProb >= t.threshold) {
+        t.n++; t.hit += pickWin;
+        if (ttgWin != null) { t.ttgN++; t.ttgHit += ttgWin; }
+      }
+    });
     leagueStats[rec.league] = leagueBucket(rec.league);
     leagueStats[rec.league].n++;
     if (predR === actualR) leagueStats[rec.league].hit1x2++;
@@ -360,6 +380,19 @@ function runBacktest(records, cal, modelParams = {}) {
     },
     buckets: buckets.map(b => ({ label: b.label, n: b.n, predictedFavWin: b.n ? b.predSum / b.n : 0, actualFavWin: b.n ? b.actualWins / b.n : 0, bias: b.n ? b.actualWins / b.n - b.predSum / b.n : 0 })),
     reliability: { bins: rel, mae: n ? absErrSum / n : null, ece: n ? rel.reduce((s, b) => s + b.n / n * b.gap, 0) : null },
+    // 置信度分层：按模型首选方向的概率分档，观察命中率是否随置信单调提升
+    confidence: {
+      strata: confStrata.map(b => ({
+        label: b.label, n: b.n, share: n ? b.n / n : null,
+        accuracy1x2: b.n ? b.hit / b.n : null,
+        ttgTop1Hit: b.ttgN ? b.ttgHit / b.ttgN : null,
+      })),
+      thresholds: confThr.map(t => ({
+        threshold: t.threshold, n: t.n, share: n ? t.n / n : null,
+        accuracy1x2: t.n ? t.hit / t.n : null,
+        ttgTop1Hit: t.ttgN ? t.ttgHit / t.ttgN : null,
+      })),
+    },
     leagues: Object.entries(leagueStats).map(([k, v]) => ({
       league: k, n: v.n,
       accuracy1x2: v.n ? v.hit1x2 / v.n : null,
@@ -400,4 +433,4 @@ async function main() {
   console.log(`\n报告：${path.join(OUT_DIR, 'backtest_report.json')}`);
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-else module.exports = { runBacktest, probabilityMetrics, loadRealRecords, loadCachedRecords, prepareRecords, splitRecords, recordId, isoDate, normName, SEED, BUCKETS, LEAGUES, SEASONS, resOf, resLabel };
+else module.exports = { runBacktest, probabilityMetrics, loadRealRecords, loadCachedRecords, prepareRecords, splitRecords, recordId, isoDate, normName, SEED, BUCKETS, LEAGUES, SEASONS, resOf, resLabel, CONF_STRATA, CONF_THRESHOLDS };

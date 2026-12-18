@@ -43,8 +43,10 @@ function slimVersion(candidate) {
       n: candidate.reports.test.n, counts: candidate.reports.test.counts,
       metrics: candidate.reports.test.metrics,
       reliability: { mae: candidate.reports.test.reliability.mae, ece: candidate.reports.test.reliability.ece },
+      confidence: candidate.reports.test.confidence,
       leagues: candidate.reports.test.leagues,
     },
+    highConfidence: candidate.highConfidence || null,
     rejected: candidate.selection.rejected,
   };
 }
@@ -76,6 +78,9 @@ async function main() {
     releaseId: current.releaseId,
     modelConfig: current.modelConfig,
     testN: current.test.n,
+    highConfidence: current.highConfidence && current.highConfidence.test && current.highConfidence.test.atThreshold
+      ? { threshold: current.highConfidence.threshold, n: current.highConfidence.test.atThreshold.n, accuracy1x2: current.highConfidence.test.atThreshold.accuracy1x2 }
+      : null,
     metrics: {
       accuracy1x2: current.test.metrics.accuracy1x2,
       scoreTop1Coverage: current.test.metrics.scoreTop1Coverage,

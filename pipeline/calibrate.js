@@ -265,6 +265,32 @@ function choosePerLeagueTotalScale(validation, calibration, modelParams, weather
   return { perLeagueTotalScale: rawScales, accepted: true, rejected: [], baseline, improved };
 }
 
+// ===== 高置信度主推门槛（只在验证集上选，锁箱仅用于汇报）=====
+// 规则：候选阈值中取「验证集胜平负命中率相对全量提升 >= 3pp」的最小阈值；
+// 要求该阈值下验证集覆盖 >= 100 场，防止小样本噪声；都不满足则回退 0.55。
+function chooseConfidenceThreshold(validation, testReport, calibration, modelParams) {
+  const base = BT.runBacktest(validation, calibration, modelParams);
+  const baseAcc = base.metrics.accuracy1x2;
+  const MIN_N = 100;
+  const MIN_GAIN = 0.03;
+  const FALLBACK = 0.55;
+  const cands = (base.confidence && base.confidence.thresholds) || [];
+  const eligible = cands.filter(c => c.n >= MIN_N && c.accuracy1x2 != null);
+  const hit = eligible.find(c => c.accuracy1x2 >= baseAcc + MIN_GAIN);
+  const threshold = hit ? hit.threshold : FALLBACK;
+  const pick = (list) => (list || []).find(c => Math.abs(c.threshold - threshold) < 1e-9) || null;
+  return {
+    threshold,
+    accepted: !!hit,
+    selectedOn: 'validation',
+    rule: `候选阈值 ${BT.CONF_THRESHOLDS.join('/')}；取验证集命中率 >= 全量+${(MIN_GAIN * 100).toFixed(0)}pp 且覆盖 >= ${MIN_N} 场的最小阈值；锁箱仅用于汇报`,
+    fallback: hit ? null : { threshold: FALLBACK, reason: `验证集无阈值同时满足覆盖 >= ${MIN_N} 场且命中率提升 >= ${(MIN_GAIN * 100).toFixed(0)}pp，回退 ${FALLBACK}` },
+    validation: { n: base.n, accuracy1x2: baseAcc, atThreshold: pick(cands) },
+    test: testReport ? { n: testReport.n, accuracy1x2: testReport.metrics.accuracy1x2, atThreshold: pick(testReport.confidence && testReport.confidence.thresholds) } : null,
+    candidates: cands,
+  };
+}
+
 async function main() {
   const refresh = process.argv.includes('--refresh');
   const records = await BT.loadRealRecords(refresh);
@@ -314,11 +340,14 @@ async function main() {
   const generatedAt = new Date().toISOString();
   if (calibration) { calibration.releaseId = releaseId; calibration.updated = generatedAt; }
   const publicCalibration = calibration || { releaseId, updated: generatedAt, source: 'uncalibrated-baseline', sampleSize: split.train.length, global: { shrink: 0 }, buckets: [], status: 'candidate-rejected' };
-  const test = BT.runBacktest(split.test, calibration, { ...modelConfig, weatherOf: weatherChoice.accepted ? weatherOfFactory(modelConfig.weatherFactor) : null });
+  const finalParams = { ...modelConfig, weatherOf: weatherChoice.accepted ? weatherOfFactory(modelConfig.weatherFactor) : null };
+  const test = BT.runBacktest(split.test, calibration, finalParams);
   const rawTest = BT.runBacktest(split.test, null, { rho: -0.13, secondHalfShare: 0.5 });
+  const confChoice = chooseConfidenceThreshold(split.validation, test, calibration, finalParams);
   const candidate = {
     schemaVersion: 2, releaseId, generatedAt,
     oddsSource: 'B365CH/B365CD/B365CA only', modelConfig, split: split.describe,
+    highConfidence: confChoice,
     selection: {
       calibration: { accepted: !!calibration, validationBaseline: calChoice.baseline, validationBest: calChoice.best && { minN: calChoice.best.minN, shrink: calChoice.best.shrink, report: calChoice.best.report } },
       rho: modelConfig.rho, secondHalfShare: modelConfig.secondHalfShare, rejected,
@@ -336,6 +365,9 @@ async function main() {
   console.log(`校准 ${calibration ? '通过' : '拒绝'} | 大小球校准 ${modelConfig.marketTotalWeight.toFixed(2)}${marketChoice.accepted ? '（已采纳）' : '（未采纳）'} | RHO ${modelConfig.rho} | 下半场占比 ${modelConfig.secondHalfShare} | 进球权重 ${modelConfig.totalWeight.toFixed(2)}${weightChoice.accepted ? '' : '（未采纳）'} | 进球缩放 ${modelConfig.goalsScale.toFixed(2)}${goalsChoice.accepted ? '' : '（未采纳）'} | 大风系数 ${modelConfig.weatherFactor.toFixed(2)}${weatherChoice.accepted ? `（已采纳，风速>=${WEATHER_THRESHOLD}m/s）` : '（未采纳）'}`);
   console.log(`锁箱：胜平负 ${pct(test.metrics.accuracy1x2)}（${test.n} 场）｜比分 Top1 ${pct(test.metrics.scoreTop1Coverage)}｜Top3 ${pct(test.metrics.scoreTop3Coverage)}｜半全场 ${pct(test.metrics.halfFullTop1Hit)}｜进球 Top1 ${pct(test.metrics.ttgTop1Hit)}｜进球 MAE ${test.metrics.totalMae == null ? '—' : test.metrics.totalMae.toFixed(2)}`);
   console.log(`Log Loss ${test.metrics.logLoss.toFixed(4)}｜Brier ${test.metrics.brier.toFixed(4)}`);
+  const hv = confChoice.validation.atThreshold, ht = confChoice.test && confChoice.test.atThreshold;
+  console.log(`高置信主推 ≥${pct(confChoice.threshold)}（验证集选定，${confChoice.accepted ? '已验证' : '回退'}）｜验证 ${pct(hv && hv.accuracy1x2)}（${hv ? hv.n : 0} 场）｜锁箱 ${pct(ht && ht.accuracy1x2)}（${ht ? ht.n : 0} 场，覆盖 ${pct(ht && ht.share)}）`);
+  console.log('置信分层（锁箱）: ' + (test.confidence ? test.confidence.strata : []).map(b => `${b.label} ${pct(b.accuracy1x2)} (${b.n})`).join(' | '));
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
 module.exports = { fitCalibration };

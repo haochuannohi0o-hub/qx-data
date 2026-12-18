@@ -204,10 +204,11 @@ function main() {
   const recent7 = settled.filter(x => String(x.date) >= from);
   summary.recent7 = { n: recent7.length, hit1x2: rate(recent7, x => x.hit1x2), hitScoreTop1: rate(recent7, x => x.hitScoreTop1) };
 
-  // 按置信度拆分：精选（>=55%）与全量。
-  // 3637 场真实赔率回测显示，置信度与命中率强相关（>=60% 约 69-80%，<45% 仅 38-44%），
-  // 把两者混在一起统计会掩盖真实区分度。
-  const STRONG_CONF = 0.55;
+  // 按置信度拆分：精选（>= 回测在验证集上选出的门槛）与全量。
+  // 门槛来自 data/metrics.json 的 current.highConfidence.threshold；缺失时回退 0.55。
+  const metricsFile = read(path.join(ROOT, 'data', 'metrics.json'), null);
+  const confT = metricsFile && metricsFile.current && metricsFile.current.highConfidence && Number(metricsFile.current.highConfidence.threshold);
+  const STRONG_CONF = confT && confT > 0 && confT < 1 ? confT : 0.55;
   const strongList = settled.filter(x => Number(x.confidence) >= STRONG_CONF);
   const weakList = settled.filter(x => !(Number(x.confidence) >= STRONG_CONF));
   summary.strong = { threshold: STRONG_CONF, ...summarize(strongList) };
@@ -221,7 +222,7 @@ function main() {
     return {
       date: x.date, home: x.home, away: x.away,
       confidence: x.confidence == null ? null : +Number(x.confidence).toFixed(4),
-      strong: Number(x.confidence) >= 0.55,
+      strong: Number(x.confidence) >= STRONG_CONF,
       pred1x2: x.pick1x2, actual1x2: labelOf(a.h, a.a), hit1x2: !!x.hit1x2,
       predScore: (x.scores || [])[0] || null, actualScore: `${a.h}-${a.a}`, hitScoreTop1: !!x.hitScoreTop1, hitScoreTop3: !!x.hitScoreTop3,
       predHalfFull: x.halfFull || null, actualHalfFull: halfLabel, hitHalfFull: x.hitHalfFull == null ? null : !!x.hitHalfFull,

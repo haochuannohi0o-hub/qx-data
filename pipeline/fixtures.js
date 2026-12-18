@@ -395,6 +395,9 @@ async function main() {
   const metrics = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'metrics.json'), 'utf8'));
   const cfg = (metrics.current && metrics.current.modelConfig) || {};
   const release = (metrics.current && metrics.current.releaseId) || 'unknown';
+  // 高置信主推门槛：回测在验证集上选出，随 metrics.json 发布
+  const hc = metrics.current && metrics.current.highConfidence && Number(metrics.current.highConfidence.threshold);
+  const strongThreshold = hc && hc > 0 && hc < 1 ? hc : 0.55;
 
   let payload;
   try {
@@ -525,6 +528,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     sourceUpdate: payload.lastUpdateTime || '',
     modelRelease: release,
+    strongThreshold,
     matches: merged,
   };
   fs.writeFileSync(OUT, JSON.stringify(out));
