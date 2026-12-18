@@ -226,6 +226,8 @@ exports.handler = async (event, context) => {
       }
       summary.steps.liveState = await runStep('live_state', 'node pipeline/live_state.js', WORK_DIR, 300000);
       summary.steps.live = await runStep('live', 'node pipeline/live.js', WORK_DIR);
+      // 战绩账本随 sync 刷新，保证高置信门槛/命中率即时生效
+      summary.steps.ledger = await runStep('ledger', 'node pipeline/ledger.js', WORK_DIR, 120000);
     } else if (task === 'lottery') {
       summary.steps.dball = await runStep('dball', 'node pipeline/lottery/fetch-dball.js', WORK_DIR);
       summary.steps.slotto = await runStep('slotto', 'node pipeline/lottery/fetch-slotto.js', WORK_DIR);
