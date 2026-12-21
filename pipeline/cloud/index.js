@@ -225,6 +225,8 @@ exports.handler = async (event, context) => {
         summary.ok = false;
       }
       summary.steps.liveState = await runStep('live_state', 'node pipeline/live_state.js', WORK_DIR, 300000);
+      // 历史比分随 sync 刷新：只拉近 10 天完场，避免历史页停在旧日期
+      summary.steps.liveResults = await runStep('live_results', 'node pipeline/live_results.js', WORK_DIR, 300000);
       summary.steps.live = await runStep('live', 'node pipeline/live.js', WORK_DIR);
       // 战绩账本随 sync 刷新，保证高置信门槛/命中率即时生效
       summary.steps.ledger = await runStep('ledger', 'node pipeline/ledger.js', WORK_DIR, 120000);
