@@ -286,4 +286,163 @@ function fitPopularity(draws, cfg) {
   return model;
 }
 
-module.exports = { fitPopularity, scoreCombo, pickLowCrowd, patternFeatures, PATTERN_KEYS };
+// 从训练样本拟合出原始特征空间模型（含随机组合得分中位数），供滚动校准复用
+function fitRawModel(rows, cfg, lastMain, sampleN = 1200) {
+  const dim = rows[0].x.length;
+  const mean = new Array(dim).fill(0);
+  const std = new Array(dim).fill(0);
+  rows.forEach((r) => r.x.forEach((v, j) => (mean[j] += v)));
+  for (let j = 0; j < dim; j += 1) mean[j] /= rows.length;
+  rows.forEach((r) => r.x.forEach((v, j) => (std[j] += (v - mean[j]) ** 2)));
+  for (let j = 0; j < dim; j += 1) std[j] = Math.sqrt(std[j] / rows.length) || 1;
+  const X = rows.map((r) => r.x.map((v, j) => (v - mean[j]) / std[j]));
+  const y = rows.map((r) => r.y);
+  const full = solveRidge(X, y, LAMBDA);
+  const raw = new Array(dim).fill(0);
+  let intercept = full.ybar;
+  for (let j = 0; j < dim; j += 1) {
+    raw[j] = full.w[j] / std[j];
+    intercept -= (full.w[j] * mean[j]) / std[j];
+  }
+  const pattern = {};
+  PATTERN_KEYS.forEach((key, i) => {
+    pattern[key] = round(raw[i], 5);
+  });
+  const mainW = {};
+  for (let n = 1; n <= cfg.mainMax; n += 1) mainW[n] = round(raw[PATTERN_KEYS.length + n - 1], 5);
+  const subW = {};
+  for (let n = 1; n <= cfg.subMax; n += 1) subW[n] = round(raw[PATTERN_KEYS.length + cfg.mainMax + n - 1], 5);
+  const model = {
+    intercept: round(intercept, 5),
+    pattern,
+    mainW,
+    subW,
+    mainMax: cfg.mainMax,
+    mainPick: cfg.mainPick,
+    subMax: cfg.subMax,
+    subPick: cfg.subPick,
+    median: 0
+  };
+  const rand = mulberry32(20261223);
+  const sampleCfg = { mainMax: cfg.mainMax, mainPick: cfg.mainPick, subMax: cfg.subMax, subPick: cfg.subPick };
+  const scores = [];
+  for (let i = 0; i < sampleN; i += 1) {
+    const rc = randomCombo(sampleCfg, rand);
+    scores.push(scoreCombo(model, rc.main, rc.sub, lastMain));
+  }
+  scores.sort((a, b) => a - b);
+  model.median = round(scores[Math.floor(scores.length / 2)], 4);
+  return model;
+}
+
+/**
+ * 开奖后校准：每期只用「该期之前」的历史重新拟合模型，预测当期开奖号码的大众重合密度，
+ * 再与当期实际中奖注数密度（相对近 100 期均值）对比，检验模型是否真的能识别「少人平分」的组合。
+ * 严格时间外，不用未来信息。
+ */
+function calibrateRolling(draws, cfg, opts = {}) {
+  const { mainOf, subOf } = cfg;
+  const windowN = opts.window || 30;
+  const recentN = opts.recentN || 10;
+  const hasW2 = draws.filter((d) => Number(d.w2) > 0).length >= draws.length * 0.5;
+  const rows = [];
+  for (let t = 1; t < draws.length; t += 1) {
+    const d = draws[t];
+    const s = Number(d.s);
+    const w = Number(d.w);
+    const w2 = Number(d.w2 || 0);
+    if (!(s > 0) || !Number.isFinite(w) || w < 0) continue;
+    const winners = w + (hasW2 ? w2 : 0);
+    const density = (winners + 1) / (s / 1e8);
+    const main = mainOf(d).slice().sort((a, b) => a - b);
+    const sub = subOf(d).slice().sort((a, b) => a - b);
+    const lastMain = mainOf(draws[t - 1]);
+    rows.push({
+      t,
+      issue: String(d.i || ''),
+      date: String(d.d || ''),
+      main,
+      sub,
+      lastMain,
+      winners,
+      w,
+      w2,
+      sales: s,
+      density,
+      y: Math.log(density),
+      x: comboRow(main, sub, lastMain, cfg)
+    });
+  }
+  if (rows.length < 120) return null;
+  const evalRows = rows.slice(-windowN).filter((r) => rows.indexOf(r) >= 100);
+  const items = [];
+  for (const row of evalRows) {
+    const idx = rows.indexOf(row);
+    const train = rows.slice(0, idx);
+    const model = fitRawModel(train, cfg, row.lastMain);
+    const score = scoreCombo(model, row.main, row.sub, row.lastMain);
+    const predRatio = Math.exp(score - model.median);
+    // 基准：之前最多 100 期的平均密度
+    const baseRows = rows.slice(Math.max(0, idx - 100), idx);
+    const baseDensity = baseRows.reduce((a, r) => a + r.density, 0) / baseRows.length;
+    const actualRatio = row.density / baseDensity;
+    items.push({
+      issue: row.issue,
+      date: row.date,
+      predRatio: round(predRatio, 3),
+      actualRatio: round(actualRatio, 3),
+      predLow: predRatio < 1,
+      actualLow: actualRatio < 1,
+      consistent: predRatio < 1 === actualRatio < 1,
+      w: row.w,
+      w2: row.w2,
+      sales: row.sales
+    });
+  }
+  if (!items.length) return null;
+  const predLog = items.map((x) => Math.log(x.predRatio));
+  const actLog = items.map((x) => Math.log(x.actualRatio));
+  const low = items.filter((x) => x.predLow);
+  const high = items.filter((x) => !x.predLow);
+  const avg = (arr) => (arr.length ? arr.reduce((a, x) => a + x.actualRatio, 0) / arr.length : null);
+  const latest = items[items.length - 1];
+  const recent = items
+    .slice(-recentN)
+    .reverse()
+    .map((x) => ({
+      issue: x.issue,
+      date: x.date,
+      predRatio: x.predRatio,
+      actualRatio: x.actualRatio,
+      consistent: x.consistent,
+      w: x.w,
+      w2: x.w2
+    }));
+  return {
+    method: '滚动时间外校准：每期只用该期之前的历史重新拟合模型，预测当期开奖号码的大众重合密度，再与当期实际中奖注数密度对比',
+    baseline: '实际密度基准 = 之前最多 100 期的平均（一/二等奖注数+1）/ 销售额',
+    target: hasW2 ? '一等奖注数 + 二等奖注数' : '一等奖注数',
+    n: items.length,
+    corr: round(corr(predLog, actLog), 3),
+    directionHit: round(items.filter((x) => x.consistent).length / items.length, 3),
+    lowActualRatio: avg(low) == null ? null : round(avg(low), 3),
+    highActualRatio: avg(high) == null ? null : round(avg(high), 3),
+    lowN: low.length,
+    highN: high.length,
+    latest: {
+      issue: latest.issue,
+      date: latest.date,
+      predRatio: latest.predRatio,
+      actualRatio: latest.actualRatio,
+      predLow: latest.predLow,
+      actualLow: latest.actualLow,
+      consistent: latest.consistent,
+      w: latest.w,
+      w2: latest.w2,
+      sales: latest.sales
+    },
+    recent
+  };
+}
+
+module.exports = { fitPopularity, scoreCombo, pickLowCrowd, patternFeatures, PATTERN_KEYS, calibrateRolling };

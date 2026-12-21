@@ -537,6 +537,15 @@ function build(draws, prev = null) {
       mainOf: (d) => d.f,
       subOf: (d) => d.b
     }),
+    // 开奖后校准：滚动时间外验证模型能否识别「少人平分」的组合
+    calibration: crowdModel.calibrateRolling(draws, {
+      mainMax: 35,
+      mainPick: 5,
+      subMax: 12,
+      subPick: 2,
+      mainOf: (d) => d.f,
+      subOf: (d) => d.b
+    }),
     predict: (() => {
       const combos = buildCombos(frontScore, backScore, latest.f, latest.i);
       const distinctSub = new Set(combos.map((c) => c.back.join('-'))).size;
