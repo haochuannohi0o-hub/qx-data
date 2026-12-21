@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const core = require('./lotto-core');
 const modelLib = require('./lotto-model');
+const crowdModel = require('./crowd-model');
 
 const API = 'https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice';
 // 小程序内嵌数据（构建期用）。云端运行没有小程序目录时自动跳过。
@@ -85,6 +86,7 @@ async function fetchDraws() {
       const blue = Number(r.blue);
       if (red.length !== 6 || !blue) continue;
       const g1 = (r.prizegrades || []).find((g) => Number(g.type) === 1) || {};
+      const g2 = (r.prizegrades || []).find((g) => Number(g.type) === 2) || {};
       rows.push({
         i: String(r.code || ''),
         d: date,
@@ -94,6 +96,9 @@ async function fetchDraws() {
         p: Number(r.poolmoney || 0),
         w: Number(g1.typenum || 0),
         wm: Number(g1.typemoney || 0),
+        // 二等奖注数：大众选号密度模型的主要观测（比一等奖注数样本大、噪声小）
+        w2: Number(g2.typenum || 0),
+        wm2: Number(g2.typemoney || 0),
         rg: String(r.content || '').replace(/\s+/g, '')
       });
     }
@@ -446,6 +451,15 @@ function build(draws, prev = null) {
       main: model.main,
       sub: model.sub
     },
+    // 大众选号密度模型：只用于低重合度机选，不改变中奖概率
+    popularity: crowdModel.fitPopularity(draws, {
+      mainMax: 33,
+      mainPick: 6,
+      subMax: 16,
+      subPick: 1,
+      mainOf: (d) => d.r,
+      subOf: (d) => [d.b]
+    }),
     predict: (() => {
       const combos = buildCombos(redScore, blueScore, latest.r, latest.i);
       const distinctSub = new Set(combos.map((c) => c.blue)).size;

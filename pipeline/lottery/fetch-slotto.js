@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const core = require('./lotto-core');
 const modelLib = require('./lotto-model');
+const crowdModel = require('./crowd-model');
 
 const API = 'https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry';
 // 小程序内嵌数据（构建期用）。云端运行没有小程序目录时自动跳过。
@@ -527,6 +528,15 @@ function build(draws, prev = null) {
       main: model.main,
       sub: model.sub
     },
+    // 大众选号密度模型：只用于低重合度机选，不改变中奖概率
+    popularity: crowdModel.fitPopularity(draws, {
+      mainMax: 35,
+      mainPick: 5,
+      subMax: 12,
+      subPick: 2,
+      mainOf: (d) => d.f,
+      subOf: (d) => d.b
+    }),
     predict: (() => {
       const combos = buildCombos(frontScore, backScore, latest.f, latest.i);
       const distinctSub = new Set(combos.map((c) => c.back.join('-'))).size;
