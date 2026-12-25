@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "source": "China Sports Lottery official final fixed odds",
+  "generatedAt": "2026-12-25T04:02:26.945Z",
+  "sampleSize": 6493,
+  "trainedThrough": "2026-12-23",
+  "holdout": {
+    "raw": {
+      "n": 1186,
+      "accuracy1x2": 53.794,
+      "logLoss": 0.969347,
+      "brier": 0.576146,
+      "ece": 2.042
+    },
+    "sportteryCalibration": {
+      "n": 1186,
+      "accuracy1x2": 53.71,
+      "logLoss": 0.967709,
+      "brier": 0.575102,
+      "ece": 0.991
+    },
+    "b365CalibrationAppliedToSporttery": {
+      "n": 1186,
+      "accuracy1x2": 53.373,
+      "logLoss": 0.969681,
+      "brier": 0.576357,
+      "ece": 1.54
+    }
+  },
+  "selection": {
+    "accepted": true,
+    "minBucketN": 20,
+    "shrink": 0,
+    "rawValidation": {
+      "logLoss": 0.962962,
+      "brier": 0.572152,
+      "ece": 3.701
+    },
+    "bestValidation": {
+      "logLoss": 0.962272,
+      "brier": 0.571722,
+      "ece": 2.818
+    }
+  },
+  "calibration": {
+    "source": "China Sports Lottery official final fixed odds",
+    "sampleSize": 6493,
+    "trainedThrough": "2026-12-23",
+    "minBucketN": 20,
+    "global": {
+      "shrink": 0
+    },
+    "buckets": [
+      {
+        "lo": 0,
+        "hi": 0.4,
+        "n": 974,
+        "adj": {
+          "home": 0.9744255738184132,
+          "draw": 1.03470233030855,
+          "away": 0.9971838001056035
+        }
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.55,
+        "n": 2926,
+        "adj": {
+          "home": 1.0006295182912959,
+          "draw": 1.0736242786970749,
+          "away": 0.9417059306576251
+        }
+      },
+      {
+        "lo": 0.55,
+        "hi": 0.7,
+        "n": 1924,
+        "adj": {
+          "home": 1.0127281364149399,
+          "draw": 0.9910207205645843,
+          "away": 0.9863304770563285
+        }
+      },
+      {
+        "lo": 0.7,
+        "hi": 1.01,
+        "n": 669,
+        "adj": {
+          "home": 0.9889135348086634,
+          "draw": 0.8333020251009821,
+          "away": 1.1267203163202641
+        }
+      }
+    ],
+    "releaseId": "sporttery-2026-12-25T04:02:20.420Z",
+    "updated": "2026-12-25T04:02:26.942Z"
+  }
+}

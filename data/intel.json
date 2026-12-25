@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-14T04:00:49.328Z",
+  "updated": "2026-12-25T04:02:47.044Z",
   "source": "football-data.co.uk (rank/form/h2h) + venues/open-meteo (venue/weather)",
   "coverage": {
-    "mapped": 3,
-    "total": 6,
-    "rate": 0.5
+    "mapped": 9,
+    "total": 13,
+    "rate": 0.6923076923076923
   },
   "matches": {
-    "2043443": {
+    "2043681": {
       "venue": null,
       "tripKm": null,
       "weather": null,
@@ -23,38 +23,203 @@
       "lineup": null,
       "injuries": null
     },
-    "2043444": {
-      "venue": "安联球场（都灵）",
-      "tripKm": 138,
+    "2043682": {
+      "venue": "维拉公园（伯明翰）",
+      "tripKm": 143,
       "weather": {
-        "date": "2026-12-15",
-        "tMax": 9.4,
-        "tMin": 0,
-        "precip": 0,
-        "wind": 6.1,
-        "code": 1,
-        "desc": "晴间多云",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "date": "2026-12-26",
+        "tMax": 12.6,
+        "tMin": 6.7,
+        "precip": 2.9,
+        "wind": 27.4,
+        "code": 63,
+        "desc": "中雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
       },
       "rank": {
-        "home": 6,
-        "away": 22
+        "home": 3,
+        "away": 11
+      },
+      "form": {
+        "home": [
+          "D",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ]
+      },
+      "h2h": [
+        "11-23 Leeds 1-2 Aston Villa",
+        "02-21 Aston Villa 1-1 Leeds"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043685": {
+      "venue": "古迪逊公园（利物浦）",
+      "tripKm": 194,
+      "weather": {
+        "date": "2026-12-26",
+        "tMax": 13.9,
+        "tMin": 6.6,
+        "precip": 12,
+        "wind": 25.9,
+        "code": 63,
+        "desc": "中雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 13,
+        "away": 12
+      },
+      "form": {
+        "home": [
+          "D",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "D"
+        ]
+      },
+      "h2h": [
+        "11-03 Sunderland 1-1 Everton",
+        "05-17 Everton 1-3 Sunderland"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043686": {
+      "venue": "托特纳姆热刺球场（伦敦）",
+      "tripKm": 157,
+      "weather": {
+        "date": "2026-12-26",
+        "tMax": 13.3,
+        "tMin": 11.9,
+        "precip": 0,
+        "wind": 27.4,
+        "code": 3,
+        "desc": "阴",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 16,
+        "away": 7
+      },
+      "form": {
+        "home": [
+          "W",
+          "D",
+          "D",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "D"
+        ]
+      },
+      "h2h": [
+        "08-30 Tottenham 0-1 Bournemouth",
+        "01-07 Bournemouth 3-2 Tottenham"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043687": {
+      "venue": "波特曼路（伊普斯维奇）",
+      "tripKm": 117,
+      "weather": {
+        "date": "2026-12-26",
+        "tMax": 12.8,
+        "tMin": 10.4,
+        "precip": 0,
+        "wind": 28.4,
+        "code": 3,
+        "desc": "阴",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 23,
+        "away": 8
+      },
+      "form": {
+        "home": [
+          "D",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "D",
+          "D",
+          "W",
+          "L"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043696": {
+      "venue": "MKM 球场（赫尔）",
+      "tripKm": 175,
+      "weather": {
+        "date": "2026-12-27",
+        "tMax": 7.7,
+        "tMin": 5,
+        "precip": 4.1,
+        "wind": 21.2,
+        "code": 61,
+        "desc": "小雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 19,
+        "away": 4
       },
       "form": {
         "home": [
           "W",
           "D",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "away": [
-          "L",
-          "L",
+          "D",
           "W",
           "L",
+          "D",
           "W"
         ]
       },
@@ -62,7 +227,49 @@
       "lineup": null,
       "injuries": null
     },
-    "2043445": {
+    "2043697": {
+      "venue": "圣詹姆斯公园（纽卡斯尔）",
+      "tripKm": 170,
+      "weather": {
+        "date": "2026-12-27",
+        "tMax": 8.2,
+        "tMin": 5,
+        "precip": 0.2,
+        "wind": 32,
+        "code": 51,
+        "desc": "小毛雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 10,
+        "away": 2
+      },
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "D",
+          "W",
+          "D",
+          "D",
+          "W"
+        ]
+      },
+      "h2h": [
+        "11-22 Newcastle 2-1 Man City",
+        "02-21 Man City 2-1 Newcastle"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043698": {
       "venue": null,
       "tripKm": null,
       "weather": null,
@@ -78,15 +285,128 @@
       "lineup": null,
       "injuries": null
     },
-    "2043446": {
-      "venue": "MKM 球场（赫尔）",
-      "tripKm": 239,
+    "2043699": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043700": {
+      "venue": "考文垂建筑协会球场（考文垂）",
+      "tripKm": 138,
       "weather": {
-        "date": "2026-12-15",
-        "tMax": 12.9,
-        "tMin": 11.2,
-        "precip": 1.2,
-        "wind": 19.4,
+        "date": "2026-12-27",
+        "tMax": 7.4,
+        "tMin": 4.6,
+        "precip": 8.8,
+        "wind": 20.9,
+        "code": 63,
+        "desc": "中雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 22,
+        "away": 9
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "D"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "L"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043701": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043702": {
+      "venue": "老特拉福德（曼彻斯特）",
+      "tripKm": 97,
+      "weather": {
+        "date": "2026-12-28",
+        "tMax": 10.3,
+        "tMin": 7.5,
+        "precip": 5.7,
+        "wind": 22,
+        "code": 53,
+        "desc": "毛雨",
+        "impact": "8 级大风，进球预期已按 94% 折减",
+        "applied": true,
+        "factor": 0.94
+      },
+      "rank": {
+        "home": 6,
+        "away": 15
+      },
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "W"
+        ]
+      },
+      "h2h": [
+        "11-01 Nott'm Forest 2-2 Man United",
+        "05-17 Man United 3-2 Nott'm Forest"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043703": {
+      "venue": "塞尔赫斯特公园（伦敦）",
+      "tripKm": 17,
+      "weather": {
+        "date": "2026-12-28",
+        "tMax": 10.7,
+        "tMin": 6.5,
+        "precip": 0.3,
+        "wind": 15.8,
         "code": 51,
         "desc": "小毛雨",
         "impact": "对进球影响可忽略",
@@ -94,165 +414,231 @@
         "factor": 1
       },
       "rank": {
-        "home": 20,
-        "away": 15
+        "home": 17,
+        "away": 1
       },
       "form": {
         "home": [
           "L",
-          "W",
-          "W",
+          "L",
           "D",
+          "W",
+          "D"
+        ],
+        "away": [
+          "D",
+          "D",
+          "D",
+          "W",
           "W"
-        ],
-        "away": [
-          "L",
-          "W",
-          "W",
-          "D",
-          "D"
-        ]
-      },
-      "h2h": [],
-      "lineup": null,
-      "injuries": null
-    },
-    "2043447": {
-      "venue": "RCDE 球场（巴塞罗那）",
-      "tripKm": 901,
-      "weather": {
-        "date": "2026-12-15",
-        "tMax": 15.2,
-        "tMin": 5.8,
-        "precip": 0,
-        "wind": 6.5,
-        "code": 0,
-        "desc": "晴",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
-      },
-      "rank": {
-        "home": 14,
-        "away": 10
-      },
-      "form": {
-        "home": [
-          "W",
-          "D",
-          "W",
-          "D",
-          "D"
-        ],
-        "away": [
-          "L",
-          "D",
-          "L",
-          "L",
-          "L"
         ]
       },
       "h2h": [
-        "11-30 Celta 0-1 Espanol",
-        "02-14 Espanol 2-2 Celta"
+        "10-26 Arsenal 1-0 Crystal Palace",
+        "05-24 Crystal Palace 1-2 Arsenal"
       ],
-      "lineup": null,
-      "injuries": null
-    },
-    "2043448": {
-      "venue": "光明球场（里斯本）",
-      "tripKm": null,
-      "weather": {
-        "date": "2026-12-15",
-        "tMax": 14.8,
-        "tMin": 7.5,
-        "precip": 0,
-        "wind": 7,
-        "code": 1,
-        "desc": "晴间多云",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
-      },
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
       "lineup": null,
       "injuries": null
     }
   },
   "teams": {
-    "尤文图斯": {
-      "rank": 6,
+    "阿斯顿维拉": {
+      "rank": 3,
       "form": [
+        "D",
         "W",
         "D",
         "W",
-        "L",
         "W"
       ],
-      "venue": "安联球场（都灵）"
+      "venue": "维拉公园（伯明翰）"
     },
-    "蒙扎": {
-      "rank": 22,
+    "利兹联": {
+      "rank": 11,
       "form": [
-        "L",
-        "L",
         "W",
         "L",
-        "W"
-      ],
-      "venue": "安联球场（都灵）"
-    },
-    "赫尔城": {
-      "rank": 20,
-      "form": [
-        "L",
-        "W",
         "W",
         "D",
         "W"
       ],
-      "venue": "MKM 球场（赫尔）"
+      "venue": "维拉公园（伯明翰）"
+    },
+    "埃弗顿": {
+      "rank": 13,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "venue": "古迪逊公园（利物浦）"
+    },
+    "桑德兰": {
+      "rank": 12,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "D"
+      ],
+      "venue": "古迪逊公园（利物浦）"
     },
     "托特纳姆热刺": {
-      "rank": 15,
+      "rank": 16,
       "form": [
-        "L",
-        "W",
         "W",
         "D",
+        "D",
+        "L",
+        "L"
+      ],
+      "venue": "托特纳姆热刺球场（伦敦）"
+    },
+    "伯恩茅斯": {
+      "rank": 7,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
         "D"
       ],
-      "venue": "MKM 球场（赫尔）"
+      "venue": "托特纳姆热刺球场（伦敦）"
     },
-    "西班牙人": {
-      "rank": 14,
+    "伊普斯维奇": {
+      "rank": 23,
       "form": [
-        "W",
         "D",
-        "W",
-        "D",
-        "D"
-      ],
-      "venue": "RCDE 球场（巴塞罗那）"
-    },
-    "维戈塞尔塔": {
-      "rank": 10,
-      "form": [
         "L",
-        "D",
         "L",
         "L",
         "L"
       ],
-      "venue": "RCDE 球场（巴塞罗那）"
+      "venue": "波特曼路（伊普斯维奇）"
+    },
+    "布伦特福德": {
+      "rank": 8,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "L"
+      ],
+      "venue": "波特曼路（伊普斯维奇）"
+    },
+    "赫尔城": {
+      "rank": 19,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "venue": "MKM 球场（赫尔）"
+    },
+    "利物浦": {
+      "rank": 4,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "venue": "MKM 球场（赫尔）"
+    },
+    "纽卡斯尔联": {
+      "rank": 10,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "venue": "圣詹姆斯公园（纽卡斯尔）"
+    },
+    "曼彻斯特城": {
+      "rank": 2,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "D",
+        "W"
+      ],
+      "venue": "圣詹姆斯公园（纽卡斯尔）"
+    },
+    "考文垂": {
+      "rank": 22,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "D"
+      ],
+      "venue": "考文垂建筑协会球场（考文垂）"
+    },
+    "切尔西": {
+      "rank": 9,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "L"
+      ],
+      "venue": "考文垂建筑协会球场（考文垂）"
+    },
+    "曼彻斯特联": {
+      "rank": 6,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "venue": "老特拉福德（曼彻斯特）"
+    },
+    "诺丁汉森林": {
+      "rank": 15,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "D",
+        "W"
+      ],
+      "venue": "老特拉福德（曼彻斯特）"
+    },
+    "水晶宫": {
+      "rank": 17,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "D"
+      ],
+      "venue": "塞尔赫斯特公园（伦敦）"
+    },
+    "阿森纳": {
+      "rank": 1,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "W",
+        "W"
+      ],
+      "venue": "塞尔赫斯特公园（伦敦）"
     }
   }
 }
