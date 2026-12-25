@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "China Sports Lottery official final fixed odds",
-  "generatedAt": "2026-12-25T04:02:26.945Z",
+  "generatedAt": "2026-12-25T11:57:33.221Z",
   "sampleSize": 6493,
   "trainedThrough": "2026-12-23",
   "holdout": {
@@ -92,7 +92,7 @@
         }
       }
     ],
-    "releaseId": "sporttery-2026-12-25T04:02:20.420Z",
-    "updated": "2026-12-25T04:02:26.942Z"
+    "releaseId": "sporttery-2026-12-25T11:57:27.762Z",
+    "updated": "2026-12-25T11:57:33.219Z"
   }
 }
