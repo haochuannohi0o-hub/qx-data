@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T11:57:38.219Z",
+  "generatedAt": "2026-12-26T04:02:10.380Z",
   "methodology": "固定 B365 收盘赔率；按比赛日 60% 训练 / 20% 验证 / 20% 锁箱测试，选参与锁箱指标只用训练集拟合的校准（不在测试集选参）；线上预测与展示另用最近 12 个月全部比赛拟合的生产校准，trainedThrough 跟到最新完赛日。",
   "calibration": {
     "evaluation": {
@@ -19,7 +19,7 @@
   },
   "current": {
     "releaseId": "time-split-v2-3ba6eaacdac9",
-    "generatedAt": "2026-12-25T11:57:20.919Z",
+    "generatedAt": "2026-12-26T04:01:53.579Z",
     "evaluation": "chronological-60-20-20-holdout",
     "oddsSource": "B365CH/B365CD/B365CA only",
     "modelConfig": {
@@ -79,7 +79,7 @@
         "evaluationTrainedThrough": "2026-05-15",
         "evaluationSampleSize": 3885,
         "releaseId": "time-split-v2-3ba6eaacdac9",
-        "updated": "2026-12-25T11:57:20.919Z"
+        "updated": "2026-12-26T04:01:53.579Z"
       },
       "rho": -0.08,
       "secondHalfShare": 0.55,
@@ -12407,6 +12407,111 @@
           "evaluationSampleSize": 3885,
           "releaseId": "time-split-v2-3ba6eaacdac9",
           "updated": "2026-12-25T11:57:20.919Z"
+        },
+        "rho": -0.08,
+        "secondHalfShare": 0.55,
+        "drawRatio": 0.95,
+        "goalsScale": 1.1,
+        "totalWeight": 0.6,
+        "marketTotalWeight": 1,
+        "weatherFactor": 0.94,
+        "weatherThreshold": 20,
+        "perLeagueDrawRatio": {
+          "E0": 0.75,
+          "F2": 0.8,
+          "NOR": 0.7
+        },
+        "perLeagueTotalScale": {
+          "BRA": 0.9125482593155285,
+          "SWE": 0.939626661721828,
+          "NOR": 1.021057944956177,
+          "SP1": 0.9749035163506573,
+          "I1": 0.9495208713658337,
+          "F2": 0.8971855881754751,
+          "E0": 0.8749879747882393,
+          "T1": 0.9720027455723759,
+          "F1": 0.9543866874940963
+        }
+      },
+      "testN": 1537,
+      "highConfidence": {
+        "threshold": 0.5,
+        "n": 785,
+        "accuracy1x2": 0.6662420382165605
+      },
+      "metrics": {
+        "accuracy1x2": 0.5452179570592063,
+        "scoreTop1Coverage": 0.10735198438516591,
+        "scoreTop3Coverage": 0.2999349381912817,
+        "halfFullTop1Hit": 0.3486547085201794,
+        "ttgTop1Hit": 0.43331164606376055,
+        "ttgLogLoss": 1.1656358444268267,
+        "totalMae": 1.407863164453484,
+        "logLoss": 0.9632923948909973,
+        "brier": 0.5715030391543715
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "releaseId": "time-split-v2-3ba6eaacdac9",
+      "modelConfig": {
+        "calibration": {
+          "source": "football-data.co.uk · B365 closing",
+          "sampleSize": 4451,
+          "trainedThrough": "2026-12-21",
+          "minBucketN": 20,
+          "global": {
+            "shrink": 0
+          },
+          "buckets": [
+            {
+              "lo": 0,
+              "hi": 0.4,
+              "n": 711,
+              "adj": {
+                "home": 0.9065665838065188,
+                "draw": 1.1935112695060544,
+                "away": 0.9392598644239618
+              }
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.55,
+              "n": 2169,
+              "adj": {
+                "home": 1.0091696849937664,
+                "draw": 1.007306194117526,
+                "away": 0.9828918325420973
+              }
+            },
+            {
+              "lo": 0.55,
+              "hi": 0.7,
+              "n": 1203,
+              "adj": {
+                "home": 0.9861062105978339,
+                "draw": 0.9755110790718567,
+                "away": 1.0436799429615051
+              }
+            },
+            {
+              "lo": 0.7,
+              "hi": 1.01,
+              "n": 368,
+              "adj": {
+                "home": 1.0640879255754545,
+                "draw": 0.954671364243173,
+                "away": 0.808104217704804
+              }
+            }
+          ],
+          "fitWindow": "rolling-12m",
+          "fitFrom": "2025-12-21",
+          "fitTo": "2026-12-21",
+          "evaluationTrainedThrough": "2026-05-15",
+          "evaluationSampleSize": 3885,
+          "releaseId": "time-split-v2-3ba6eaacdac9",
+          "updated": "2026-12-26T04:01:53.579Z"
         },
         "rho": -0.08,
         "secondHalfShare": 0.55,

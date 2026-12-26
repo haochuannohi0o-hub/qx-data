@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "China Sports Lottery official final fixed odds",
-  "generatedAt": "2026-12-25T11:57:33.221Z",
+  "generatedAt": "2026-12-26T04:02:05.666Z",
   "sampleSize": 6493,
   "trainedThrough": "2026-12-23",
   "holdout": {
@@ -21,10 +21,10 @@
     },
     "b365CalibrationAppliedToSporttery": {
       "n": 1186,
-      "accuracy1x2": 53.373,
-      "logLoss": 0.969681,
-      "brier": 0.576357,
-      "ece": 1.54
+      "accuracy1x2": 52.951,
+      "logLoss": 0.970604,
+      "brier": 0.577025,
+      "ece": 1.659
     }
   },
   "selection": {
@@ -92,7 +92,7 @@
         }
       }
     ],
-    "releaseId": "sporttery-2026-12-25T11:57:27.762Z",
-    "updated": "2026-12-25T11:57:33.219Z"
+    "releaseId": "sporttery-2026-12-26T04:02:00.037Z",
+    "updated": "2026-12-26T04:02:05.664Z"
   }
 }
