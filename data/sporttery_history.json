@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T04:01:55.437Z",
+  "generatedAt": "2026-12-29T04:02:04.827Z",
   "source": "China Sports Lottery official uniform football match results; final fixed odds h/d/a and full-time score sectionsNo999.",
   "range": {
     "from": "2025-08-08",
-    "to": "2026-12-28"
+    "to": "2026-12-29"
   },
   "matches": [
     {
@@ -156388,6 +156388,78 @@
       "half": {
         "h": 0,
         "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043704",
+      "matchId": "2043704",
+      "matchNum": "周一001",
+      "league": "澳超",
+      "leagueName": "澳大利亚超级联赛",
+      "date": "2026-12-28",
+      "home": "悉尼FC",
+      "away": "麦克阿瑟FC",
+      "odds": {
+        "h": 1.73,
+        "d": 3.4,
+        "a": 3.75
+      },
+      "actual": {
+        "h": 1,
+        "a": 1
+      },
+      "half": {
+        "h": 0,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043705",
+      "matchId": "2043705",
+      "matchNum": "周一002",
+      "league": "葡超",
+      "leagueName": "葡萄牙超级联赛",
+      "date": "2026-12-29",
+      "home": "马里迪莫",
+      "away": "布拉加",
+      "odds": {
+        "h": 5.72,
+        "d": 3.7,
+        "a": 1.44
+      },
+      "actual": {
+        "h": 0,
+        "a": 2
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043706",
+      "matchId": "2043706",
+      "matchNum": "周一003",
+      "league": "葡超",
+      "leagueName": "葡萄牙超级联赛",
+      "date": "2026-12-29",
+      "home": "吉维森特",
+      "away": "阿罗卡",
+      "odds": {
+        "h": 1.97,
+        "d": 2.77,
+        "a": 3.7
+      },
+      "actual": {
+        "h": 1,
+        "a": 1
+      },
+      "half": {
+        "h": 1,
+        "a": 1
       },
       "source": "China Sports Lottery official fixed odds"
     }

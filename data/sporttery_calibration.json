@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "source": "China Sports Lottery official final fixed odds",
-  "generatedAt": "2026-12-28T04:02:00.599Z",
-  "sampleSize": 6516,
-  "trainedThrough": "2026-12-28",
+  "generatedAt": "2026-12-29T04:02:09.816Z",
+  "sampleSize": 6519,
+  "trainedThrough": "2026-12-29",
   "holdout": {
     "raw": {
-      "n": 1166,
-      "accuracy1x2": 53.602,
-      "logLoss": 0.974413,
-      "brier": 0.579634,
-      "ece": 1.868
+      "n": 1160,
+      "accuracy1x2": 53.621,
+      "logLoss": 0.973595,
+      "brier": 0.579065,
+      "ece": 1.699
     },
     "sportteryCalibration": {
-      "n": 1166,
-      "accuracy1x2": 53.516,
-      "logLoss": 0.97305,
-      "brier": 0.578741,
-      "ece": 1.228
+      "n": 1160,
+      "accuracy1x2": 53.534,
+      "logLoss": 0.972143,
+      "brier": 0.578128,
+      "ece": 1.143
     },
     "b365CalibrationAppliedToSporttery": {
-      "n": 1166,
-      "accuracy1x2": 52.659,
-      "logLoss": 0.975586,
-      "brier": 0.580423,
-      "ece": 1.418
+      "n": 1160,
+      "accuracy1x2": 52.759,
+      "logLoss": 0.974578,
+      "brier": 0.579726,
+      "ece": 1.599
     }
   },
   "selection": {
@@ -32,20 +32,20 @@
     "minBucketN": 20,
     "shrink": 0,
     "rawValidation": {
-      "logLoss": 0.961233,
-      "brier": 0.571216,
-      "ece": 3.187
+      "logLoss": 0.963276,
+      "brier": 0.572665,
+      "ece": 3.199
     },
     "bestValidation": {
-      "logLoss": 0.960471,
-      "brier": 0.570735,
-      "ece": 2.7
+      "logLoss": 0.962479,
+      "brier": 0.572158,
+      "ece": 2.906
     }
   },
   "calibration": {
     "source": "China Sports Lottery official final fixed odds",
-    "sampleSize": 6516,
-    "trainedThrough": "2026-12-28",
+    "sampleSize": 6519,
+    "trainedThrough": "2026-12-29",
     "minBucketN": 20,
     "global": {
       "shrink": 0
@@ -64,21 +64,21 @@
       {
         "lo": 0.4,
         "hi": 0.55,
-        "n": 2941,
+        "n": 2943,
         "adj": {
-          "home": 1.0032982815668363,
-          "draw": 1.0707082318204475,
-          "away": 0.9409174458443651
+          "home": 1.002469597470079,
+          "draw": 1.0724711557678557,
+          "away": 0.9404754879083566
         }
       },
       {
         "lo": 0.55,
         "hi": 0.7,
-        "n": 1931,
+        "n": 1932,
         "adj": {
-          "home": 1.010751274826215,
-          "draw": 0.9969083450967205,
-          "away": 0.9852765031864855
+          "home": 1.0105836727465347,
+          "draw": 0.9963434120584973,
+          "away": 0.9859557329515518
         }
       },
       {
@@ -92,7 +92,7 @@
         }
       }
     ],
-    "releaseId": "sporttery-2026-12-28T04:01:55.437Z",
-    "updated": "2026-12-28T04:02:00.597Z"
+    "releaseId": "sporttery-2026-12-29T04:02:04.827Z",
+    "updated": "2026-12-29T04:02:09.814Z"
   }
 }
