@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "source": "China Sports Lottery official final fixed odds",
-  "generatedAt": "2026-12-29T04:02:09.816Z",
-  "sampleSize": 6519,
-  "trainedThrough": "2026-12-29",
+  "generatedAt": "2026-12-30T04:04:00.501Z",
+  "sampleSize": 6535,
+  "trainedThrough": "2026-12-30",
   "holdout": {
     "raw": {
-      "n": 1160,
-      "accuracy1x2": 53.621,
-      "logLoss": 0.973595,
-      "brier": 0.579065,
-      "ece": 1.699
+      "n": 1176,
+      "accuracy1x2": 53.571,
+      "logLoss": 0.974221,
+      "brier": 0.579556,
+      "ece": 1.731
     },
     "sportteryCalibration": {
-      "n": 1160,
-      "accuracy1x2": 53.534,
-      "logLoss": 0.972143,
-      "brier": 0.578128,
-      "ece": 1.143
+      "n": 1176,
+      "accuracy1x2": 53.486,
+      "logLoss": 0.972848,
+      "brier": 0.578654,
+      "ece": 1.203
     },
     "b365CalibrationAppliedToSporttery": {
-      "n": 1160,
-      "accuracy1x2": 52.759,
-      "logLoss": 0.974578,
-      "brier": 0.579726,
-      "ece": 1.599
+      "n": 1176,
+      "accuracy1x2": 52.806,
+      "logLoss": 0.975115,
+      "brier": 0.580157,
+      "ece": 1.61
     }
   },
   "selection": {
@@ -44,8 +44,8 @@
   },
   "calibration": {
     "source": "China Sports Lottery official final fixed odds",
-    "sampleSize": 6519,
-    "trainedThrough": "2026-12-29",
+    "sampleSize": 6535,
+    "trainedThrough": "2026-12-30",
     "minBucketN": 20,
     "global": {
       "shrink": 0
@@ -54,45 +54,45 @@
       {
         "lo": 0,
         "hi": 0.4,
-        "n": 974,
+        "n": 977,
         "adj": {
-          "home": 0.9744255738184132,
-          "draw": 1.03470233030855,
-          "away": 0.9971838001056035
+          "home": 0.9715003081025525,
+          "draw": 1.0350772535461648,
+          "away": 0.9998475495238508
         }
       },
       {
         "lo": 0.4,
         "hi": 0.55,
-        "n": 2943,
+        "n": 2951,
         "adj": {
-          "home": 1.002469597470079,
-          "draw": 1.0724711557678557,
-          "away": 0.9404754879083566
+          "home": 1.001383443234255,
+          "draw": 1.0720509363032076,
+          "away": 0.9420414275469503
         }
       },
       {
         "lo": 0.55,
         "hi": 0.7,
-        "n": 1932,
+        "n": 1936,
         "adj": {
-          "home": 1.0105836727465347,
-          "draw": 0.9963434120584973,
-          "away": 0.9859557329515518
+          "home": 1.011044316382598,
+          "draw": 0.9990036456685499,
+          "away": 0.9833548678910811
         }
       },
       {
         "lo": 0.7,
         "hi": 1.01,
-        "n": 670,
+        "n": 671,
         "adj": {
-          "home": 0.9886457762989458,
-          "draw": 0.8412841495842494,
-          "away": 1.1221324201388874
+          "home": 0.9894135857685126,
+          "draw": 0.8399179981192243,
+          "away": 1.1213566914412552
         }
       }
     ],
-    "releaseId": "sporttery-2026-12-29T04:02:04.827Z",
-    "updated": "2026-12-29T04:02:09.814Z"
+    "releaseId": "sporttery-2026-12-30T04:03:49.605Z",
+    "updated": "2026-12-30T04:04:00.501Z"
   }
 }

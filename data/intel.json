@@ -1,350 +1,12 @@
 {
-  "updated": "2026-12-29T04:02:26.836Z",
+  "updated": "2026-12-30T04:04:21.812Z",
   "source": "football-data.co.uk (rank/form/h2h) + venues/open-meteo (venue/weather)",
   "coverage": {
-    "mapped": 9,
-    "total": 24,
-    "rate": 0.375
+    "mapped": 7,
+    "total": 10,
+    "rate": 0.7
   },
   "matches": {
-    "2043754": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043755": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043756": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043757": {
-      "venue": "MKM 球场（赫尔）",
-      "tripKm": 79,
-      "weather": {
-        "date": "2026-12-30",
-        "tMax": 9.6,
-        "tMin": 4.7,
-        "precip": 2.7,
-        "wind": 22.3,
-        "code": 53,
-        "desc": "毛雨",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
-      },
-      "rank": {
-        "home": 19,
-        "away": 11
-      },
-      "form": {
-        "home": [
-          "D",
-          "W",
-          "W",
-          "L",
-          "D"
-        ],
-        "away": [
-          "L",
-          "W",
-          "D",
-          "W",
-          "L"
-        ]
-      },
-      "h2h": [],
-      "lineup": null,
-      "injuries": null
-    },
-    "2043758": {
-      "venue": "特夫摩尔（伯恩利）",
-      "tripKm": null,
-      "weather": {
-        "date": "2026-12-30",
-        "tMax": 8,
-        "tMin": 3.7,
-        "precip": 6.5,
-        "wind": 25.6,
-        "code": 55,
-        "desc": "强毛雨",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
-      },
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043759": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043760": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043761": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043762": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043763": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043764": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043765": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043766": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043767": {
-      "venue": "古迪逊公园（利物浦）",
-      "tripKm": 51,
-      "weather": {
-        "date": "2026-12-30",
-        "tMax": 9.2,
-        "tMin": 4.9,
-        "precip": 7.1,
-        "wind": 28.1,
-        "code": 61,
-        "desc": "小雨",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
-      },
-      "rank": {
-        "home": 13,
-        "away": 2
-      },
-      "form": {
-        "home": [
-          "L",
-          "D",
-          "L",
-          "L",
-          "L"
-        ],
-        "away": [
-          "W",
-          "D",
-          "D",
-          "W",
-          "W"
-        ]
-      },
-      "h2h": [
-        "10-18 Man City 2-0 Everton",
-        "05-04 Everton 3-3 Man City"
-      ],
-      "lineup": null,
-      "injuries": null
-    },
-    "2043768": {
-      "venue": "圣玛丽球场（南安普敦）",
-      "tripKm": 119,
-      "weather": {
-        "date": "2026-12-30",
-        "tMax": 11.2,
-        "tMin": 7.6,
-        "precip": 12.6,
-        "wind": 20.9,
-        "code": 63,
-        "desc": "中雨",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
-      },
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043769": {
-      "venue": "光明球场（里斯本）",
-      "tripKm": null,
-      "weather": {
-        "date": "2026-12-30",
-        "tMax": 15.9,
-        "tMin": 8.4,
-        "precip": 0,
-        "wind": 5.2,
-        "code": 45,
-        "desc": "雾",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
-      },
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
     "2043770": {
       "venue": null,
       "tripKm": null,
@@ -367,11 +29,11 @@
       "weather": {
         "date": "2026-12-31",
         "tMax": 5.7,
-        "tMin": 3.2,
-        "precip": 7.7,
-        "wind": 20.9,
-        "code": 53,
-        "desc": "毛雨",
+        "tMin": 2.5,
+        "precip": 3.7,
+        "wind": 22.7,
+        "code": 55,
+        "desc": "强毛雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -409,11 +71,11 @@
       "weather": {
         "date": "2026-12-31",
         "tMax": 6.1,
-        "tMin": 2.2,
-        "precip": 0.03,
-        "wind": 23,
-        "code": 51,
-        "desc": "小毛雨",
+        "tMin": 1.8,
+        "precip": 6.2,
+        "wind": 26.3,
+        "code": 63,
+        "desc": "中雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -447,15 +109,15 @@
       "tripKm": 143,
       "weather": {
         "date": "2026-12-31",
-        "tMax": 6.8,
-        "tMin": 3.3,
-        "precip": 0.3,
-        "wind": 17.3,
-        "code": 51,
-        "desc": "小毛雨",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "tMax": 8,
+        "tMin": 3.4,
+        "precip": 2.3,
+        "wind": 26.3,
+        "code": 55,
+        "desc": "强毛雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 17,
@@ -489,12 +151,12 @@
       "tripKm": 229,
       "weather": {
         "date": "2026-12-31",
-        "tMax": 5.5,
-        "tMin": 3.2,
-        "precip": 0.8,
-        "wind": 28.8,
-        "code": 71,
-        "desc": "小雪",
+        "tMax": 4.2,
+        "tMin": 1.7,
+        "precip": 0.6,
+        "wind": 26.3,
+        "code": 51,
+        "desc": "小毛雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -531,15 +193,15 @@
       "tripKm": 12,
       "weather": {
         "date": "2026-12-31",
-        "tMax": 7.2,
-        "tMin": 3.8,
-        "precip": 0,
-        "wind": 16.6,
-        "code": 3,
-        "desc": "阴",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "tMax": 8.4,
+        "tMin": 4,
+        "precip": 2.6,
+        "wind": 25.9,
+        "code": 53,
+        "desc": "毛雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 14,
@@ -573,12 +235,12 @@
       "tripKm": 125,
       "weather": {
         "date": "2026-12-31",
-        "tMax": 6,
-        "tMin": 2.7,
-        "precip": 0.05,
-        "wind": 23.8,
-        "code": 51,
-        "desc": "小毛雨",
+        "tMax": 6.6,
+        "tMin": 2.2,
+        "precip": 6.7,
+        "wind": 25.9,
+        "code": 61,
+        "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -615,12 +277,12 @@
       "tripKm": 112,
       "weather": {
         "date": "2026-12-31",
-        "tMax": 7.2,
-        "tMin": 2.8,
-        "precip": 0,
-        "wind": 22.7,
-        "code": 3,
-        "desc": "阴",
+        "tMax": 7.3,
+        "tMin": 2.2,
+        "precip": 2.2,
+        "wind": 22,
+        "code": 71,
+        "desc": "小雪",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -648,53 +310,41 @@
       "h2h": [],
       "lineup": null,
       "injuries": null
+    },
+    "2043778": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043779": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
     }
   },
   "teams": {
-    "赫尔城": {
-      "rank": 19,
-      "form": [
-        "D",
-        "W",
-        "W",
-        "L",
-        "D"
-      ],
-      "venue": "MKM 球场（赫尔）"
-    },
-    "利兹联": {
-      "rank": 11,
-      "form": [
-        "L",
-        "W",
-        "D",
-        "W",
-        "L"
-      ],
-      "venue": "MKM 球场（赫尔）"
-    },
-    "埃弗顿": {
-      "rank": 13,
-      "form": [
-        "L",
-        "D",
-        "L",
-        "L",
-        "L"
-      ],
-      "venue": "古迪逊公园（利物浦）"
-    },
-    "曼彻斯特城": {
-      "rank": 2,
-      "form": [
-        "W",
-        "D",
-        "D",
-        "W",
-        "W"
-      ],
-      "venue": "古迪逊公园（利物浦）"
-    },
     "曼彻斯特联": {
       "rank": 6,
       "form": [

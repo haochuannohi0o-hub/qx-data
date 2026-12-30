@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T04:02:04.827Z",
+  "generatedAt": "2026-12-30T04:03:49.605Z",
   "source": "China Sports Lottery official uniform football match results; final fixed odds h/d/a and full-time score sectionsNo999.",
   "range": {
     "from": "2025-08-08",
-    "to": "2026-12-29"
+    "to": "2026-12-30"
   },
   "matches": [
     {
@@ -156459,6 +156459,390 @@
       },
       "half": {
         "h": 1,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043754",
+      "matchId": "2043754",
+      "matchNum": "周二001",
+      "league": "澳超",
+      "leagueName": "澳大利亚超级联赛",
+      "date": "2026-12-29",
+      "home": "墨尔本胜利",
+      "away": "惠灵顿凤凰",
+      "odds": {
+        "h": 2.2,
+        "d": 3.3,
+        "a": 2.62
+      },
+      "actual": {
+        "h": 1,
+        "a": 2
+      },
+      "half": {
+        "h": 0,
+        "a": 2
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043755",
+      "matchId": "2043755",
+      "matchNum": "周二002",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "雷克斯汉姆",
+      "away": "布莱克本",
+      "odds": {
+        "h": 1.61,
+        "d": 3.32,
+        "a": 4.6
+      },
+      "actual": {
+        "h": 0,
+        "a": 1
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043756",
+      "matchId": "2043756",
+      "matchNum": "周二003",
+      "league": "葡超",
+      "leagueName": "葡萄牙超级联赛",
+      "date": "2026-12-30",
+      "home": "卡萨皮亚",
+      "away": "法马利康",
+      "odds": {
+        "h": 2.95,
+        "d": 2.89,
+        "a": 2.2
+      },
+      "actual": {
+        "h": 2,
+        "a": 2
+      },
+      "half": {
+        "h": 1,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043757",
+      "matchId": "2043757",
+      "matchNum": "周二004",
+      "league": "E0",
+      "leagueName": "英格兰超级联赛",
+      "date": "2026-12-30",
+      "home": "赫尔城",
+      "away": "利兹联",
+      "odds": {
+        "h": 4.22,
+        "d": 3.05,
+        "a": 1.74
+      },
+      "actual": {
+        "h": 0,
+        "a": 5
+      },
+      "half": {
+        "h": 0,
+        "a": 3
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043758",
+      "matchId": "2043758",
+      "matchNum": "周二005",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "伯恩利",
+      "away": "林肯城",
+      "odds": {
+        "h": 2,
+        "d": 3.04,
+        "a": 3.22
+      },
+      "actual": {
+        "h": 1,
+        "a": 0
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043759",
+      "matchId": "2043759",
+      "matchNum": "周二006",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "米德尔斯堡",
+      "away": "博尔顿",
+      "odds": {
+        "h": 1.24,
+        "d": 5.1,
+        "a": 7.3
+      },
+      "actual": {
+        "h": 3,
+        "a": 2
+      },
+      "half": {
+        "h": 1,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043760",
+      "matchId": "2043760",
+      "matchNum": "周二007",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "诺维奇",
+      "away": "查尔顿",
+      "odds": {
+        "h": 1.37,
+        "d": 4.25,
+        "a": 5.75
+      },
+      "actual": {
+        "h": 1,
+        "a": 0
+      },
+      "half": {
+        "h": 1,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043761",
+      "matchId": "2043761",
+      "matchNum": "周二008",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "斯旺西",
+      "away": "女王公园巡游者",
+      "odds": {
+        "h": 1.82,
+        "d": 3.2,
+        "a": 3.6
+      },
+      "actual": {
+        "h": 2,
+        "a": 2
+      },
+      "half": {
+        "h": 1,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043762",
+      "matchId": "2043762",
+      "matchNum": "周二009",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "德比郡",
+      "away": "谢菲尔德联",
+      "odds": {
+        "h": 3.35,
+        "d": 3.05,
+        "a": 1.95
+      },
+      "actual": {
+        "h": 2,
+        "a": 2
+      },
+      "half": {
+        "h": 2,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043763",
+      "matchId": "2043763",
+      "matchNum": "周二010",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "布里斯托尔城",
+      "away": "斯托克城",
+      "odds": {
+        "h": 3.23,
+        "d": 3.15,
+        "a": 1.95
+      },
+      "actual": {
+        "h": 0,
+        "a": 3
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043764",
+      "matchId": "2043764",
+      "matchNum": "周二011",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "米尔沃尔",
+      "away": "朴次茅斯",
+      "odds": {
+        "h": 1.7,
+        "d": 3.25,
+        "a": 4.1
+      },
+      "actual": {
+        "h": 4,
+        "a": 2
+      },
+      "half": {
+        "h": 1,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043765",
+      "matchId": "2043765",
+      "matchNum": "周二012",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "沃特福德",
+      "away": "伍尔弗汉普顿",
+      "odds": {
+        "h": 5,
+        "d": 3.95,
+        "a": 1.46
+      },
+      "actual": {
+        "h": 0,
+        "a": 0
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043766",
+      "matchId": "2043766",
+      "matchNum": "周二013",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "伯明翰",
+      "away": "加的夫城",
+      "odds": {
+        "h": 1.67,
+        "d": 3.95,
+        "a": 3.48
+      },
+      "actual": {
+        "h": 3,
+        "a": 4
+      },
+      "half": {
+        "h": 1,
+        "a": 2
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043767",
+      "matchId": "2043767",
+      "matchNum": "周二014",
+      "league": "E0",
+      "leagueName": "英格兰超级联赛",
+      "date": "2026-12-30",
+      "home": "埃弗顿",
+      "away": "曼彻斯特城",
+      "odds": {
+        "h": 5.05,
+        "d": 4.3,
+        "a": 1.41
+      },
+      "actual": {
+        "h": 0,
+        "a": 0
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043768",
+      "matchId": "2043768",
+      "matchNum": "周二015",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2026-12-30",
+      "home": "南安普敦",
+      "away": "西汉姆联",
+      "odds": {
+        "h": 2.5,
+        "d": 2.99,
+        "a": 2.47
+      },
+      "actual": {
+        "h": 0,
+        "a": 3
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043769",
+      "matchId": "2043769",
+      "matchNum": "周二016",
+      "league": "葡超",
+      "leagueName": "葡萄牙超级联赛",
+      "date": "2026-12-30",
+      "home": "本菲卡",
+      "away": "里斯本竞技",
+      "odds": {
+        "h": 1.55,
+        "d": 3.45,
+        "a": 4.9
+      },
+      "actual": {
+        "h": 3,
+        "a": 1
+      },
+      "half": {
+        "h": 2,
         "a": 1
       },
       "source": "China Sports Lottery official fixed odds"
