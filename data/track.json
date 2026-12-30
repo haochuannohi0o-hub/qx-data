@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T15:00:12.240Z",
+ "updatedAt": "2026-12-30T15:30:11.369Z",
  "summary": {
   "settled": 87,
   "pending": 29,
@@ -2204,7 +2204,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.332Z"
   },
   {
    "key": "2043706",
@@ -2252,7 +2252,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.332Z"
   },
   {
    "key": "2043754",
@@ -2300,7 +2300,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.332Z"
   },
   {
    "key": "2043702",
@@ -2348,7 +2348,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043703",
@@ -2396,7 +2396,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043704",
@@ -2444,7 +2444,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043696",
@@ -2492,7 +2492,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043697",
@@ -2540,7 +2540,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043698",
@@ -2588,7 +2588,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043699",
@@ -2636,7 +2636,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043700",
@@ -2684,7 +2684,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043701",
@@ -2732,7 +2732,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.200Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043681",
@@ -2780,7 +2780,7 @@
    "actualTotal": 6,
    "actualTTG": "4-6 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043682",
@@ -2828,7 +2828,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043683",
@@ -2876,7 +2876,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043684",
@@ -2924,7 +2924,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043685",
@@ -2972,7 +2972,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043686",
@@ -3020,7 +3020,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043687",
@@ -3068,7 +3068,7 @@
    "actualTotal": 0,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043688",
@@ -3116,7 +3116,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043689",
@@ -3164,7 +3164,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043690",
@@ -3212,7 +3212,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043692",
@@ -3260,7 +3260,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043693",
@@ -3308,7 +3308,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043694",
@@ -3356,7 +3356,7 @@
    "actualTotal": 0,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043695",
@@ -3404,7 +3404,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043645",
@@ -3452,7 +3452,7 @@
    "actualTotal": 5,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043646",
@@ -3500,7 +3500,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043597",
@@ -3548,7 +3548,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   },
   {
    "key": "2043598",
@@ -3596,7 +3596,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-30T15:00:12.199Z"
+   "settledAt": "2026-12-30T15:30:11.331Z"
   }
  ]
 }
