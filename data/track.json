@@ -1,61 +1,208 @@
 {
- "updatedAt": "2026-12-31T15:30:10.714Z",
+ "updatedAt": "2026-12-31T16:00:11.605Z",
  "summary": {
-  "settled": 100,
-  "pending": 25,
-  "hit1x2": 0.52,
-  "hitScoreTop1": 0.09,
-  "hitScoreTop3": 0.29,
-  "hitHalfFull": 0.36,
-  "hitTTG": 0.47,
+  "settled": 107,
+  "pending": 18,
+  "hit1x2": 0.5421,
+  "hitScoreTop1": 0.0841,
+  "hitScoreTop3": 0.2897,
+  "hitHalfFull": 0.3738,
+  "hitTTG": 0.4673,
   "recent7": {
-   "n": 39,
-   "hit1x2": 0.4872,
-   "hitScoreTop1": 0.1282
+   "n": 46,
+   "hit1x2": 0.5435,
+   "hitScoreTop1": 0.1087
   },
   "strong": {
    "threshold": 0.5,
-   "settled": 52,
-   "hit1x2": 0.5192,
-   "hitScoreTop1": 0.0769,
-   "hitScoreTop3": 0.25,
-   "hitHalfFull": 0.3846,
-   "hitTTG": 0.4231
+   "settled": 56,
+   "hit1x2": 0.5536,
+   "hitScoreTop1": 0.0714,
+   "hitScoreTop3": 0.2679,
+   "hitHalfFull": 0.4286,
+   "hitTTG": 0.4286
   },
   "weak": {
    "threshold": 0.5,
-   "settled": 48,
-   "hit1x2": 0.5208,
-   "hitScoreTop1": 0.1042,
-   "hitScoreTop3": 0.3333,
-   "hitHalfFull": 0.3333,
-   "hitTTG": 0.5208
+   "settled": 51,
+   "hit1x2": 0.5294,
+   "hitScoreTop1": 0.098,
+   "hitScoreTop3": 0.3137,
+   "hitHalfFull": 0.3137,
+   "hitTTG": 0.5098
   },
   "all": {
-   "settled": 100,
-   "hit1x2": 0.52,
-   "hitScoreTop1": 0.09,
-   "hitScoreTop3": 0.29,
-   "hitHalfFull": 0.36,
-   "hitTTG": 0.47
+   "settled": 107,
+   "hit1x2": 0.5421,
+   "hitScoreTop1": 0.0841,
+   "hitScoreTop3": 0.2897,
+   "hitHalfFull": 0.3738,
+   "hitTTG": 0.4673
   },
   "byLeague": [
    {
     "league": "英超",
-    "n": 21,
-    "nTTG": 21,
-    "nHalfFull": 21,
-    "hit1x2": 0.5238,
-    "deviation1x2": 0.4762,
-    "hitScoreTop1": 0.0476,
-    "deviationScoreTop1": 0.9524,
-    "hitScoreTop3": 0.3333,
-    "deviationScoreTop3": 0.6667,
-    "hitTTG": 0.619,
-    "deviationTTG": 0.381,
-    "hitHalfFull": 0.4286,
-    "deviationHalfFull": 0.5714,
+    "n": 28,
+    "nTTG": 28,
+    "nHalfFull": 28,
+    "hit1x2": 0.6071,
+    "deviation1x2": 0.3929,
+    "hitScoreTop1": 0.0357,
+    "deviationScoreTop1": 0.9643,
+    "hitScoreTop3": 0.3214,
+    "deviationScoreTop3": 0.6786,
+    "hitTTG": 0.5714,
+    "deviationTTG": 0.4286,
+    "hitHalfFull": 0.4643,
+    "deviationHalfFull": 0.5357,
     "matches": [
+     {
+      "date": "2026-12-31",
+      "home": "曼联",
+      "away": "桑德兰",
+      "confidence": 0.6275,
+      "strong": true,
+      "pred1x2": "主胜",
+      "actual1x2": "胜",
+      "hit1x2": true,
+      "predScore": "2-1",
+      "actualScore": "2-0",
+      "hitScoreTop1": false,
+      "hitScoreTop3": true,
+      "predHalfFull": "胜/胜",
+      "actualHalfFull": "胜/胜",
+      "hitHalfFull": true,
+      "predTTG": "2-3 球",
+      "actualTTG": "2-3 球",
+      "actualTotal": 2,
+      "hitTTG": true
+     },
+     {
+      "date": "2026-12-31",
+      "home": "考文垂",
+      "away": "布伦特",
+      "confidence": 0.5474,
+      "strong": true,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "1-2",
+      "actualScore": "1-3",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "负/负",
+      "hitHalfFull": true,
+      "predTTG": "2-3 球",
+      "actualTTG": "4-6 球",
+      "actualTotal": 4,
+      "hitTTG": false
+     },
+     {
+      "date": "2026-12-31",
+      "home": "水晶宫",
+      "away": "伯恩茅斯",
+      "confidence": 0.4696,
+      "strong": false,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "1-1",
+      "actualScore": "0-2",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "平/负",
+      "hitHalfFull": false,
+      "predTTG": "2-3 球",
+      "actualTTG": "2-3 球",
+      "actualTotal": 2,
+      "hitTTG": true
+     },
+     {
+      "date": "2026-12-31",
+      "home": "纽卡斯尔",
+      "away": "诺丁汉",
+      "confidence": 0.4567,
+      "strong": false,
+      "pred1x2": "主胜",
+      "actual1x2": "平",
+      "hit1x2": false,
+      "predScore": "1-1",
+      "actualScore": "2-2",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "胜/胜",
+      "actualHalfFull": "胜/平",
+      "hitHalfFull": false,
+      "predTTG": "2-3 球",
+      "actualTTG": "4-6 球",
+      "actualTotal": 4,
+      "hitTTG": false
+     },
+     {
+      "date": "2026-12-31",
+      "home": "富勒姆",
+      "away": "阿森纳",
+      "confidence": 0.6463,
+      "strong": true,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "0-2",
+      "actualScore": "1-2",
+      "hitScoreTop1": false,
+      "hitScoreTop3": true,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "负/负",
+      "hitHalfFull": true,
+      "predTTG": "2-3 球",
+      "actualTTG": "2-3 球",
+      "actualTotal": 3,
+      "hitTTG": true
+     },
+     {
+      "date": "2026-12-31",
+      "home": "维拉",
+      "away": "利物浦",
+      "confidence": 0.3829,
+      "strong": false,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "1-1",
+      "actualScore": "2-5",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "胜/负",
+      "hitHalfFull": false,
+      "predTTG": "2-3 球",
+      "actualTTG": "7+ 球",
+      "actualTotal": 7,
+      "hitTTG": false
+     },
+     {
+      "date": "2026-12-31",
+      "home": "伊普斯",
+      "away": "切尔西",
+      "confidence": 0.5975,
+      "strong": true,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "1-2",
+      "actualScore": "0-4",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "负/负",
+      "hitHalfFull": true,
+      "predTTG": "2-3 球",
+      "actualTTG": "4-6 球",
+      "actualTotal": 4,
+      "hitTTG": false
+     },
      {
       "date": "2026-12-30",
       "home": "赫尔城",
@@ -2432,6 +2579,342 @@
  },
  "recent": [
   {
+   "key": "2043771",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "曼联",
+   "away": "桑德兰",
+   "homeAll": "曼彻斯特联",
+   "awayAll": "桑德兰",
+   "pick1x2": "主胜",
+   "confidence": 0.6274617759861775,
+   "scores": [
+    "2-1",
+    "1-1",
+    "2-0"
+   ],
+   "halfFull": "胜/胜",
+   "predTTG": [
+    0.045531889650119166,
+    0.12823678433939845,
+    0.2138446680742096,
+    0.2252639147780321,
+    0.1800115085740735,
+    0.10916651013346887,
+    0.05565201780167762,
+    0.022342331044923093
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 2.9965796574287062,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 2,
+    "a": 0
+   },
+   "half": {
+    "h": 1,
+    "a": 0
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": true,
+   "hitHalfFull": true,
+   "actualTotal": 2,
+   "actualTTG": "2-3 球",
+   "hitTTG": true,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043772",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "考文垂",
+   "away": "布伦特",
+   "homeAll": "考文垂",
+   "awayAll": "布伦特福德",
+   "pick1x2": "客胜",
+   "confidence": 0.5473941070036,
+   "scores": [
+    "1-2",
+    "1-1",
+    "0-2"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.04107354650700172,
+    0.11490104499180745,
+    0.20511393260447142,
+    0.2271145813248561,
+    0.1840826282449619,
+    0.11896783823580405,
+    0.06038373282219513,
+    0.02594851930681705
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 3.09227160679146,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 1,
+    "a": 3
+   },
+   "half": {
+    "h": 1,
+    "a": 2
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": true,
+   "actualTotal": 4,
+   "actualTTG": "4-6 球",
+   "hitTTG": false,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043773",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "水晶宫",
+   "away": "伯恩茅斯",
+   "homeAll": "水晶宫",
+   "awayAll": "伯恩茅斯",
+   "pick1x2": "客胜",
+   "confidence": 0.46961584143838186,
+   "scores": [
+    "1-1",
+    "1-2",
+    "0-1"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.0481523508005193,
+    0.1323150582986807,
+    0.21840373617043726,
+    0.22941655468527863,
+    0.17278589927026128,
+    0.10613950171550335,
+    0.05369377567163859,
+    0.021761089370594868
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 2.9621903790471467,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 0,
+    "a": 2
+   },
+   "half": {
+    "h": 0,
+    "a": 0
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": false,
+   "actualTotal": 2,
+   "actualTTG": "2-3 球",
+   "hitTTG": true,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043774",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "纽卡斯尔",
+   "away": "诺丁汉",
+   "homeAll": "纽卡斯尔联",
+   "awayAll": "诺丁汉森林",
+   "pick1x2": "主胜",
+   "confidence": 0.45669157645106784,
+   "scores": [
+    "1-1",
+    "2-1",
+    "1-0"
+   ],
+   "halfFull": "胜/胜",
+   "predTTG": [
+    0.058663497805018686,
+    0.1523390419974059,
+    0.23679380604627964,
+    0.2264932948084714,
+    0.1614985244322103,
+    0.09200942599220549,
+    0.04458611220522443,
+    0.01561752687745648
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 2.794389086662518,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 2,
+    "a": 2
+   },
+   "half": {
+    "h": 2,
+    "a": 0
+   },
+   "hit1x2": false,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": false,
+   "actualTotal": 4,
+   "actualTTG": "4-6 球",
+   "hitTTG": false,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043775",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "富勒姆",
+   "away": "阿森纳",
+   "homeAll": "富勒姆",
+   "awayAll": "阿森纳",
+   "pick1x2": "客胜",
+   "confidence": 0.646313456583772,
+   "scores": [
+    "0-2",
+    "1-2",
+    "0-1"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.051346944481328136,
+    0.14258615023955898,
+    0.22632250869431578,
+    0.22772774369997736,
+    0.17054666180082442,
+    0.09892823118464966,
+    0.0471114387807545,
+    0.0195226963158279
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 2.8813051376625034,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 1,
+    "a": 2
+   },
+   "half": {
+    "h": 1,
+    "a": 2
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": true,
+   "hitHalfFull": true,
+   "actualTotal": 3,
+   "actualTTG": "2-3 球",
+   "hitTTG": true,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043776",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "维拉",
+   "away": "利物浦",
+   "homeAll": "阿斯顿维拉",
+   "awayAll": "利物浦",
+   "pick1x2": "客胜",
+   "confidence": 0.38290555951577027,
+   "scores": [
+    "1-1",
+    "1-2",
+    "2-1"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.031400462668911645,
+    0.09536594441361794,
+    0.18334137503970552,
+    0.2238296831743227,
+    0.18875299296962786,
+    0.13271832507444414,
+    0.07799878745162304,
+    0.03355331456421858
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 3.2700656506020542,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 2,
+    "a": 5
+   },
+   "half": {
+    "h": 2,
+    "a": 1
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": false,
+   "actualTotal": 7,
+   "actualTTG": "7+ 球",
+   "hitTTG": false,
+   "settledAt": "2026-12-31T16:00:11.502Z"
+  },
+  {
+   "key": "2043777",
+   "league": "英超",
+   "leagueAll": "英格兰超级联赛",
+   "date": "2026-12-31",
+   "home": "伊普斯",
+   "away": "切尔西",
+   "homeAll": "伊普斯维奇",
+   "awayAll": "切尔西",
+   "pick1x2": "客胜",
+   "confidence": 0.5975272238544455,
+   "scores": [
+    "1-2",
+    "1-1",
+    "0-2"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.04144292089800826,
+    0.11873780165517023,
+    0.20747984993222932,
+    0.2276026183918619,
+    0.1811807670960601,
+    0.11646947126385829,
+    0.05966836338728228,
+    0.025150944678591684
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 3.067683548703774,
+   "release": "time-split-v2-3ba6eaacdac9",
+   "status": "settled",
+   "actual": {
+    "h": 0,
+    "a": 4
+   },
+   "half": {
+    "h": 0,
+    "a": 1
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": true,
+   "actualTotal": 4,
+   "actualTTG": "4-6 球",
+   "hitTTG": false,
+   "settledAt": "2026-12-31T16:00:11.505Z"
+  },
+  {
    "key": "2043755",
    "league": "英冠",
    "leagueAll": "英格兰冠军联赛",
@@ -2477,7 +2960,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043757",
@@ -2525,7 +3008,7 @@
    "actualTotal": 5,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043758",
@@ -2573,7 +3056,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043759",
@@ -2621,7 +3104,7 @@
    "actualTotal": 5,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043760",
@@ -2669,7 +3152,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043761",
@@ -2717,7 +3200,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043762",
@@ -2765,7 +3248,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043763",
@@ -2813,7 +3296,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043766",
@@ -2861,7 +3344,7 @@
    "actualTotal": 7,
    "actualTTG": "7+ 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043767",
@@ -2909,7 +3392,7 @@
    "actualTotal": 0,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.501Z"
   },
   {
    "key": "2043768",
@@ -2957,7 +3440,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.502Z"
   },
   {
    "key": "2043769",
@@ -3005,7 +3488,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.671Z"
+   "settledAt": "2026-12-31T16:00:11.502Z"
   },
   {
    "key": "2043770",
@@ -3053,7 +3536,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.672Z"
+   "settledAt": "2026-12-31T16:00:11.502Z"
   },
   {
    "key": "2043705",
@@ -3101,7 +3584,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043706",
@@ -3149,7 +3632,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043754",
@@ -3197,7 +3680,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043702",
@@ -3245,7 +3728,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043703",
@@ -3293,7 +3776,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043704",
@@ -3341,7 +3824,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043696",
@@ -3389,7 +3872,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043697",
@@ -3437,7 +3920,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043698",
@@ -3485,7 +3968,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   },
   {
    "key": "2043699",
@@ -3533,343 +4016,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043700",
-   "league": "英超",
-   "leagueAll": "英格兰超级联赛",
-   "date": "2026-12-27",
-   "home": "考文垂",
-   "away": "切尔西",
-   "homeAll": "考文垂",
-   "awayAll": "切尔西",
-   "pick1x2": "客胜",
-   "confidence": 0.5893889870155383,
-   "scores": [
-    "1-2",
-    "1-1",
-    "0-2"
-   ],
-   "halfFull": "负/负",
-   "predTTG": [
-    0.03816764443794629,
-    0.11246320981757274,
-    0.20107315611545684,
-    0.2254368441024294,
-    0.18202605301702596,
-    0.12292003128759639,
-    0.06522980698205888,
-    0.027328734168087978
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 3.127568032126425,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 1,
-    "a": 3
-   },
-   "half": {
-    "h": 0,
-    "a": 1
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": true,
-   "actualTotal": 4,
-   "actualTTG": "4-6 球",
-   "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043701",
-   "league": "葡超",
-   "leagueAll": "葡萄牙超级联赛",
-   "date": "2026-12-27",
-   "home": "圣克拉拉",
-   "away": "阿马多拉",
-   "homeAll": "圣克拉拉",
-   "awayAll": "阿马多拉",
-   "pick1x2": "主胜",
-   "confidence": 0.5042043585952226,
-   "scores": [
-    "1-1",
-    "1-0",
-    "2-1"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.06829856451809672,
-    0.17775002481777274,
-    0.2539163834710707,
-    0.2272770104407317,
-    0.1476921510761974,
-    0.07573227429125926,
-    0.03049667910729539,
-    0.011301584569981099
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 2.6028642141285907,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 4,
-    "a": 0
-   },
-   "half": {
-    "h": 1,
-    "a": 0
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": true,
-   "actualTotal": 4,
-   "actualTTG": "4-6 球",
-   "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043681",
-   "league": "澳超",
-   "leagueAll": "澳大利亚超级联赛",
-   "date": "2026-12-26",
-   "home": "西悉尼",
-   "away": "纽喷气机",
-   "homeAll": "西悉尼漫步者",
-   "awayAll": "纽卡斯尔喷气机",
-   "pick1x2": "主胜",
-   "confidence": 0.5948644003271646,
-   "scores": [
-    "2-1",
-    "1-1",
-    "3-1"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.026860326248440522,
-    0.0806516108133456,
-    0.16202786213035744,
-    0.20442460930478065,
-    0.19475222975397813,
-    0.14825179614554818,
-    0.08919588281733448,
-    0.04010938739875573
-   ],
-   "predTTGTop": "4-6 球",
-   "totalExpected": 3.3714861339128412,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 4,
-    "a": 2
-   },
-   "half": {
-    "h": 2,
-    "a": 1
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": true,
-   "actualTotal": 6,
-   "actualTTG": "4-6 球",
-   "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043682",
-   "league": "英超",
-   "leagueAll": "英格兰超级联赛",
-   "date": "2026-12-26",
-   "home": "维拉",
-   "away": "利兹联",
-   "homeAll": "阿斯顿维拉",
-   "awayAll": "利兹联",
-   "pick1x2": "主胜",
-   "confidence": 0.4327053096547373,
-   "scores": [
-    "1-1",
-    "2-1",
-    "1-0"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.058169536905273725,
-    0.14944048645758218,
-    0.23434471904722964,
-    0.22836550674731007,
-    0.16306661934447256,
-    0.09485548418236935,
-    0.04368290326970325,
-    0.016909032726792148
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 2.8166384279328156,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 2,
-    "a": 0
-   },
-   "half": {
-    "h": 2,
-    "a": 0
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": true,
-   "actualTotal": 2,
-   "actualTTG": "2-3 球",
-   "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043683",
-   "league": "英冠",
-   "leagueAll": "英格兰冠军联赛",
-   "date": "2026-12-26",
-   "home": "谢菲联",
-   "away": "米堡",
-   "homeAll": "谢菲尔德联",
-   "awayAll": "米德尔斯堡",
-   "pick1x2": "客胜",
-   "confidence": 0.4241868657632258,
-   "scores": [
-    "1-1",
-    "1-2",
-    "0-1"
-   ],
-   "halfFull": "负/负",
-   "predTTG": [
-    0.05517596424939959,
-    0.14647766330222456,
-    0.23603976310013677,
-    0.22844049542600914,
-    0.16551300451993173,
-    0.09470005779507874,
-    0.04451205267966687,
-    0.01681172425425095
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 2.8307764549243264,
-   "release": "time-split-v2-3ba6eaacdac9",
-   "status": "settled",
-   "actual": {
-    "h": 1,
-    "a": 0
-   },
-   "half": {
-    "h": 1,
-    "a": 0
-   },
-   "hit1x2": false,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": false,
-   "actualTotal": 1,
-   "actualTTG": "0-1 球",
-   "hitTTG": false,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043684",
-   "league": "英冠",
-   "leagueAll": "英格兰冠军联赛",
-   "date": "2026-12-26",
-   "home": "博尔顿",
-   "away": "伯恩利",
-   "homeAll": "博尔顿",
-   "awayAll": "伯恩利",
-   "pick1x2": "主胜",
-   "confidence": 0.37232394334129437,
-   "scores": [
-    "1-1",
-    "2-1",
-    "1-2"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.04398719209585511,
-    0.12233404010703781,
-    0.22151369095072734,
-    0.2286302796352935,
-    0.17826325414356678,
-    0.10832684507197815,
-    0.05778848377956816,
-    0.02202759517187614
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 3.0164388000260374,
-   "release": "time-split-v2-3ba6eaacdac9",
-   "status": "settled",
-   "actual": {
-    "h": 2,
-    "a": 1
-   },
-   "half": {
-    "h": 0,
-    "a": 0
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": true,
-   "hitHalfFull": false,
-   "actualTotal": 3,
-   "actualTTG": "2-3 球",
-   "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
-  },
-  {
-   "key": "2043685",
-   "league": "英超",
-   "leagueAll": "英格兰超级联赛",
-   "date": "2026-12-26",
-   "home": "埃弗顿",
-   "away": "桑德兰",
-   "homeAll": "埃弗顿",
-   "awayAll": "桑德兰",
-   "pick1x2": "主胜",
-   "confidence": 0.5452219794275968,
-   "scores": [
-    "1-1",
-    "1-0",
-    "2-0"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.07245813066365805,
-    0.17920844071140812,
-    0.25164901359920633,
-    0.22334603938629952,
-    0.14387409371396745,
-    0.07599220524599287,
-    0.03354161147467575,
-    0.012250241590160381
-   ],
-   "predTTGTop": "2-3 球",
-   "totalExpected": 2.5988508186862327,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 0,
-    "a": 2
-   },
-   "half": {
-    "h": 0,
-    "a": 1
-   },
-   "hit1x2": false,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": false,
-   "actualTotal": 2,
-   "actualTTG": "2-3 球",
-   "hitTTG": true,
-   "settledAt": "2026-12-31T15:30:10.670Z"
+   "settledAt": "2026-12-31T16:00:11.500Z"
   }
  ]
 }
