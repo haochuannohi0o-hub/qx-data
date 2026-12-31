@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-31T16:00:11.605Z",
+ "updatedAt": "2026-12-31T16:30:11.796Z",
  "summary": {
-  "settled": 107,
-  "pending": 18,
-  "hit1x2": 0.5421,
-  "hitScoreTop1": 0.0841,
-  "hitScoreTop3": 0.2897,
-  "hitHalfFull": 0.3738,
-  "hitTTG": 0.4673,
+  "settled": 108,
+  "pending": 17,
+  "hit1x2": 0.5463,
+  "hitScoreTop1": 0.0833,
+  "hitScoreTop3": 0.287,
+  "hitHalfFull": 0.3796,
+  "hitTTG": 0.463,
   "recent7": {
-   "n": 46,
-   "hit1x2": 0.5435,
-   "hitScoreTop1": 0.1087
+   "n": 47,
+   "hit1x2": 0.5532,
+   "hitScoreTop1": 0.1064
   },
   "strong": {
    "threshold": 0.5,
-   "settled": 56,
-   "hit1x2": 0.5536,
-   "hitScoreTop1": 0.0714,
-   "hitScoreTop3": 0.2679,
-   "hitHalfFull": 0.4286,
-   "hitTTG": 0.4286
+   "settled": 57,
+   "hit1x2": 0.5614,
+   "hitScoreTop1": 0.0702,
+   "hitScoreTop3": 0.2632,
+   "hitHalfFull": 0.4386,
+   "hitTTG": 0.4211
   },
   "weak": {
    "threshold": 0.5,
@@ -32,12 +32,12 @@
    "hitTTG": 0.5098
   },
   "all": {
-   "settled": 107,
-   "hit1x2": 0.5421,
-   "hitScoreTop1": 0.0841,
-   "hitScoreTop3": 0.2897,
-   "hitHalfFull": 0.3738,
-   "hitTTG": 0.4673
+   "settled": 108,
+   "hit1x2": 0.5463,
+   "hitScoreTop1": 0.0833,
+   "hitScoreTop3": 0.287,
+   "hitHalfFull": 0.3796,
+   "hitTTG": 0.463
   },
   "byLeague": [
    {
@@ -1086,20 +1086,41 @@
    },
    {
     "league": "澳超",
-    "n": 11,
-    "nTTG": 11,
-    "nHalfFull": 11,
-    "hit1x2": 0.3636,
-    "deviation1x2": 0.6364,
-    "hitScoreTop1": 0.1818,
-    "deviationScoreTop1": 0.8182,
-    "hitScoreTop3": 0.2727,
-    "deviationScoreTop3": 0.7273,
-    "hitTTG": 0.4545,
-    "deviationTTG": 0.5455,
-    "hitHalfFull": 0.2727,
-    "deviationHalfFull": 0.7273,
+    "n": 12,
+    "nTTG": 12,
+    "nHalfFull": 12,
+    "hit1x2": 0.4167,
+    "deviation1x2": 0.5833,
+    "hitScoreTop1": 0.1667,
+    "deviationScoreTop1": 0.8333,
+    "hitScoreTop3": 0.25,
+    "deviationScoreTop3": 0.75,
+    "hitTTG": 0.4167,
+    "deviationTTG": 0.5833,
+    "hitHalfFull": 0.3333,
+    "deviationHalfFull": 0.6667,
     "matches": [
+     {
+      "date": "2026-12-31",
+      "home": "中央海岸",
+      "away": "墨尔本城",
+      "confidence": 0.5546,
+      "strong": true,
+      "pred1x2": "客胜",
+      "actual1x2": "负",
+      "hit1x2": true,
+      "predScore": "1-1",
+      "actualScore": "2-5",
+      "hitScoreTop1": false,
+      "hitScoreTop3": false,
+      "predHalfFull": "负/负",
+      "actualHalfFull": "负/负",
+      "hitHalfFull": true,
+      "predTTG": "2-3 球",
+      "actualTTG": "7+ 球",
+      "actualTotal": 7,
+      "hitTTG": false
+     },
      {
       "date": "2026-12-30",
       "home": "布里斯班",
@@ -2624,7 +2645,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.756Z"
   },
   {
    "key": "2043772",
@@ -2672,7 +2693,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043773",
@@ -2720,7 +2741,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043774",
@@ -2768,7 +2789,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043775",
@@ -2816,7 +2837,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043776",
@@ -2864,7 +2885,7 @@
    "actualTotal": 7,
    "actualTTG": "7+ 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043777",
@@ -2912,7 +2933,55 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.505Z"
+   "settledAt": "2026-12-31T16:30:11.757Z"
+  },
+  {
+   "key": "2043779",
+   "league": "澳超",
+   "leagueAll": "澳大利亚超级联赛",
+   "date": "2026-12-31",
+   "home": "中央海岸",
+   "away": "墨尔本城",
+   "homeAll": "中央海岸水手",
+   "awayAll": "墨尔本城",
+   "pick1x2": "客胜",
+   "confidence": 0.5546215478618567,
+   "scores": [
+    "1-1",
+    "1-2",
+    "0-2"
+   ],
+   "halfFull": "负/负",
+   "predTTG": [
+    0.05395525347355588,
+    0.13253083103738422,
+    0.2279552362280857,
+    0.2243553717727032,
+    0.16910446097028525,
+    0.10225322360001725,
+    0.05096418772771177,
+    0.02055665574776197
+   ],
+   "predTTGTop": "2-3 球",
+   "totalExpected": 2.9063454219205958,
+   "release": "time-split-v2-1d02a01a03fa",
+   "status": "settled",
+   "actual": {
+    "h": 2,
+    "a": 5
+   },
+   "half": {
+    "h": 0,
+    "a": 2
+   },
+   "hit1x2": true,
+   "hitScoreTop1": false,
+   "hitScoreTop3": false,
+   "hitHalfFull": true,
+   "actualTotal": 7,
+   "actualTTG": "7+ 球",
+   "hitTTG": false,
+   "settledAt": "2026-12-31T16:30:11.757Z"
   },
   {
    "key": "2043755",
@@ -2960,7 +3029,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043757",
@@ -3008,7 +3077,7 @@
    "actualTotal": 5,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043758",
@@ -3056,7 +3125,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043759",
@@ -3104,7 +3173,7 @@
    "actualTotal": 5,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043760",
@@ -3152,7 +3221,7 @@
    "actualTotal": 1,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043761",
@@ -3200,7 +3269,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043762",
@@ -3248,7 +3317,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043763",
@@ -3296,7 +3365,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043766",
@@ -3344,7 +3413,7 @@
    "actualTotal": 7,
    "actualTTG": "7+ 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043767",
@@ -3392,7 +3461,7 @@
    "actualTotal": 0,
    "actualTTG": "0-1 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.501Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043768",
@@ -3440,7 +3509,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.756Z"
   },
   {
    "key": "2043769",
@@ -3488,7 +3557,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.756Z"
   },
   {
    "key": "2043770",
@@ -3536,7 +3605,7 @@
    "actualTotal": 4,
    "actualTTG": "4-6 球",
    "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.502Z"
+   "settledAt": "2026-12-31T16:30:11.756Z"
   },
   {
    "key": "2043705",
@@ -3584,7 +3653,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043706",
@@ -3632,7 +3701,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043754",
@@ -3680,7 +3749,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043702",
@@ -3728,7 +3797,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043703",
@@ -3776,7 +3845,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043704",
@@ -3824,7 +3893,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.755Z"
   },
   {
    "key": "2043696",
@@ -3872,7 +3941,7 @@
    "actualTotal": 2,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.753Z"
   },
   {
    "key": "2043697",
@@ -3920,7 +3989,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.753Z"
   },
   {
    "key": "2043698",
@@ -3968,55 +4037,7 @@
    "actualTotal": 3,
    "actualTTG": "2-3 球",
    "hitTTG": true,
-   "settledAt": "2026-12-31T16:00:11.500Z"
-  },
-  {
-   "key": "2043699",
-   "league": "澳超",
-   "leagueAll": "澳大利亚超级联赛",
-   "date": "2026-12-27",
-   "home": "阿德莱德",
-   "away": "中央海岸",
-   "homeAll": "阿德莱德联",
-   "awayAll": "中央海岸水手",
-   "pick1x2": "主胜",
-   "confidence": 0.52786299650797,
-   "scores": [
-    "2-1",
-    "1-1",
-    "2-2"
-   ],
-   "halfFull": "胜/胜",
-   "predTTG": [
-    0.03192110021271847,
-    0.09541312109583319,
-    0.17924339635213468,
-    0.21898797978041673,
-    0.1909750067408795,
-    0.13430104386850436,
-    0.0786906109524904,
-    0.03398264258203513
-   ],
-   "predTTGTop": "4-6 球",
-   "totalExpected": 3.2711264751049374,
-   "release": "time-split-v2-7495bba62063",
-   "status": "settled",
-   "actual": {
-    "h": 3,
-    "a": 0
-   },
-   "half": {
-    "h": 1,
-    "a": 0
-   },
-   "hit1x2": true,
-   "hitScoreTop1": false,
-   "hitScoreTop3": false,
-   "hitHalfFull": true,
-   "actualTotal": 3,
-   "actualTTG": "2-3 球",
-   "hitTTG": false,
-   "settledAt": "2026-12-31T16:00:11.500Z"
+   "settledAt": "2026-12-31T16:30:11.753Z"
   }
  ]
 }
