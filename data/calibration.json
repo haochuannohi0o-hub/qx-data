@@ -1,10 +1,10 @@
 {
   "source": "football-data.co.uk · B365 closing",
-  "sampleSize": 4444,
-  "trainedThrough": "2026-12-27",
+  "sampleSize": 4441,
+  "trainedThrough": "2026-12-30",
   "minBucketN": 20,
   "global": {
-    "shrink": 0
+    "shrink": 0.25
   },
   "buckets": [
     {
@@ -12,9 +12,9 @@
       "hi": 0.4,
       "n": 708,
       "adj": {
-        "home": 0.9023888798903149,
-        "draw": 1.193729289230849,
-        "away": 0.9433487125157617
+        "home": 0.9022525564252771,
+        "draw": 1.1890505487847791,
+        "away": 0.9472985608534413
       }
     },
     {
@@ -22,19 +22,19 @@
       "hi": 0.55,
       "n": 2165,
       "adj": {
-        "home": 1.0105109017121465,
-        "draw": 1.0077221006863357,
-        "away": 0.9808991350052852
+        "home": 1.0110925062002132,
+        "draw": 1.0078209741475632,
+        "away": 0.9801289641319889
       }
     },
     {
       "lo": 0.55,
       "hi": 0.7,
-      "n": 1205,
+      "n": 1202,
       "adj": {
-        "home": 0.9844751560662524,
-        "draw": 0.9853834145345176,
-        "away": 1.0388315056788433
+        "home": 0.9851303356985802,
+        "draw": 0.9837868128138737,
+        "away": 1.0387540155909012
       }
     },
     {
@@ -49,10 +49,10 @@
     }
   ],
   "fitWindow": "rolling-12m",
-  "fitFrom": "2025-12-27",
-  "fitTo": "2026-12-27",
-  "evaluationTrainedThrough": "2026-05-16",
-  "evaluationSampleSize": 3914,
-  "releaseId": "time-split-v2-1d02a01a03fa",
-  "updated": "2026-12-30T04:03:38.512Z"
+  "fitFrom": "2025-12-30",
+  "fitTo": "2026-12-30",
+  "evaluationTrainedThrough": "2026-05-17",
+  "evaluationSampleSize": 3987,
+  "releaseId": "time-split-v2-29136527e97c",
+  "updated": "2027-01-01T04:03:41.582Z"
 }
