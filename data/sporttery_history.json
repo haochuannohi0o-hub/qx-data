@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T04:03:54.363Z",
+  "generatedAt": "2027-01-02T04:03:53.740Z",
   "source": "China Sports Lottery official uniform football match results; final fixed odds h/d/a and full-time score sectionsNo999.",
   "range": {
     "from": "2025-08-08",
-    "to": "2026-12-31"
+    "to": "2027-01-02"
   },
   "matches": [
     {
@@ -157084,6 +157084,222 @@
       "half": {
         "h": 0,
         "a": 2
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043826",
+      "matchId": "2043826",
+      "matchNum": "周五001",
+      "league": "澳超",
+      "leagueName": "澳大利亚超级联赛",
+      "date": "2027-01-01",
+      "home": "西悉尼漫步者",
+      "away": "麦克阿瑟FC",
+      "odds": {
+        "h": 1.52,
+        "d": 4.07,
+        "a": 4.25
+      },
+      "actual": {
+        "h": 3,
+        "a": 1
+      },
+      "half": {
+        "h": 2,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043827",
+      "matchId": "2043827",
+      "matchNum": "周五002",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "米尔沃尔",
+      "away": "伍尔弗汉普顿",
+      "odds": {
+        "h": 3.4,
+        "d": 3.35,
+        "a": 1.83
+      },
+      "actual": {
+        "h": 2,
+        "a": 0
+      },
+      "half": {
+        "h": 2,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043828",
+      "matchId": "2043828",
+      "matchNum": "周五003",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "伯明翰",
+      "away": "朴次茅斯",
+      "odds": {
+        "h": 1.43,
+        "d": 3.92,
+        "a": 5.4
+      },
+      "actual": {
+        "h": 2,
+        "a": 1
+      },
+      "half": {
+        "h": 0,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043829",
+      "matchId": "2043829",
+      "matchNum": "周五004",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "沃特福德",
+      "away": "女王公园巡游者",
+      "odds": {
+        "h": 2.9,
+        "d": 3.1,
+        "a": 2.12
+      },
+      "actual": {
+        "h": 0,
+        "a": 1
+      },
+      "half": {
+        "h": 0,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043830",
+      "matchId": "2043830",
+      "matchNum": "周五005",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "西布罗姆维奇",
+      "away": "斯托克城",
+      "odds": {
+        "h": 2.03,
+        "d": 2.85,
+        "a": 3.38
+      },
+      "actual": {
+        "h": 1,
+        "a": 0
+      },
+      "half": {
+        "h": 0,
+        "a": 0
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043831",
+      "matchId": "2043831",
+      "matchNum": "周五006",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "雷克斯汉姆",
+      "away": "博尔顿",
+      "odds": {
+        "h": 1.9,
+        "d": 2.95,
+        "a": 3.65
+      },
+      "actual": {
+        "h": 1,
+        "a": 2
+      },
+      "half": {
+        "h": 0,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043832",
+      "matchId": "2043832",
+      "matchNum": "周五007",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-01",
+      "home": "德比郡",
+      "away": "布莱克本",
+      "odds": {
+        "h": 2.05,
+        "d": 3.06,
+        "a": 3.08
+      },
+      "actual": {
+        "h": 1,
+        "a": 1
+      },
+      "half": {
+        "h": 0,
+        "a": 1
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043833",
+      "matchId": "2043833",
+      "matchNum": "周五008",
+      "league": "英冠",
+      "leagueName": "英格兰冠军联赛",
+      "date": "2027-01-02",
+      "home": "伯恩利",
+      "away": "谢菲尔德联",
+      "odds": {
+        "h": 3.14,
+        "d": 3.15,
+        "a": 1.99
+      },
+      "actual": {
+        "h": 4,
+        "a": 2
+      },
+      "half": {
+        "h": 0,
+        "a": 2
+      },
+      "source": "China Sports Lottery official fixed odds"
+    },
+    {
+      "id": "sporttery:2043834",
+      "matchId": "2043834",
+      "matchNum": "周五009",
+      "league": "E0",
+      "leagueName": "英格兰超级联赛",
+      "date": "2027-01-02",
+      "home": "利兹联",
+      "away": "埃弗顿",
+      "odds": {
+        "h": 1.61,
+        "d": 3.3,
+        "a": 4.65
+      },
+      "actual": {
+        "h": 3,
+        "a": 1
+      },
+      "half": {
+        "h": 3,
+        "a": 0
       },
       "source": "China Sports Lottery official fixed odds"
     }

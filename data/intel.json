@@ -1,193 +1,12 @@
 {
-  "updated": "2027-01-01T04:04:37.298Z",
+  "updated": "2027-01-02T04:04:37.823Z",
   "source": "football-data.co.uk (rank/form/h2h) + venues/open-meteo (venue/weather)",
   "coverage": {
-    "mapped": 26,
-    "total": 41,
-    "rate": 0.6341463414634146
+    "mapped": 34,
+    "total": 45,
+    "rate": 0.7555555555555555
   },
   "matches": {
-    "2043826": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043827": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043828": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043829": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043830": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043831": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043832": {
-      "venue": null,
-      "tripKm": null,
-      "weather": null,
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043833": {
-      "venue": "特夫摩尔（伯恩利）",
-      "tripKm": null,
-      "weather": {
-        "date": "2027-01-02",
-        "tMax": 2.9,
-        "tMin": -2.8,
-        "precip": 0,
-        "wind": 9.7,
-        "code": 3,
-        "desc": "阴",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
-      },
-      "rank": {
-        "home": null,
-        "away": null
-      },
-      "form": {
-        "home": null,
-        "away": null
-      },
-      "h2h": null,
-      "lineup": null,
-      "injuries": null
-    },
-    "2043834": {
-      "venue": "埃兰路（利兹）",
-      "tripKm": 99,
-      "weather": {
-        "date": "2027-01-02",
-        "tMax": 3.9,
-        "tMin": 0.7,
-        "precip": 0,
-        "wind": 13.7,
-        "code": 3,
-        "desc": "阴",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
-      },
-      "rank": {
-        "home": 10,
-        "away": 13
-      },
-      "form": {
-        "home": [
-          "W",
-          "D",
-          "W",
-          "L",
-          "W"
-        ],
-        "away": [
-          "D",
-          "L",
-          "L",
-          "L",
-          "D"
-        ]
-      },
-      "h2h": [
-        "08-18 Leeds 1-0 Everton",
-        "01-26 Everton 1-1 Leeds"
-      ],
-      "lineup": null,
-      "injuries": null
-    },
     "2043842": {
       "venue": null,
       "tripKm": null,
@@ -209,12 +28,12 @@
       "tripKm": 580,
       "weather": {
         "date": "2027-01-02",
-        "tMax": 17.5,
-        "tMin": 10.5,
-        "precip": 0.3,
-        "wind": 26.8,
-        "code": 3,
-        "desc": "阴",
+        "tMax": 17.7,
+        "tMin": 11.1,
+        "precip": 0.4,
+        "wind": 25.3,
+        "code": 61,
+        "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -251,12 +70,12 @@
       "tripKm": 7,
       "weather": {
         "date": "2027-01-02",
-        "tMax": 11.5,
-        "tMin": 6.3,
-        "precip": 0.1,
-        "wind": 20,
-        "code": 3,
-        "desc": "阴",
+        "tMax": 11,
+        "tMin": 5.6,
+        "precip": 0.3,
+        "wind": 22.7,
+        "code": 61,
+        "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -293,12 +112,12 @@
       "tripKm": 227,
       "weather": {
         "date": "2027-01-02",
-        "tMax": 14.3,
-        "tMin": 10.3,
-        "precip": 27.4,
-        "wind": 16,
-        "code": 80,
-        "desc": "阵雨",
+        "tMax": 14.2,
+        "tMin": 10.1,
+        "precip": 17.7,
+        "wind": 18.8,
+        "code": 63,
+        "desc": "中雨",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
@@ -335,10 +154,10 @@
       "tripKm": 372,
       "weather": {
         "date": "2027-01-02",
-        "tMax": 6.9,
-        "tMin": -0.7,
-        "precip": 1.6,
-        "wind": 12.9,
+        "tMax": 6.3,
+        "tMin": 0.7,
+        "precip": 0.7,
+        "wind": 13.2,
         "code": 61,
         "desc": "小雨",
         "impact": "对进球影响可忽略",
@@ -369,15 +188,216 @@
       "lineup": null,
       "injuries": null
     },
+    "2043847": {
+      "venue": "酋长球场（伦敦）",
+      "tripKm": 103,
+      "weather": {
+        "date": "2027-01-02",
+        "tMax": 4.9,
+        "tMin": 1.7,
+        "precip": 0.5,
+        "wind": 19.4,
+        "code": 53,
+        "desc": "毛雨",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 1,
+        "away": 23
+      },
+      "form": {
+        "home": [
+          "D",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "L"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043848": {
+      "venue": "Gtech 社区球场（伦敦）",
+      "tripKm": 17,
+      "weather": {
+        "date": "2027-01-02",
+        "tMax": 5,
+        "tMin": 1.4,
+        "precip": 0.1,
+        "wind": 20.9,
+        "code": 51,
+        "desc": "小毛雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
+      },
+      "rank": {
+        "home": 8,
+        "away": 17
+      },
+      "form": {
+        "home": [
+          "D",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "away": [
+          "D",
+          "W",
+          "D",
+          "D",
+          "L"
+        ]
+      },
+      "h2h": [
+        "11-01 Crystal Palace 2-0 Brentford",
+        "05-17 Brentford 2-2 Crystal Palace"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043849": {
+      "venue": "光明球场（桑德兰）",
+      "tripKm": 146,
+      "weather": {
+        "date": "2027-01-02",
+        "tMax": 3.9,
+        "tMin": 0.5,
+        "precip": 1.3,
+        "wind": 17.6,
+        "code": 73,
+        "desc": "中雪",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 12,
+        "away": 19
+      },
+      "form": {
+        "home": [
+          "W",
+          "D",
+          "D",
+          "W",
+          "L"
+        ],
+        "away": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "L"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043850": {
+      "venue": "安菲尔德（利物浦）",
+      "tripKm": 149,
+      "weather": {
+        "date": "2027-01-02",
+        "tMax": 5.3,
+        "tMin": 2.5,
+        "precip": 1.9,
+        "wind": 21.2,
+        "code": 55,
+        "desc": "强毛雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
+      },
+      "rank": {
+        "home": 4,
+        "away": 22
+      },
+      "form": {
+        "home": [
+          "L",
+          "D",
+          "W",
+          "D",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ]
+      },
+      "h2h": [],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043851": {
+      "venue": "城市球场（诺丁汉）",
+      "tripKm": 174,
+      "weather": {
+        "date": "2027-01-02",
+        "tMax": 5,
+        "tMin": -0.1,
+        "precip": 0,
+        "wind": 13,
+        "code": 3,
+        "desc": "阴",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 16,
+        "away": 15
+      },
+      "form": {
+        "home": [
+          "D",
+          "D",
+          "W",
+          "L",
+          "D"
+        ],
+        "away": [
+          "D",
+          "L",
+          "L",
+          "L",
+          "L"
+        ]
+      },
+      "h2h": [
+        "12-22 Fulham 1-0 Nott'm Forest",
+        "03-15 Nott'm Forest 0-0 Fulham"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
     "2043852": {
       "venue": "瓦伦西亚城球场（瓦伦西亚）",
       "tripKm": null,
       "weather": {
         "date": "2027-01-02",
         "tMax": 19.8,
-        "tMin": 12.9,
-        "precip": 0,
-        "wind": 30.4,
+        "tMin": 12.7,
+        "precip": 0.1,
+        "wind": 34.4,
         "code": 3,
         "desc": "阴",
         "impact": "8 级大风，进球预期已按 91% 折减",
@@ -401,12 +421,12 @@
       "tripKm": 952,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 8.2,
-        "tMin": 0.9,
-        "precip": 1.3,
-        "wind": 22.2,
-        "code": 51,
-        "desc": "小毛雨",
+        "tMax": 7.8,
+        "tMin": 3.3,
+        "precip": 6.7,
+        "wind": 24.2,
+        "code": 61,
+        "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -443,15 +463,15 @@
       "tripKm": 81,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 14.1,
-        "tMin": 8,
-        "precip": 10.2,
-        "wind": 19.7,
+        "tMax": 14,
+        "tMin": 7.6,
+        "precip": 16.6,
+        "wind": 20.3,
         "code": 80,
         "desc": "阵雨",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 2,
@@ -477,15 +497,57 @@
       "lineup": null,
       "injuries": null
     },
+    "2043855": {
+      "venue": "维塔利蒂球场（伯恩茅斯）",
+      "tripKm": 197,
+      "weather": {
+        "date": "2027-01-03",
+        "tMax": 6.5,
+        "tMin": -0.5,
+        "precip": 0.7,
+        "wind": 19.8,
+        "code": 51,
+        "desc": "小毛雨",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 7,
+        "away": 3
+      },
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "W"
+        ],
+        "away": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "L"
+        ]
+      },
+      "h2h": [
+        "11-09 Aston Villa 4-0 Bournemouth",
+        "02-07 Bournemouth 1-1 Aston Villa"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
     "2043856": {
       "venue": "阿诺埃塔（圣塞巴斯蒂安）",
       "tripKm": 62,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 11.7,
-        "tMin": 8.2,
-        "precip": 19.13,
-        "wind": 22.7,
+        "tMax": 11.5,
+        "tMin": 8.6,
+        "precip": 9.9,
+        "wind": 34.9,
         "code": 61,
         "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
@@ -524,10 +586,10 @@
       "tripKm": 16,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 9.3,
-        "tMin": 2.3,
+        "tMax": 9.8,
+        "tMin": 0,
         "precip": 0,
-        "wind": 17.7,
+        "wind": 14.8,
         "code": 45,
         "desc": "雾",
         "impact": "对进球影响可忽略",
@@ -563,10 +625,10 @@
       "tripKm": 5,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 17,
+        "tMax": 16.8,
         "tMin": 6.6,
         "precip": 0,
-        "wind": 25.3,
+        "wind": 23.4,
         "code": 3,
         "desc": "阴",
         "impact": "8 级大风，进球预期已按 91% 折减",
@@ -605,10 +667,10 @@
       "tripKm": 457,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 9.5,
-        "tMin": 5.1,
-        "precip": 1.7,
-        "wind": 16.1,
+        "tMax": 9.8,
+        "tMin": 5.4,
+        "precip": 0.2,
+        "wind": 17.1,
         "code": 80,
         "desc": "阵雨",
         "impact": "对进球影响可忽略",
@@ -647,12 +709,12 @@
       "tripKm": 429,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 5.2,
-        "tMin": 1.2,
-        "precip": 1.3,
-        "wind": 17.9,
-        "code": 80,
-        "desc": "阵雨",
+        "tMax": 4.8,
+        "tMin": 0.2,
+        "precip": 0.05,
+        "wind": 13.4,
+        "code": 3,
+        "desc": "阴",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
@@ -686,10 +748,10 @@
       "tripKm": 520,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 8.3,
-        "tMin": -0.3,
-        "precip": 1.1,
-        "wind": 14.4,
+        "tMax": 7.9,
+        "tMin": 1.7,
+        "precip": 1.7,
+        "wind": 15.3,
         "code": 53,
         "desc": "毛雨",
         "impact": "对进球影响可忽略",
@@ -729,14 +791,14 @@
       "weather": {
         "date": "2027-01-03",
         "tMax": 14.8,
-        "tMin": 7.1,
+        "tMin": 8.9,
         "precip": 0,
-        "wind": 19.4,
-        "code": 3,
-        "desc": "阴",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "wind": 24.3,
+        "code": 1,
+        "desc": "晴间多云",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 7,
@@ -802,15 +864,15 @@
       "tripKm": 147,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 9.6,
-        "tMin": 2.7,
+        "tMax": 9.9,
+        "tMin": -0.5,
         "precip": 0,
-        "wind": 20.8,
-        "code": 45,
-        "desc": "雾",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
+        "wind": 14.4,
+        "code": 3,
+        "desc": "阴",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
       },
       "rank": {
         "home": 1,
@@ -844,10 +906,10 @@
       "tripKm": 577,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 19.5,
-        "tMin": 6.2,
+        "tMax": 19.3,
+        "tMin": 8,
         "precip": 0,
-        "wind": 15.2,
+        "wind": 19.5,
         "code": 3,
         "desc": "阴",
         "impact": "对进球影响可忽略",
@@ -881,20 +943,62 @@
       "lineup": null,
       "injuries": null
     },
+    "2043867": {
+      "venue": "斯坦福桥（伦敦）",
+      "tripKm": 400,
+      "weather": {
+        "date": "2027-01-03",
+        "tMax": 4.7,
+        "tMin": -1,
+        "precip": 1.3,
+        "wind": 18.4,
+        "code": 53,
+        "desc": "毛雨",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 9,
+        "away": 11
+      },
+      "form": {
+        "home": [
+          "W",
+          "D",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "D"
+        ]
+      },
+      "h2h": [
+        "12-20 Newcastle 2-2 Chelsea",
+        "03-14 Chelsea 0-1 Newcastle"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
     "2043868": {
       "venue": "弗留利球场（乌迪内）",
       "tripKm": 275,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 8,
-        "tMin": 3.7,
-        "precip": 10.53,
-        "wind": 20,
+        "tMax": 7.6,
+        "tMin": 4,
+        "precip": 9.75,
+        "wind": 11.2,
         "code": 61,
         "desc": "小雨",
-        "impact": "8 级大风，进球预期已按 91% 折减",
-        "applied": true,
-        "factor": 0.91
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
       },
       "rank": {
         "home": 12,
@@ -928,10 +1032,10 @@
       "tripKm": 957,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 8.5,
-        "tMin": 3.5,
+        "tMax": 8.9,
+        "tMin": 2.8,
         "precip": 0,
-        "wind": 17.1,
+        "wind": 18.1,
         "code": 45,
         "desc": "雾",
         "impact": "对进球影响可忽略",
@@ -970,10 +1074,10 @@
       "tripKm": 440,
       "weather": {
         "date": "2027-01-03",
-        "tMax": 6.6,
-        "tMin": -0.1,
+        "tMax": 6.3,
+        "tMin": 1.3,
         "precip": 0,
-        "wind": 11.1,
+        "wind": 10.9,
         "code": 45,
         "desc": "雾",
         "impact": "对进球影响可忽略",
@@ -1025,12 +1129,12 @@
       "tripKm": 176,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 4.7,
-        "tMin": 0.6,
-        "precip": 1.8,
-        "wind": 7.2,
-        "code": 61,
-        "desc": "小雨",
+        "tMax": 5.9,
+        "tMin": 0.3,
+        "precip": 5.2,
+        "wind": 18.1,
+        "code": 73,
+        "desc": "中雪",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
@@ -1067,15 +1171,15 @@
       "tripKm": 404,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 5.4,
-        "tMin": -0.4,
-        "precip": 6.9,
-        "wind": 18.9,
-        "code": 86,
-        "desc": "强阵雪",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "tMax": 6,
+        "tMin": 0.7,
+        "precip": 9.27,
+        "wind": 27.7,
+        "code": 63,
+        "desc": "中雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 5,
@@ -1104,15 +1208,57 @@
       "lineup": null,
       "injuries": null
     },
+    "2043874": {
+      "venue": "伊蒂哈德球场（曼彻斯特）",
+      "tripKm": 254,
+      "weather": {
+        "date": "2027-01-04",
+        "tMax": 2.2,
+        "tMin": -0.5,
+        "precip": 0.9,
+        "wind": 10.1,
+        "code": 51,
+        "desc": "小毛雨",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 2,
+        "away": 14
+      },
+      "form": {
+        "home": [
+          "D",
+          "D",
+          "W",
+          "W",
+          "D"
+        ],
+        "away": [
+          "D",
+          "L",
+          "L",
+          "W",
+          "D"
+        ]
+      },
+      "h2h": [
+        "08-23 Man City 0-2 Tottenham",
+        "02-01 Tottenham 2-2 Man City"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
     "2043875": {
       "venue": "塔尔迪尼（帕尔马）",
       "tripKm": 542,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 7.8,
-        "tMin": 0.3,
+        "tMax": 5.9,
+        "tMin": -1.4,
         "precip": 0,
-        "wind": 17,
+        "wind": 11.9,
         "code": 3,
         "desc": "阴",
         "impact": "对进球影响可忽略",
@@ -1151,15 +1297,15 @@
       "tripKm": 72,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 11.9,
-        "tMin": 7.8,
-        "precip": 16,
-        "wind": 15.2,
-        "code": 61,
-        "desc": "小雨",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "tMax": 15.9,
+        "tMin": 9.4,
+        "precip": 18.63,
+        "wind": 55,
+        "code": 63,
+        "desc": "中雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": 21,
@@ -1190,12 +1336,12 @@
       "tripKm": 373,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 19.8,
-        "tMin": 17.2,
-        "precip": 0,
-        "wind": 21.8,
-        "code": 3,
-        "desc": "阴",
+        "tMax": 19.3,
+        "tMin": 16.5,
+        "precip": 0.2,
+        "wind": 26.4,
+        "code": 61,
+        "desc": "小雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
         "applied": true,
         "factor": 0.91
@@ -1229,12 +1375,12 @@
       "tripKm": 297,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 6.7,
-        "tMin": 1.9,
-        "precip": 0,
-        "wind": 18.8,
-        "code": 3,
-        "desc": "阴",
+        "tMax": 6.4,
+        "tMin": -0.6,
+        "precip": 0.1,
+        "wind": 12.9,
+        "code": 61,
+        "desc": "小雨",
         "impact": "对进球影响可忽略",
         "applied": false,
         "factor": 1
@@ -1271,15 +1417,15 @@
       "tripKm": null,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 5,
-        "tMin": -0.3,
-        "precip": 4.5,
-        "wind": 18.1,
-        "code": 86,
-        "desc": "强阵雪",
-        "impact": "对进球影响可忽略",
-        "applied": false,
-        "factor": 1
+        "tMax": 5.9,
+        "tMin": 0.4,
+        "precip": 5.18,
+        "wind": 24.8,
+        "code": 55,
+        "desc": "强毛雨",
+        "impact": "8 级大风，进球预期已按 91% 折减",
+        "applied": true,
+        "factor": 0.91
       },
       "rank": {
         "home": null,
@@ -1298,10 +1444,10 @@
       "tripKm": 131,
       "weather": {
         "date": "2027-01-04",
-        "tMax": 15.4,
-        "tMin": 14.8,
-        "precip": 14.3,
-        "wind": 26,
+        "tMax": 15.2,
+        "tMin": 13.1,
+        "precip": 25.8,
+        "wind": 25.4,
         "code": 63,
         "desc": "中雨",
         "impact": "8 级大风，进球预期已按 91% 折减",
@@ -1347,31 +1493,137 @@
       "h2h": null,
       "lineup": null,
       "injuries": null
+    },
+    "2043882": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043883": {
+      "venue": "圣桑福里安（梅斯）",
+      "tripKm": null,
+      "weather": {
+        "date": "2027-01-05",
+        "tMax": 2,
+        "tMin": -0.3,
+        "precip": 0,
+        "wind": 9.9,
+        "code": 45,
+        "desc": "雾",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043884": {
+      "venue": "奥古斯特德劳纳（兰斯）",
+      "tripKm": null,
+      "weather": {
+        "date": "2027-01-05",
+        "tMax": 3.5,
+        "tMin": -0.1,
+        "precip": 0.1,
+        "wind": 13.3,
+        "code": 45,
+        "desc": "雾",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
+    },
+    "2043885": {
+      "venue": "比利亚马林球场（塞维利亚）",
+      "tripKm": 671,
+      "weather": {
+        "date": "2027-01-05",
+        "tMax": 20.4,
+        "tMin": 10.4,
+        "precip": 0,
+        "wind": 14,
+        "code": 2,
+        "desc": "多云",
+        "impact": "对进球影响可忽略",
+        "applied": false,
+        "factor": 1
+      },
+      "rank": {
+        "home": 5,
+        "away": 11
+      },
+      "form": {
+        "home": [
+          "D",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "away": [
+          "W",
+          "W",
+          "D",
+          "D",
+          "W"
+        ]
+      },
+      "h2h": [
+        "08-22 Betis 1-0 Alaves",
+        "01-25 Alaves 2-1 Betis"
+      ],
+      "lineup": null,
+      "injuries": null
+    },
+    "2043886": {
+      "venue": null,
+      "tripKm": null,
+      "weather": null,
+      "rank": {
+        "home": null,
+        "away": null
+      },
+      "form": {
+        "home": null,
+        "away": null
+      },
+      "h2h": null,
+      "lineup": null,
+      "injuries": null
     }
   },
   "teams": {
-    "利兹联": {
-      "rank": 10,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "L",
-        "W"
-      ],
-      "venue": "埃兰路（利兹）"
-    },
-    "埃弗顿": {
-      "rank": 13,
-      "form": [
-        "D",
-        "L",
-        "L",
-        "L",
-        "D"
-      ],
-      "venue": "埃兰路（利兹）"
-    },
     "卡利亚里": {
       "rank": 13,
       "form": [
@@ -1460,6 +1712,116 @@
       ],
       "venue": "都灵奥林匹克（都灵）"
     },
+    "阿森纳": {
+      "rank": 1,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "venue": "酋长球场（伦敦）"
+    },
+    "伊普斯维奇": {
+      "rank": 23,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "venue": "酋长球场（伦敦）"
+    },
+    "布伦特福德": {
+      "rank": 8,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "venue": "Gtech 社区球场（伦敦）"
+    },
+    "水晶宫": {
+      "rank": 17,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "D",
+        "L"
+      ],
+      "venue": "Gtech 社区球场（伦敦）"
+    },
+    "桑德兰": {
+      "rank": 12,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "L"
+      ],
+      "venue": "光明球场（桑德兰）"
+    },
+    "赫尔城": {
+      "rank": 19,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "L"
+      ],
+      "venue": "光明球场（桑德兰）"
+    },
+    "利物浦": {
+      "rank": 4,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D",
+        "W"
+      ],
+      "venue": "安菲尔德（利物浦）"
+    },
+    "考文垂": {
+      "rank": 22,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "venue": "安菲尔德（利物浦）"
+    },
+    "诺丁汉森林": {
+      "rank": 16,
+      "form": [
+        "D",
+        "D",
+        "W",
+        "L",
+        "D"
+      ],
+      "venue": "城市球场（诺丁汉）"
+    },
+    "富勒姆": {
+      "rank": 15,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "venue": "城市球场（诺丁汉）"
+    },
     "布雷斯特": {
       "rank": 12,
       "form": [
@@ -1503,6 +1865,28 @@
         "L"
       ],
       "venue": "奥林匹克球场（罗马）"
+    },
+    "伯恩茅斯": {
+      "rank": 7,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "W"
+      ],
+      "venue": "维塔利蒂球场（伯恩茅斯）"
+    },
+    "阿斯顿维拉": {
+      "rank": 3,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "venue": "维塔利蒂球场（伯恩茅斯）"
     },
     "皇家社会": {
       "rank": 9,
@@ -1702,6 +2086,28 @@
       ],
       "venue": "陶瓷球场（比利亚雷亚尔）"
     },
+    "切尔西": {
+      "rank": 9,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "W"
+      ],
+      "venue": "斯坦福桥（伦敦）"
+    },
+    "纽卡斯尔联": {
+      "rank": 11,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "D"
+      ],
+      "venue": "斯坦福桥（伦敦）"
+    },
     "乌迪内斯": {
       "rank": 12,
       "form": [
@@ -1812,6 +2218,28 @@
       ],
       "venue": "皮埃尔莫鲁瓦（里尔）"
     },
+    "曼彻斯特城": {
+      "rank": 2,
+      "form": [
+        "D",
+        "D",
+        "W",
+        "W",
+        "D"
+      ],
+      "venue": "伊蒂哈德球场（曼彻斯特）"
+    },
+    "托特纳姆热刺": {
+      "rank": 14,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "D"
+      ],
+      "venue": "伊蒂哈德球场（曼彻斯特）"
+    },
     "帕尔马": {
       "rank": 15,
       "form": [
@@ -1921,6 +2349,28 @@
         "L"
       ],
       "venue": "巴拉伊多斯（维戈）"
+    },
+    "皇家贝蒂斯": {
+      "rank": 5,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "D",
+        "L"
+      ],
+      "venue": "比利亚马林球场（塞维利亚）"
+    },
+    "阿拉维斯": {
+      "rank": 11,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "W"
+      ],
+      "venue": "比利亚马林球场（塞维利亚）"
     }
   }
 }
